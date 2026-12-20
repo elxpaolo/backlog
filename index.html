@@ -662,6 +662,18 @@
       border: 1px solid rgba(244, 63, 94, 0.38);
       color: #fda4af;
     }
+    .badge-dlc {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: rgba(169, 112, 255, 0.14);
+      border: 1px solid rgba(169, 112, 255, 0.4);
+      color: #e9d5ff;
+    }
 
     .tier-pill {
       display: inline-flex;
@@ -1243,12 +1255,18 @@
           `
           : '';
 
+        const dlcs = Array.isArray(it.completedDlcs) ? it.completedDlcs.filter(Boolean) : [];
+        const dlcModalBox = dlcs.length
+          ? `<div class="modal-box" style="border-color:rgba(169,112,255,0.3);background:rgba(169,112,255,0.07);"><div class="modal-box-head" style="margin-bottom:6px;"><span class="modal-box-title" style="color:#d8b4fe;">${ico('ph:sparkle-duotone', 'ico-sm')} DLCs / Expansiones completadas</span></div><div style="display:flex;flex-wrap:wrap;gap:6px;">${dlcs.map((d) => `<span class="badge-dlc">${ico('ph:plus-bold', 'ico-xs')} ${esc(d)}</span>`).join('')}</div></div>`
+          : '';
+
         $('modalBody').innerHTML = `
           <div class="modal-top">
             <img class="modal-poster" src="${esc(cover)}" alt="${esc(it.name)}" onerror="this.onerror=null;this.src='${FALLBACK_SVG}';">
             <div style="flex:1;min-width:0;">
               <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;">
                 ${statusBadge}
+                ${dlcs.length ? `<span class="badge-dlc">${ico('ph:sparkle-duotone', 'ico-xs')} ${dlcs.length > 1 ? `+${dlcs.length} DLCs` : '+ DLC'}</span>` : ''}
                 ${!personal && (it.status === 'completed' || it.status === 'dropped') ? `<span class="tier-pill tp-${esc(tier)}">${ico(TIER_ICONS[tier] || 'ph:user-circle-duotone', 'ico-xs')} ${esc(tierText)}</span>` : ''}
               </div>
               <h2 class="modal-title">${esc(it.name)}</h2>
@@ -1262,6 +1280,7 @@
           </div>
 
           ${streamerBox}
+          ${dlcModalBox}
           ${it.summary ? `<div class="modal-box"><div class="modal-box-head"><span class="modal-box-title">${ico('ph:article-duotone', 'ico-sm')} Sinopsis</span></div><p class="modal-text">${esc(it.summary)}</p></div>` : ''}
           ${communityBox}
         `;
@@ -1417,12 +1436,17 @@
             // - Played history: "Finalizado" or "Abandonado" + recommender tag ONLY if recommended by community
             // - Community pending: recommender tier badge
             const isDropped = it.status === 'dropped';
+            const dlcs = Array.isArray(it.completedDlcs) ? it.completedDlcs.filter(Boolean) : [];
+            const dlcBadgeHtml = dlcs.length
+              ? `<span class="badge-dlc" title="Incluye DLC: ${esc(dlcs.join(', '))}">${ico('ph:sparkle-duotone', 'ico-xs')} ${dlcs.length > 1 ? `+${dlcs.length} DLC` : '+ DLC'}</span>`
+              : '';
             const statusPillHtml = isDropped
               ? `<span class="badge-dropped">${ico('ph:prohibit-duotone', 'ico-xs')} Abandonado</span>`
               : `<span class="badge-done">${ico('ph:check-circle-fill', 'ico-xs')} Finalizado</span>`;
             const tagsHtml = activeTab === 'completed'
               ? `
                 ${statusPillHtml}
+                ${dlcBadgeHtml}
                 ${!personal ? `<span class="tier-pill tp-${esc(tier)}" title="Recomendado por @${esc(it.recommendedBy)}">${ico(TIER_ICONS[tier] || 'ph:user-circle-duotone', 'ico-xs')} @${esc(it.recommendedBy)}</span>` : ''}
               `
               : `
