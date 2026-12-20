@@ -6,346 +6,583 @@
   <title>Backlog de la Comunidad — ELXPAOLO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #040508;
-      --elev: #121722;
-      --panel: #202734;
-      --panel-alt: #161c28;
-      --border: #36415a;
+      --bg: #0a0d13;
+      --surface: #121722;
+      --surface-2: #182030;
+      --surface-glass: rgba(18, 23, 34, 0.78);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hi: rgba(255, 255, 255, 0.16);
       --mint: #b7d894;
       --mint-hi: #e0f8c7;
-      --text: #eef3fb;
-      --muted: #9aa7bf;
-      --blue: #60a5fa;
-      --purple: #d7b7ff;
+      --text: #f1f5f9;
+      --text-2: #cbd5e1;
+      --muted: #8b9bb4;
+      --steam: #38bdf8;
+      --retro: #c084fc;
       --gold: #f2d388;
-      --amber: #fbbf24;
+      --emerald: #34d399;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
     }
+
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
+
     html, body {
       margin: 0;
       padding: 0;
       min-height: 100vh;
       background:
-        radial-gradient(circle at top right, rgba(183, 216, 148, 0.08), transparent 45%),
-        radial-gradient(circle at bottom left, rgba(96, 165, 250, 0.07), transparent 45%),
+        radial-gradient(900px 520px at 88% -8%, rgba(183, 216, 148, 0.11), transparent 60%),
+        radial-gradient(760px 460px at 8% 12%, rgba(99, 102, 241, 0.09), transparent 55%),
         var(--bg);
       color: var(--text);
-      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
     }
+
     .wrap {
-      max-width: 1360px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 24px 20px 56px;
+      padding: 28px 20px 64px;
     }
+
+    /* HERO HEADER */
     .hero {
-      background: var(--elev);
-      border: 2px solid var(--border);
-      box-shadow: 6px 6px 0 #000;
-      padding: 20px 24px;
+      background: linear-gradient(135deg, rgba(24, 32, 48, 0.88), rgba(16, 21, 32, 0.92));
+      border: 1px solid var(--border-hi);
+      border-radius: 22px;
+      padding: 24px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(16px);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 18px;
+      gap: 20px;
+      margin-bottom: 20px;
     }
-    .hero-brand {
+
+    .hero-left {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
+      min-width: 0;
     }
-    .hero-pill {
-      font-family: 'Silkscreen', monospace;
-      font-size: 12px;
-      background: var(--mint);
-      color: #040508;
-      border: 2px solid var(--mint-hi);
-      padding: 7px 11px;
-      font-weight: 700;
-      box-shadow: 3px 3px 0 #000;
+
+    .brand-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--mint), #7fb863);
+      color: #081009;
+      display: grid;
+      place-items: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.04em;
+      flex-shrink: 0;
+      box-shadow: 0 8px 24px rgba(183, 216, 148, 0.25);
     }
+
     .hero h1 {
       margin: 0;
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 26px;
-      color: var(--mint-hi);
-      letter-spacing: 0.03em;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(21px, 3vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
     }
-    .hero p {
+
+    .hero-sub {
       margin: 4px 0 0;
-      font-size: 13px;
+      font-size: 14px;
       color: var(--muted);
     }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    @media (max-width: 780px) {
+      .hero { padding: 20px; }
+      .hero-right { align-items: flex-start; width: 100%; }
+    }
+
     .hero-links {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      align-items: center;
     }
-    .link-btn {
-      font-family: 'Chakra Petch', sans-serif;
-      font-weight: 700;
-      font-size: 13px;
-      padding: 8px 14px;
-      background: var(--panel);
-      color: var(--text);
-      border: 2px solid var(--border);
-      text-decoration: none;
+
+    .social-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
     }
-    .link-btn:hover { border-color: var(--mint); color: var(--mint-hi); }
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    @media (max-width: 820px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
-    .stat-box {
-      background: var(--panel);
-      border: 2px solid var(--border);
-      box-shadow: 4px 4px 0 #000;
-      padding: 12px 14px;
-    }
-    .stat-label {
-      font-family: 'Silkscreen', monospace;
-      font-size: 10px;
-      color: var(--muted);
-    }
-    .stat-val {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 26px;
-      font-weight: 700;
+
+    .social-pill:hover {
+      background: rgba(183, 216, 148, 0.14);
+      border-color: rgba(183, 216, 148, 0.45);
       color: var(--mint-hi);
-      margin-top: 2px;
+      transform: translateY(-1px);
     }
+
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(10, 13, 19, 0.65);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-chip strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .stat-chip.accent strong { color: var(--mint-hi); }
+
+    /* CONTROLS BAR */
     .controls {
-      background: var(--panel);
-      border: 2px solid var(--border);
-      box-shadow: 4px 4px 0 #000;
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      background: var(--surface-glass);
+      border: 1px solid var(--border-hi);
+      border-radius: var(--radius-lg);
       padding: 14px 16px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 22px;
     }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
     .status-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
     }
+
     .stab {
-      font-family: 'Chakra Petch', sans-serif;
-      font-weight: 700;
-      font-size: 13px;
-      padding: 7px 13px;
-      background: var(--panel-alt);
-      color: var(--muted);
-      border: 2px solid var(--border);
-      cursor: pointer;
-    }
-    .stab.active {
-      background: var(--mint);
-      color: #040508;
-      border-color: var(--mint-hi);
-      box-shadow: 3px 3px 0 #000;
-    }
-    .filter-row {
-      display: grid;
-      grid-template-columns: 1.5fr repeat(3, minmax(140px, 1fr));
-      gap: 8px;
-    }
-    @media (max-width: 820px) { .filter-row { grid-template-columns: 1fr 1fr; } }
-    .input, .select {
-      background: #0b0f18;
-      color: var(--text);
-      border: 2px solid var(--border);
-      padding: 8px 11px;
       font-family: inherit;
       font-size: 13px;
-      outline: none;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.16s ease;
     }
-    .input:focus, .select:focus { border-color: var(--mint); }
+
+    .stab:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text);
+    }
+
+    .stab.active {
+      background: var(--mint);
+      color: #09110a;
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(183, 216, 148, 0.25);
+    }
+
+    .result-count {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1.6fr repeat(3, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 840px) {
+      .filter-row { grid-template-columns: 1fr 1fr; }
+      .controls { position: static; }
+    }
+    @media (max-width: 520px) {
+      .filter-row { grid-template-columns: 1fr; }
+    }
+
+    .input, .select {
+      width: 100%;
+      background: rgba(10, 13, 19, 0.72);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input::placeholder { color: #64748b; }
+
+    .input:focus, .select:focus {
+      border-color: rgba(183, 216, 148, 0.65);
+      box-shadow: 0 0 0 3px rgba(183, 216, 148, 0.12);
+    }
+
+    .select option { background: #121722; color: var(--text); }
+
+    /* GRID & GAME CARDS */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 18px;
     }
+
+    @media (max-width: 440px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
     @keyframes tierShimmer {
       0% { background-position: 0% 50%; }
       100% { background-position: 220% 50%; }
     }
-    @keyframes holoCardAura {
-      0% { box-shadow: 5px 5px 0 #000, 0 0 14px rgba(255, 245, 192, 0.25); }
-      50% { box-shadow: 5px 5px 0 #000, 0 0 20px rgba(229, 198, 255, 0.34); }
-      100% { box-shadow: 5px 5px 0 #000, 0 0 20px rgba(183, 245, 255, 0.34); }
+
+    @keyframes holoGlow {
+      0% { border-color: rgba(255, 245, 192, 0.65); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), 0 0 22px rgba(255, 245, 192, 0.14); }
+      50% { border-color: rgba(229, 198, 255, 0.75); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), 0 0 26px rgba(229, 198, 255, 0.2); }
+      100% { border-color: rgba(183, 245, 255, 0.75); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), 0 0 26px rgba(183, 245, 255, 0.2); }
     }
+
     .card {
-      background: var(--panel);
-      border: 2px solid var(--border);
-      box-shadow: 5px 5px 0 #000;
+      background: linear-gradient(180deg, rgba(24, 32, 48, 0.84), rgba(16, 21, 32, 0.94));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      position: relative;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .card.tier-sub_t1 { border-color: rgba(242, 211, 136, 0.65); }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hi);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48);
+    }
+
+    /* Subtle tasteful tier accents on card */
+    .card.tier-follower {
+      border-color: rgba(183, 216, 148, 0.28);
+    }
+    .card.tier-vip {
+      border-color: rgba(226, 232, 240, 0.32);
+    }
+    .card.tier-sub_t1 {
+      border-color: rgba(242, 211, 136, 0.48);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38), 0 0 20px rgba(242, 211, 136, 0.1);
+    }
     .card.tier-sub_t2 {
-      border-color: var(--purple);
-      box-shadow: 5px 5px 0 #000, 0 0 16px rgba(196, 154, 255, 0.24);
+      border-color: rgba(215, 183, 255, 0.58);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 24px rgba(192, 132, 252, 0.16);
     }
     .card.tier-sub_t3 {
-      border-color: #ffffff;
-      background:
-        repeating-linear-gradient(-45deg, rgba(255,255,255,0.04) 0, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 12px),
-        linear-gradient(145deg, #211c2d 0%, #19202d 55%, #241d29 100%);
-      animation: holoCardAura 3s ease-in-out infinite alternate;
+      background: linear-gradient(145deg, rgba(31, 25, 45, 0.9), rgba(16, 22, 34, 0.95) 55%, rgba(28, 22, 36, 0.92));
+      animation: holoGlow 4s ease-in-out infinite alternate;
     }
-    .card-top {
+
+    .card-main {
       display: flex;
-      gap: 14px;
-      padding: 14px;
+      gap: 16px;
+      padding: 16px;
     }
-    .cover {
-      width: 96px;
-      height: 128px;
-      object-fit: cover;
-      border: 2px solid var(--border);
-      background: #0a0e17;
+
+    .cover-wrap {
+      position: relative;
+      width: 102px;
       flex-shrink: 0;
     }
-    .card-body {
+
+    .cover {
+      width: 102px;
+      height: 136px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      background: #0b0f18;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+      display: block;
+    }
+
+    .votes-float {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: linear-gradient(135deg, #fb923c, #f97316);
+      color: #0b0d12;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-content {
       flex: 1;
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
-    .badges {
+
+    .status-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
       align-items: center;
+      gap: 6px;
     }
-    .badge {
-      font-family: 'Silkscreen', monospace;
-      font-size: 9px;
-      padding: 3px 6px;
-      border: 1px solid var(--border);
-      background: #0f1420;
-      color: var(--text);
-      white-space: nowrap;
-    }
-    .badge-playing { background: rgba(74, 222, 128, 0.2); border-color: #4ade80; color: #bbf7d0; }
-    .badge-approved { background: rgba(183, 216, 148, 0.16); border-color: var(--mint); color: var(--mint-hi); }
-    .badge-completed { background: rgba(251, 191, 36, 0.2); border-color: var(--amber); color: #fef3c7; }
-    .badge-dropped { background: rgba(148, 163, 184, 0.14); border-color: #64748b; color: #cbd5e1; }
-    .badge-steam { background: rgba(56, 189, 248, 0.16); border-color: #38bdf8; color: #bae6fd; text-decoration: none; }
-    .badge-retro { background: rgba(192, 132, 252, 0.18); border-color: #c084fc; color: #f3e8ff; }
-    .badge-votes { background: rgba(251, 146, 60, 0.2); border-color: #fb923c; color: #ffedd5; }
-    .title {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 18px;
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
       font-weight: 700;
-      color: #fff;
-      line-height: 1.2;
-      margin: 0;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.01em;
     }
-    .meta-grid {
+
+    .st-playing { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35); }
+    .st-approved { background: rgba(183, 216, 148, 0.13); color: var(--mint-hi); border: 1px solid rgba(183, 216, 148, 0.28); }
+    .st-completed { background: rgba(251, 191, 36, 0.15); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.35); }
+    .st-dropped { background: rgba(148, 163, 184, 0.12); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.25); }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+    }
+
+    .game-title {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 17.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .meta-list {
       display: flex;
       flex-direction: column;
       gap: 3px;
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--muted);
     }
-    .meta-grid strong { color: #dbe5f4; }
-    .note {
-      margin: 0 14px 10px;
-      padding: 7px 10px;
-      font-size: 12px;
-      font-style: italic;
-      color: #cbd5e1;
-      background: rgba(10, 14, 24, 0.55);
-      border-left: 3px solid var(--mint);
+
+    .meta-list strong {
+      color: var(--text-2);
+      font-weight: 600;
     }
+
+    .version-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .ver-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+
+    .ver-pill:hover { filter: brightness(1.12); }
+
+    .ver-steam {
+      background: rgba(56, 189, 248, 0.13);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+
+    .ver-retro {
+      background: rgba(192, 132, 252, 0.14);
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      color: #e9d5ff;
+    }
+
+    .ver-orig {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+
+    .viewer-quote {
+      margin: 0 16px 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(10, 13, 19, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12.5px;
+      color: var(--text-2);
+      font-style: italic;
+    }
+
+    /* FOOTER WITH MODERN TIER BADGE */
     .card-foot {
       margin-top: auto;
-      padding: 10px 14px;
-      background: #121722;
-      border-top: 2px solid rgba(54, 65, 90, 0.7);
+      padding: 11px 16px;
+      background: rgba(10, 13, 19, 0.52);
+      border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
-    .tier-tag {
+
+    .rec-who {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .tier-badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 3px 8px;
-      font-family: 'Silkscreen', monospace;
-      font-size: 10px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
       font-weight: 700;
-      border: 1.5px solid #0b0b0c;
-      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      max-width: 230px;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .tier-tag-viewer { background: #1e2432; color: #e2e8f0; border-color: #64748b; }
-    .tier-tag-follower { background: #b7d894; color: #040508; border-color: #e0f8c7; }
-    .tier-tag-vip {
-      background: linear-gradient(90deg, #b4b4c0, #ffffff, #d4d4de, #b4b4c0);
+
+    .tb-viewer {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-2);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .tb-follower {
+      background: rgba(183, 216, 148, 0.18);
+      color: var(--mint-hi);
+      border: 1px solid rgba(183, 216, 148, 0.45);
+    }
+    .tb-vip {
+      background: linear-gradient(90deg, #cbd5e1, #ffffff, #e2e8f0, #cbd5e1);
       background-size: 220% 100%;
-      color: #040508;
-      border-color: #ffffff;
-      animation: tierShimmer 3s linear infinite;
+      color: #0b0e14;
+      animation: tierShimmer 3.2s linear infinite;
     }
-    .tier-tag-sub_t1 {
+    .tb-sub_t1 {
       background: linear-gradient(90deg, #e5be67, #fff6d6, #f2d388, #e5be67);
       background-size: 220% 100%;
-      color: #040508;
-      border-color: #fff3c4;
+      color: #141008;
       animation: tierShimmer 2.8s linear infinite;
+      box-shadow: 0 2px 10px rgba(242, 211, 136, 0.25);
     }
-    .tier-tag-sub_t2 {
-      background: linear-gradient(90deg, #c084fc, #ffffff, #e9d5ff, #a855f7, #c084fc);
+    .tb-sub_t2 {
+      background: linear-gradient(90deg, #c084fc, #f5e9ff, #d8b4fe, #a855f7, #c084fc);
       background-size: 240% 100%;
-      color: #040508;
-      border-color: #f3e8ff;
+      color: #11091a;
       animation: tierShimmer 2.4s linear infinite;
+      box-shadow: 0 2px 12px rgba(192, 132, 252, 0.32);
     }
-    .tier-tag-sub_t3 {
+    .tb-sub_t3 {
       background: linear-gradient(90deg, #fff5c0, #e5c6ff, #b7f5ff, #ffffff, #ffe2a8);
       background-size: 260% 100%;
-      color: #040508;
-      border-color: #ffffff;
-      animation: tierShimmer 2s linear infinite;
+      color: #0c0f16;
+      animation: tierShimmer 2.1s linear infinite;
+      box-shadow: 0 2px 14px rgba(183, 245, 255, 0.36);
     }
+
     .rec-date {
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .supporters-line {
-      width: 100%;
-      font-size: 11px;
-      color: var(--mint);
-    }
-    .empty {
-      padding: 40px 20px;
-      text-align: center;
-      border: 2px dashed var(--border);
-      color: var(--muted);
-      background: rgba(15, 20, 32, 0.5);
-    }
-    .footer-meta {
-      margin-top: 26px;
-      text-align: center;
       font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .supporters-row {
+      width: 100%;
+      font-size: 12px;
+      color: var(--mint);
+      padding-top: 2px;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      padding: 48px 24px;
+      text-align: center;
+      border-radius: var(--radius-lg);
+      border: 1px dashed var(--border-hi);
+      background: rgba(18, 23, 34, 0.5);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-meta {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12.5px;
       color: var(--muted);
     }
   </style>
@@ -353,46 +590,52 @@
 <body>
   <div class="wrap">
     <header class="hero">
-      <div class="hero-brand">
-        <div class="hero-pill">16-BIT</div>
+      <div class="hero-left">
+        <div class="brand-mark">EP</div>
         <div>
-          <h1 id="pageTitle">BACKLOG DE LA COMUNIDAD · ELXPAOLO</h1>
-          <p>Juegos recomendados por el chat con Puntos del Canal en Twitch</p>
+          <h1 id="pageTitle">Backlog de la Comunidad</h1>
+          <p class="hero-sub">Juegos recomendados por el chat de <strong id="heroChannel">ELXPAOLO</strong> con Puntos del Canal en Twitch</p>
         </div>
       </div>
-      <div class="hero-links">
-        <a class="link-btn" href="https://twitch.tv/elXpaolo" target="_blank" rel="noopener">🟣 Twitch</a>
-        <a class="link-btn" href="https://youtube.com/@elXpaolo" target="_blank" rel="noopener">🔴 YouTube</a>
-        <a class="link-btn" href="https://backloggd.com/u/elxPaolo/" target="_blank" rel="noopener">📘 Backloggd</a>
+
+      <div class="hero-right">
+        <div class="hero-links">
+          <a class="social-pill" href="https://twitch.tv/elXpaolo" target="_blank" rel="noopener">Twitch</a>
+          <a class="social-pill" href="https://youtube.com/@elXpaolo" target="_blank" rel="noopener">YouTube</a>
+          <a class="social-pill" href="https://backloggd.com/u/elxPaolo/" target="_blank" rel="noopener">Backloggd</a>
+        </div>
+        <div id="statsRow" class="stats-strip"></div>
       </div>
     </header>
 
-    <section class="stats-row" id="statsRow"></section>
-
     <section class="controls">
-      <div class="status-tabs" id="statusTabs">
-        <button class="stab active" data-st="all" type="button">📚 Todos</button>
-        <button class="stab" data-st="playing" type="button">🎮 Jugando Ahora</button>
-        <button class="stab" data-st="approved" type="button">⏳ En Backlog</button>
-        <button class="stab" data-st="completed" type="button">🏆 Completados</button>
+      <div class="controls-top">
+        <div class="status-tabs" id="statusTabs">
+          <button class="stab active" data-st="all" type="button">Todos</button>
+          <button class="stab" data-st="playing" type="button">Jugando ahora</button>
+          <button class="stab" data-st="approved" type="button">En backlog</button>
+          <button class="stab" data-st="completed" type="button">Completados</button>
+        </div>
+        <div id="resultCount" class="result-count">0 juegos</div>
       </div>
+
       <div class="filter-row">
         <input id="qSearch" class="input" type="search" placeholder="Buscar juego, desarrolladora, consola o viewer...">
         <select id="fPlatform" class="select">
-          <option value="all">Todas las versiones</option>
-          <option value="steam">🖥️ Disponible en Steam</option>
-          <option value="retro">🕹️ Juegos Retro</option>
+          <option value="all">Todas las plataformas</option>
+          <option value="steam">Mejor versión en Steam</option>
+          <option value="retro">Juegos Retro</option>
         </select>
         <select id="fTier" class="select">
-          <option value="all">Todos los Tiers</option>
-          <option value="subs">⭐ Solo Subs (T1/T2/T3)</option>
-          <option value="vip">◆ VIP / Mod / Host</option>
-          <option value="follower">♥ Seguidores</option>
+          <option value="all">Todos los niveles</option>
+          <option value="subs">Solo Suscriptores (T1 / T2 / T3)</option>
+          <option value="vip">VIP / Mod / Host</option>
+          <option value="follower">Seguidores</option>
         </select>
         <select id="fSort" class="select">
-          <option value="votes">Orden: Más apoyados / Recientes</option>
+          <option value="votes">Orden: Más apoyados</option>
           <option value="newest">Orden: Más recientes</option>
-          <option value="oldest">Orden: Más antiguos primero</option>
+          <option value="oldest">Orden: Más antiguos</option>
           <option value="short">Orden: Más cortos (horas)</option>
           <option value="az">Orden: A → Z</option>
         </select>
@@ -400,7 +643,7 @@
     </section>
 
     <main id="cardsGrid" class="grid"></main>
-    <div id="footerMeta" class="footer-meta">Cargando catálogo...</div>
+    <footer id="footerMeta" class="footer-meta">Cargando catálogo...</footer>
   </div>
 
   <script>
@@ -414,14 +657,15 @@
       const activeGistFile = BAKED_GIST_FILE && !BAKED_GIST_FILE.startsWith('__') ? BAKED_GIST_FILE : 'elxpaolo-backlog.json';
 
       const FALLBACK_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="240" viewBox="0 0 180 240"><rect width="180" height="240" fill="#121722"/><rect x="6" y="6" width="168" height="228" fill="none" stroke="#36415a" stroke-width="4"/><text x="90" y="130" fill="#b7d894" font-family="monospace" font-size="38" text-anchor="middle">🎮</text></svg>'
+        '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="240" viewBox="0 0 180 240"><rect width="180" height="240" rx="16" fill="#121722"/><text x="90" y="132" fill="#b7d894" font-family="sans-serif" font-size="42" text-anchor="middle">🎮</text></svg>'
       );
-      const TIER_ICONS = { viewer: '♪', follower: '♥', vip: '◆', sub_t1: '★', sub_t2: '✦', sub_t3: '✧' };
+
+      const TIER_ICONS = { viewer: '•', follower: '♥', vip: '◆', sub_t1: '★', sub_t2: '✦', sub_t3: '✧' };
       const STATUS_MAP = {
-        playing: { cls: 'badge-playing', label: '🎮 JUGANDO' },
-        approved: { cls: 'badge-approved', label: '📚 EN BACKLOG' },
-        completed: { cls: 'badge-completed', label: '🏆 COMPLETADO' },
-        dropped: { cls: 'badge-dropped', label: '⏸️ PAUSADO' }
+        playing: { cls: 'st-playing', label: 'Jugando ahora', dot: true },
+        approved: { cls: 'st-approved', label: 'En backlog', dot: false },
+        completed: { cls: 'st-completed', label: 'Completado', dot: false },
+        dropped: { cls: 'st-dropped', label: 'En pausa', dot: false }
       };
 
       let data = { channel: 'ELXPAOLO', items: [], stats: {} };
@@ -438,14 +682,12 @@
       }
 
       async function loadData() {
-        // 1. Live local API when served by Game Release Radar (:3008/backlog)
         if (!queryGist && (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || /^192\.168\.|^10\./.test(location.hostname))) {
           try {
             const r = await fetch('/api/backlog/public', { cache: 'no-store' });
             if (r.ok) { data = await r.json(); render(); return; }
           } catch {}
         }
-        // 2. Live Public GitHub Gist (~1-2s instant updates on GitHub Pages / Cloudflare Pages!)
         if (activeGistId) {
           try {
             const r = await fetch(`https://api.github.com/gists/${encodeURIComponent(activeGistId)}?t=${Date.now()}`, { cache: 'no-store' });
@@ -460,7 +702,6 @@
             }
           } catch {}
         }
-        // 3. Local static JSON fallback beside index.html
         try {
           const r = await fetch(`./backlog-data.json?t=${Date.now()}`, { cache: 'no-store' });
           if (r.ok) { data = await r.json(); render(); return; }
@@ -470,14 +711,13 @@
 
       function render() {
         const ch = data.channel || 'ELXPAOLO';
-        $('pageTitle').textContent = `BACKLOG DE LA COMUNIDAD · ${ch.toUpperCase()}`;
+        $('heroChannel').textContent = ch;
         const st = data.stats || {};
         $('statsRow').innerHTML = `
-          <div class="stat-box"><div class="stat-label">TOTAL</div><div class="stat-val">${st.total ?? data.items.length}</div></div>
-          <div class="stat-box"><div class="stat-label">EN BACKLOG</div><div class="stat-val">${st.approved ?? 0}</div></div>
-          <div class="stat-box"><div class="stat-label">JUGANDO</div><div class="stat-val">${st.playing ?? 0}</div></div>
-          <div class="stat-box"><div class="stat-label">COMPLETADOS</div><div class="stat-val">${st.completed ?? 0}</div></div>
-          <div class="stat-box"><div class="stat-label">STEAM / RETRO</div><div class="stat-val">${st.steam ?? 0} / ${st.retro ?? 0}</div></div>
+          <span class="stat-chip accent"><strong>${st.approved ?? 0}</strong> en backlog</span>
+          <span class="stat-chip"><strong>${st.playing ?? 0}</strong> jugando</span>
+          <span class="stat-chip"><strong>${st.completed ?? 0}</strong> completados</span>
+          <span class="stat-chip"><strong>${st.steam ?? 0}</strong> Steam · <strong>${st.retro ?? 0}</strong> Retro</span>
         `;
 
         const q = ($('qSearch').value || '').trim().toLowerCase();
@@ -509,65 +749,74 @@
           return (b.votesCount || 1) - (a.votesCount || 1) || Date.parse(b.recommendedAt || 0) - Date.parse(a.recommendedAt || 0);
         });
 
+        $('resultCount').textContent = `${list.length} ${list.length === 1 ? 'juego' : 'juegos'}`;
+
         $('cardsGrid').innerHTML = list.length ? list.map((it) => {
           const stInfo = STATUS_MAP[it.status] || STATUS_MAP.approved;
           const tier = it.recommenderTier || 'viewer';
-          const tIcon = TIER_ICONS[tier] || '♪';
-          const tierLabel = it.recommenderBadge ? `${it.recommenderBadge} · @${it.recommendedBy}` : `@${it.recommendedBy}`;
+          const tIcon = TIER_ICONS[tier] || '•';
+          const tierText = it.recommenderBadge ? `${it.recommenderBadge} · @${it.recommendedBy}` : `@${it.recommendedBy}`;
           const cover = it.coverUrl || it.fallbackCoverUrl || FALLBACK_SVG;
           const fb = it.fallbackCoverUrl && it.fallbackCoverUrl !== cover ? it.fallbackCoverUrl : FALLBACK_SVG;
 
           const versionBadge = it.bestVersionType === 'steam'
             ? (it.steamUrl
-              ? `<a class="badge badge-steam" href="${esc(it.steamUrl)}" target="_blank" rel="noopener">🖥️ ${esc(it.bestVersionLabel)}${it.steamPriceClp ? ` · ${esc(it.steamPriceClp)}` : ''}</a>`
-              : `<span class="badge badge-steam">🖥️ ${esc(it.bestVersionLabel)}</span>`)
-            : `<span class="badge badge-retro">🕹️ ${esc(it.bestVersionLabel || it.originalConsole || 'Consola')}</span>`;
+              ? `<a class="ver-pill ver-steam" href="${esc(it.steamUrl)}" target="_blank" rel="noopener">🖥️ ${esc(it.bestVersionLabel)}${it.steamPriceClp ? ` · ${esc(it.steamPriceClp)}` : ''} ↗</a>`
+              : `<span class="ver-pill ver-steam">🖥️ ${esc(it.bestVersionLabel)}</span>`)
+            : `<span class="ver-pill ver-retro">🕹️ ${esc(it.bestVersionLabel || it.originalConsole || 'Consola')}</span>`;
 
-          const origRetroBadge = it.bestVersionType === 'steam' && it.isRetro && it.originalConsole
-            ? `<span class="badge badge-retro">ORIG: ${esc(it.originalConsole)}</span>`
+          const origBadge = it.bestVersionType === 'steam' && it.isRetro && it.originalConsole
+            ? `<span class="ver-pill ver-orig">Original: ${esc(it.originalConsole)}</span>`
             : '';
 
-          const votesBadge = (it.votesCount || 1) > 1
-            ? `<span class="badge badge-votes">🔥 ×${it.votesCount} APOYOS</span>`
+          const votesFloat = (it.votesCount || 1) > 1
+            ? `<span class="votes-float" title="Recomendado por ${it.votesCount} personas">🔥 ×${it.votesCount}</span>`
             : '';
 
           const supportersHtml = (it.supporters || []).length
-            ? `<div class="supporters-line">Apoyado también por: ${it.supporters.map((s) => `@${esc(s.username)}`).join(', ')}</div>`
+            ? `<div class="supporters-row">También recomendado por ${it.supporters.map((s) => `@${esc(s.username)}`).join(', ')}</div>`
             : '';
+
+          const devText = (it.developers || []).join(', ') || 'Desarrolladora por confirmar';
+          const durText = it.estimatedHours ? ` · ~${it.estimatedHours} h` : '';
 
           return `
             <article class="card tier-${esc(tier)}">
-              <div class="card-top">
-                <img class="cover" src="${esc(cover)}" alt="" loading="lazy" data-fb="${esc(fb)}" onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';}else{this.onerror=null;this.src='${FALLBACK_SVG}';}">
-                <div class="card-body">
-                  <div class="badges">
-                    <span class="badge ${stInfo.cls}">${stInfo.label}</span>
-                    ${votesBadge}
+              <div class="card-main">
+                <div class="cover-wrap">
+                  <img class="cover" src="${esc(cover)}" alt="${esc(it.name)}" loading="lazy" data-fb="${esc(fb)}" onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';}else{this.onerror=null;this.src='${FALLBACK_SVG}';}">
+                  ${votesFloat}
+                </div>
+                <div class="card-content">
+                  <div class="status-row">
+                    <span class="status-pill ${stInfo.cls}">${stInfo.dot ? '<span class="live-dot"></span>' : ''}${stInfo.label}</span>
                   </div>
-                  <h2 class="title">${esc(it.name)}</h2>
-                  <div class="badges">
+                  <h2 class="game-title" title="${esc(it.name)}">${esc(it.name)}</h2>
+                  <div class="meta-list">
+                    <div><strong>${esc(devText)}</strong></div>
+                    <div>Lanzamiento: <strong>${esc(it.releaseHuman || 'Sin fecha')}</strong>${esc(durText)}</div>
+                  </div>
+                  <div class="version-row">
                     ${versionBadge}
-                    ${origRetroBadge}
-                  </div>
-                  <div class="meta-grid">
-                    <div>🛠️ <strong>${esc((it.developers || []).join(', ') || 'Estudio por confirmar')}</strong></div>
-                    <div>📅 <strong>${esc(it.releaseHuman || 'Sin fecha')}</strong>${it.estimatedHours ? ` · ⏱️ ~${it.estimatedHours} h` : ''}</div>
+                    ${origBadge}
                   </div>
                 </div>
               </div>
-              ${it.viewerNote ? `<div class="note">"${esc(it.viewerNote)}"</div>` : ''}
+              ${it.viewerNote ? `<div class="viewer-quote">“${esc(it.viewerNote)}”</div>` : ''}
               <div class="card-foot">
-                <span class="tier-tag tier-tag-${esc(tier)}">${tIcon} ${esc(tierLabel)}</span>
-                <span class="rec-date">📅 ${esc(fmtDate(it.recommendedAt))}</span>
+                <div class="rec-who">
+                  <span class="tier-badge tb-${esc(tier)}" title="Recomendado por @${esc(it.recommendedBy)}">${tIcon} ${esc(tierText)}</span>
+                </div>
+                <span class="rec-date">${esc(fmtDate(it.recommendedAt))}</span>
                 ${supportersHtml}
               </div>
             </article>
           `;
-        }).join('') : '<div class="empty">Aún no hay juegos en esta vista del Backlog de la Comunidad.</div>';
+        }).join('') : '<div class="empty">Todavía no hay juegos en esta categoría. ¡Canjea Puntos del Canal en Twitch para recomendar el primero!</div>';
 
         $('footerMeta').textContent = data.updatedAt
-          ? `Actualizado: ${new Date(data.updatedAt).toLocaleString('es-CL')} · Backlog interactivo de la comunidad ${ch}`
-          : `Backlog interactivo de la comunidad ${ch}`;
+          ? `Última actualización: ${new Date(data.updatedAt).toLocaleString('es-CL')} · Comunidad ${ch}`
+          : `Comunidad ${ch}`;
       }
 
       $('statusTabs').addEventListener('click', (e) => {
