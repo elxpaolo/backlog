@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <!-- Lightweight CDNs for modern vector icons, 3D holographic card tilt & celebration effects -->
-  <script defer src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <!-- Iconify (Phosphor Duotone + Simple Icons real brand/console logos), 3D Tilt & Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/@iconify/iconify@3.1.1/dist/iconify.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <style>
@@ -16,7 +16,7 @@
       --bg: #080b11;
       --surface: #111622;
       --surface-2: #171f30;
-      --glass: rgba(16, 22, 34, 0.72);
+      --glass: rgba(16, 22, 34, 0.78);
       --border: rgba(255, 255, 255, 0.08);
       --border-hi: rgba(255, 255, 255, 0.16);
       --mint: #b7d894;
@@ -24,7 +24,10 @@
       --text: #f1f5f9;
       --text-2: #cbd5e1;
       --muted: #8b9bb4;
-      --steam: #38bdf8;
+      --steam: #66c0f4;
+      --nintendo: #f87171;
+      --ps: #60a5fa;
+      --xbox: #4ade80;
       --retro: #c084fc;
       --gold: #f2d388;
       --emerald: #34d399;
@@ -49,7 +52,7 @@
       overflow-x: hidden;
     }
 
-    /* AMBIENT ANIMATED MESH BACKDROP (GPU lightweight) */
+    /* AMBIENT ANIMATED MESH BACKDROP */
     .bg-mesh {
       position: fixed;
       inset: 0;
@@ -62,56 +65,38 @@
       position: absolute;
       border-radius: 50%;
       filter: blur(95px);
-      opacity: 0.38;
+      opacity: 0.36;
       will-change: transform;
     }
 
     .orb-1 {
-      width: 560px;
-      height: 560px;
-      top: -180px;
-      right: -120px;
+      width: 560px; height: 560px; top: -180px; right: -120px;
       background: radial-gradient(circle, rgba(183, 216, 148, 0.42), transparent 70%);
       animation: floatOrb1 18s ease-in-out infinite alternate;
     }
-
     .orb-2 {
-      width: 520px;
-      height: 520px;
-      top: 32%;
-      left: -180px;
+      width: 520px; height: 520px; top: 32%; left: -180px;
       background: radial-gradient(circle, rgba(99, 102, 241, 0.34), transparent 70%);
       animation: floatOrb2 22s ease-in-out infinite alternate;
     }
-
     .orb-3 {
-      width: 480px;
-      height: 480px;
-      bottom: -160px;
-      right: 18%;
+      width: 480px; height: 480px; bottom: -160px; right: 18%;
       background: radial-gradient(circle, rgba(192, 132, 252, 0.28), transparent 70%);
       animation: floatOrb1 25s ease-in-out infinite alternate-reverse;
     }
-
     .bg-grid {
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
       background-size: 48px 48px;
       mask-image: radial-gradient(ellipse at top, #000 35%, transparent 80%);
       -webkit-mask-image: radial-gradient(ellipse at top, #000 35%, transparent 80%);
     }
 
-    @keyframes floatOrb1 {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-45px, 38px) scale(1.1); }
-    }
-    @keyframes floatOrb2 {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(55px, -35px) scale(1.12); }
-    }
+    @keyframes floatOrb1 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(-45px, 38px) scale(1.1); } }
+    @keyframes floatOrb2 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(55px, -35px) scale(1.12); } }
 
     .wrap {
       position: relative;
@@ -121,18 +106,21 @@
       padding: 28px 20px 72px;
     }
 
-    .lucide {
-      width: 15px;
-      height: 15px;
-      stroke-width: 2.2;
+    .ico {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
       flex-shrink: 0;
+      vertical-align: -0.15em;
     }
+    .ico-sm { width: 14px; height: 14px; }
+    .ico-lg { width: 20px; height: 20px; }
 
     /* HERO HEADER */
     .hero {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, rgba(24, 33, 50, 0.86), rgba(14, 19, 30, 0.92));
+      background: linear-gradient(135deg, rgba(24, 33, 50, 0.88), rgba(14, 19, 30, 0.94));
       border: 1px solid var(--border-hi);
       border-radius: var(--radius-xl);
       padding: 26px 30px;
@@ -151,7 +139,7 @@
       position: absolute;
       inset: 0 0 auto 0;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(183, 216, 148, 0.55), rgba(192, 132, 252, 0.35), transparent);
+      background: linear-gradient(90deg, transparent, rgba(183, 216, 148, 0.6), rgba(192, 132, 252, 0.4), transparent);
       pointer-events: none;
     }
 
@@ -163,31 +151,29 @@
     }
 
     .brand-mark {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
+      width: 58px;
+      height: 58px;
+      border-radius: 17px;
       background: linear-gradient(135deg, var(--mint-hi), var(--mint) 55%, #75ad5a);
       color: #071008;
       display: grid;
       place-items: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 21px;
-      letter-spacing: -0.04em;
       flex-shrink: 0;
       box-shadow: 0 10px 28px rgba(183, 216, 148, 0.3), inset 0 1px 0 rgba(255,255,255,0.65);
     }
+
+    .brand-mark .ico { width: 30px; height: 30px; }
 
     .hero-eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       color: var(--mint);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .hero h1 {
@@ -229,7 +215,7 @@
     .social-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       padding: 8px 14px;
       border-radius: var(--radius-pill);
       background: rgba(255, 255, 255, 0.05);
@@ -242,19 +228,19 @@
       transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .social-pill:hover {
-      background: rgba(183, 216, 148, 0.14);
-      border-color: rgba(183, 216, 148, 0.5);
-      color: var(--mint-hi);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-    }
-
+    .social-pill:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3); color: #fff; }
+    .social-pill.is-twitch:hover { background: rgba(145, 70, 255, 0.22); border-color: rgba(169, 112, 255, 0.65); }
+    .social-pill.is-twitch .ico { color: #a970ff; }
+    .social-pill.is-youtube:hover { background: rgba(255, 43, 43, 0.18); border-color: rgba(255, 92, 92, 0.6); }
+    .social-pill.is-youtube .ico { color: #ff4d4d; }
+    .social-pill.is-backloggd:hover { background: rgba(234, 88, 12, 0.18); border-color: rgba(251, 146, 60, 0.6); }
+    .social-pill.is-backloggd .ico { color: #fb923c; }
     .social-pill.btn-surprise {
       background: linear-gradient(135deg, rgba(183, 216, 148, 0.22), rgba(99, 102, 241, 0.22));
-      border-color: rgba(183, 216, 148, 0.45);
+      border-color: rgba(183, 216, 148, 0.5);
       color: var(--mint-hi);
     }
+    .social-pill.btn-surprise:hover { border-color: var(--mint-hi); }
 
     .stats-strip {
       display: flex;
@@ -268,7 +254,7 @@
       gap: 6px;
       padding: 5px 12px;
       border-radius: var(--radius-pill);
-      background: rgba(8, 11, 17, 0.65);
+      background: rgba(8, 11, 17, 0.68);
       border: 1px solid var(--border);
       font-size: 12px;
       color: var(--muted);
@@ -276,54 +262,40 @@
     }
 
     .stat-chip strong { color: #fff; font-weight: 700; }
-    .stat-chip.accent strong { color: var(--mint-hi); }
+    .stat-chip .ico { width: 14px; height: 14px; }
+    .stat-chip.accent strong, .stat-chip.accent .ico { color: var(--mint-hi); }
+    .stat-chip.playing .ico { color: var(--emerald); }
+    .stat-chip.done .ico { color: var(--gold); }
+    .stat-chip.steam .ico { color: var(--steam); }
+    .stat-chip.retro .ico { color: var(--retro); }
 
     /* FEATURED NOW PLAYING SPOTLIGHT */
     .spotlight {
       position: relative;
       overflow: hidden;
       border-radius: var(--radius-xl);
-      border: 1px solid rgba(52, 211, 153, 0.4);
+      border: 1px solid rgba(52, 211, 153, 0.42);
       background: #101724;
       margin-bottom: 20px;
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45), 0 0 32px rgba(52, 211, 153, 0.1);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45), 0 0 32px rgba(52, 211, 153, 0.12);
       cursor: pointer;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
-
-    .spotlight:hover {
-      transform: translateY(-2px);
-      border-color: rgba(52, 211, 153, 0.7);
-    }
-
+    .spotlight:hover { transform: translateY(-2px); border-color: rgba(52, 211, 153, 0.75); }
     .spotlight-bg {
-      position: absolute;
-      inset: -20px;
-      background-size: cover;
-      background-position: center;
+      position: absolute; inset: -20px;
+      background-size: cover; background-position: center;
       filter: blur(28px) saturate(1.3) brightness(0.32);
-      transform: scale(1.1);
-      pointer-events: none;
+      transform: scale(1.1); pointer-events: none;
     }
-
     .spotlight-inner {
-      position: relative;
-      z-index: 1;
-      padding: 20px 24px;
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
+      position: relative; z-index: 1; padding: 20px 24px;
+      display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
     }
-
     .spotlight-cover {
-      width: 84px;
-      height: 112px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
-      flex-shrink: 0;
+      width: 84px; height: 112px; border-radius: 12px; object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55); flex-shrink: 0;
     }
 
     /* CONTROLS BAR */
@@ -370,12 +342,11 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       transition: all 0.18s ease;
     }
 
     .stab:hover { background: rgba(255, 255, 255, 0.09); color: var(--text); }
-
     .stab.active {
       background: var(--mint);
       color: #081009;
@@ -383,16 +354,13 @@
       box-shadow: 0 4px 18px rgba(183, 216, 148, 0.28);
     }
 
-    .controls-right-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
     .result-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 13px;
       color: var(--muted);
-      font-weight: 500;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
 
@@ -406,28 +374,30 @@
       .filter-row { grid-template-columns: 1fr 1fr; }
       .controls { position: static; }
     }
-    @media (max-width: 520px) {
-      .filter-row { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 520px) { .filter-row { grid-template-columns: 1fr; } }
 
-    .search-box {
+    .field-icon-wrap {
       position: relative;
       display: flex;
       align-items: center;
     }
 
-    .search-box .lucide {
+    .field-icon-wrap > .ico {
       position: absolute;
       left: 12px;
-      color: #64748b;
+      color: var(--mint);
+      opacity: 0.78;
       pointer-events: none;
     }
 
-    .search-box .input { padding-left: 36px; }
+    .field-icon-wrap .input,
+    .field-icon-wrap .select {
+      padding-left: 36px;
+    }
 
     .input, .select {
       width: 100%;
-      background: rgba(8, 11, 17, 0.72);
+      background: rgba(8, 11, 17, 0.74);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
@@ -452,26 +422,21 @@
       gap: 20px;
     }
 
-    @media (max-width: 440px) {
-      .grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 440px) { .grid { grid-template-columns: 1fr; } }
 
     @keyframes cardEnter {
       from { opacity: 0; transform: translateY(14px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-
     @keyframes tierShimmer {
       0% { background-position: 0% 50%; }
       100% { background-position: 220% 50%; }
     }
-
     @keyframes holoBorderPulse {
       0% { border-color: rgba(255, 245, 192, 0.65); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44), 0 0 24px rgba(255, 245, 192, 0.16); }
       50% { border-color: rgba(229, 198, 255, 0.8); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44), 0 0 28px rgba(229, 198, 255, 0.24); }
       100% { border-color: rgba(183, 245, 255, 0.8); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44), 0 0 28px rgba(183, 245, 255, 0.24); }
     }
-
     @keyframes pulseDot {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.45); opacity: 0.45; }
@@ -492,12 +457,8 @@
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .card:hover {
-      border-color: var(--border-hi);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
-    }
+    .card:hover { border-color: var(--border-hi); box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5); }
 
-    /* Soft ambient cover glow inside top of card */
     .card-ambient {
       position: absolute;
       inset: 0 0 auto 0;
@@ -511,17 +472,10 @@
     }
     .card:hover .card-ambient { opacity: 0.26; }
 
-    /* Tier-specific card borders & glows */
     .card.tier-follower { border-color: rgba(183, 216, 148, 0.3); }
     .card.tier-vip { border-color: rgba(226, 232, 240, 0.36); }
-    .card.tier-sub_t1 {
-      border-color: rgba(242, 211, 136, 0.52);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 22px rgba(242, 211, 136, 0.12);
-    }
-    .card.tier-sub_t2 {
-      border-color: rgba(215, 183, 255, 0.62);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), 0 0 26px rgba(192, 132, 252, 0.18);
-    }
+    .card.tier-sub_t1 { border-color: rgba(242, 211, 136, 0.52); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 22px rgba(242, 211, 136, 0.12); }
+    .card.tier-sub_t2 { border-color: rgba(215, 183, 255, 0.62); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), 0 0 26px rgba(192, 132, 252, 0.18); }
     .card.tier-sub_t3 {
       background: linear-gradient(145deg, rgba(31, 24, 48, 0.92), rgba(15, 22, 34, 0.95) 55%, rgba(28, 21, 38, 0.92));
       animation: cardEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both, holoBorderPulse 3.8s ease-in-out infinite alternate;
@@ -535,354 +489,185 @@
       padding: 16px;
     }
 
-    .cover-wrap {
-      position: relative;
-      width: 104px;
-      flex-shrink: 0;
-    }
-
+    .cover-wrap { position: relative; width: 104px; flex-shrink: 0; }
     .cover {
-      width: 104px;
-      height: 138px;
-      object-fit: cover;
-      border-radius: var(--radius-md);
-      background: #0b0f18;
+      width: 104px; height: 138px; object-fit: cover;
+      border-radius: var(--radius-md); background: #0b0f18;
       border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.48);
-      display: block;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.48); display: block;
       transition: transform 0.25s ease;
     }
-
     .card:hover .cover { transform: scale(1.03); }
 
     .votes-float {
-      position: absolute;
-      top: -7px;
-      right: -7px;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
+      position: absolute; top: -7px; right: -7px;
+      display: inline-flex; align-items: center; gap: 3px;
       background: linear-gradient(135deg, #fb923c, #f97316);
-      color: #090c12;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: var(--radius-pill);
-      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+      color: #090c12; font-size: 11px; font-weight: 800;
+      padding: 3px 8px; border-radius: var(--radius-pill);
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.45);
     }
 
-    .votes-float .lucide { width: 12px; height: 12px; }
-
     .card-content {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
+      flex: 1; min-width: 0;
+      display: flex; flex-direction: column; gap: 7px;
     }
 
     .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: var(--radius-pill);
-      width: fit-content;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 700; padding: 3px 10px;
+      border-radius: var(--radius-pill); width: fit-content;
     }
-
     .st-playing { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.38); }
     .st-approved { background: rgba(183, 216, 148, 0.13); color: var(--mint-hi); border: 1px solid rgba(183, 216, 148, 0.28); }
     .st-completed { background: rgba(251, 191, 36, 0.16); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.38); }
     .st-dropped { background: rgba(148, 163, 184, 0.12); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.25); }
 
     .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 10px #34d399;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #34d399; box-shadow: 0 0 10px #34d399;
       animation: pulseDot 1.6s ease-in-out infinite;
     }
 
     .game-title {
       margin: 0;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 18px;
-      font-weight: 700;
-      line-height: 1.24;
-      color: #ffffff;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      font-size: 18px; font-weight: 700; line-height: 1.24; color: #ffffff;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
 
     .meta-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 12.5px;
-      color: var(--muted);
+      display: flex; flex-direction: column; gap: 4px;
+      font-size: 12.5px; color: var(--muted);
     }
 
     .meta-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      display: flex; align-items: center; gap: 6px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-
-    .meta-item .lucide { width: 13px; height: 13px; color: #64748b; }
+    .meta-item .ico { width: 14px; height: 14px; color: #7c8da8; }
     .meta-item strong { color: var(--text-2); font-weight: 600; }
 
-    .version-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 2px;
-    }
+    .version-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
 
     .ver-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 8px;
+      font-size: 12px; font-weight: 600; text-decoration: none;
       transition: filter 0.15s ease, transform 0.15s ease;
     }
-
-    .ver-pill .lucide { width: 13px; height: 13px; }
     .ver-pill:hover { filter: brightness(1.15); transform: translateY(-1px); }
 
-    .ver-steam { background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.38); color: #bae6fd; }
-    .ver-retro { background: rgba(192, 132, 252, 0.14); border: 1px solid rgba(192, 132, 252, 0.38); color: #e9d5ff; }
+    .ver-steam { background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(102, 192, 244, 0.4); color: #bae6fd; }
+    .ver-steam .ico { color: #66c0f4; }
+    .ver-nintendo { background: rgba(248, 113, 113, 0.14); border: 1px solid rgba(248, 113, 113, 0.4); color: #fecaca; }
+    .ver-nintendo .ico { color: #f87171; }
+    .ver-ps { background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(96, 165, 250, 0.42); color: #bfdbfe; }
+    .ver-ps .ico { color: #60a5fa; }
+    .ver-xbox { background: rgba(74, 222, 128, 0.14); border: 1px solid rgba(74, 222, 128, 0.38); color: #bbf7d0; }
+    .ver-xbox .ico { color: #4ade80; }
+    .ver-retro { background: rgba(192, 132, 252, 0.14); border: 1px solid rgba(192, 132, 252, 0.4); color: #e9d5ff; }
+    .ver-retro .ico { color: #c084fc; }
     .ver-orig { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--muted); font-size: 11.5px; }
 
     .viewer-quote {
-      position: relative;
-      z-index: 1;
-      margin: 0 16px 12px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      background: rgba(8, 11, 17, 0.56);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 12.5px;
-      color: var(--text-2);
-      font-style: italic;
+      position: relative; z-index: 1;
+      margin: 0 16px 12px; padding: 9px 12px; border-radius: 10px;
+      background: rgba(8, 11, 17, 0.56); border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12.5px; color: var(--text-2); font-style: italic;
+      display: flex; align-items: flex-start; gap: 8px;
     }
+    .viewer-quote .ico { color: var(--mint); opacity: 0.7; margin-top: 2px; }
 
     /* CARD FOOTER + TIER BADGES */
     .card-foot {
-      position: relative;
-      z-index: 1;
-      margin-top: auto;
-      padding: 11px 16px;
-      background: rgba(8, 11, 17, 0.56);
+      position: relative; z-index: 1; margin-top: auto;
+      padding: 11px 16px; background: rgba(8, 11, 17, 0.58);
       border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
     }
 
     .tier-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 11px;
-      border-radius: var(--radius-pill);
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      max-width: 240px;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 11px; border-radius: var(--radius-pill);
+      font-size: 12px; font-weight: 700; white-space: nowrap;
+      max-width: 245px; overflow: hidden; text-overflow: ellipsis;
     }
-
-    .tier-badge .lucide { width: 12px; height: 12px; }
+    .tier-badge .ico { width: 14px; height: 14px; }
 
     .tb-viewer { background: rgba(255, 255, 255, 0.08); color: var(--text-2); border: 1px solid rgba(255, 255, 255, 0.14); }
     .tb-follower { background: rgba(183, 216, 148, 0.18); color: var(--mint-hi); border: 1px solid rgba(183, 216, 148, 0.45); }
     .tb-vip {
       background: linear-gradient(90deg, #cbd5e1, #ffffff, #e2e8f0, #cbd5e1);
-      background-size: 220% 100%;
-      color: #0b0e14;
-      animation: tierShimmer 3.2s linear infinite;
+      background-size: 220% 100%; color: #0b0e14; animation: tierShimmer 3.2s linear infinite;
     }
     .tb-sub_t1 {
       background: linear-gradient(90deg, #e5be67, #fff6d6, #f2d388, #e5be67);
-      background-size: 220% 100%;
-      color: #141008;
-      animation: tierShimmer 2.8s linear infinite;
+      background-size: 220% 100%; color: #141008; animation: tierShimmer 2.8s linear infinite;
       box-shadow: 0 2px 12px rgba(242, 211, 136, 0.28);
     }
     .tb-sub_t2 {
       background: linear-gradient(90deg, #c084fc, #f5e9ff, #d8b4fe, #a855f7, #c084fc);
-      background-size: 240% 100%;
-      color: #11091a;
-      animation: tierShimmer 2.4s linear infinite;
+      background-size: 240% 100%; color: #11091a; animation: tierShimmer 2.4s linear infinite;
       box-shadow: 0 2px 14px rgba(192, 132, 252, 0.35);
     }
     .tb-sub_t3 {
       background: linear-gradient(90deg, #fff5c0, #e5c6ff, #b7f5ff, #ffffff, #ffe2a8);
-      background-size: 260% 100%;
-      color: #0c0f16;
-      animation: tierShimmer 2s linear infinite;
+      background-size: 260% 100%; color: #0c0f16; animation: tierShimmer 2s linear infinite;
       box-shadow: 0 2px 16px rgba(183, 245, 255, 0.42);
     }
 
-    .rec-date {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 12px;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .supporters-row {
-      width: 100%;
-      font-size: 12px;
-      color: var(--mint);
-    }
+    .rec-date { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .supporters-row { width: 100%; font-size: 12px; color: var(--mint); display: flex; align-items: center; gap: 5px; }
 
     /* DETAIL MODAL */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(5, 8, 14, 0.8);
-      backdrop-filter: blur(10px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(5, 8, 14, 0.82); backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
       animation: fadeIn 0.2s ease;
     }
-
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
     .modal-card {
-      position: relative;
-      width: min(680px, 100%);
-      max-height: 90vh;
-      overflow-y: auto;
-      background: #111622;
-      border: 1px solid var(--border-hi);
-      border-radius: 22px;
+      position: relative; width: min(680px, 100%); max-height: 90vh; overflow-y: auto;
+      background: #111622; border: 1px solid var(--border-hi); border-radius: 22px;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
     }
-
     .modal-hero-bg {
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 220px;
-      background-size: cover;
-      background-position: center;
-      filter: blur(28px) brightness(0.36) saturate(1.3);
-      pointer-events: none;
+      position: absolute; inset: 0 0 auto 0; height: 220px;
+      background-size: cover; background-position: center;
+      filter: blur(28px) brightness(0.36) saturate(1.3); pointer-events: none;
     }
-
     .modal-close {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      z-index: 5;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(10, 13, 19, 0.72);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
+      position: absolute; top: 16px; right: 16px; z-index: 5;
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(10, 13, 19, 0.75);
+      color: #fff; display: grid; place-items: center; cursor: pointer;
     }
-    .modal-close:hover { background: rgba(255, 255, 255, 0.14); }
-
-    .modal-body {
-      position: relative;
-      z-index: 2;
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .modal-top {
-      display: flex;
-      gap: 20px;
-      align-items: flex-start;
-    }
-
+    .modal-close:hover { background: rgba(255, 255, 255, 0.16); }
+    .modal-body { position: relative; z-index: 2; padding: 26px; display: flex; flex-direction: column; gap: 18px; }
+    .modal-top { display: flex; gap: 20px; align-items: flex-start; }
     @media (max-width: 580px) { .modal-top { flex-direction: column; } }
-
     .modal-cover {
-      width: 144px;
-      height: 192px;
-      object-fit: cover;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
-      flex-shrink: 0;
+      width: 144px; height: 192px; object-fit: cover; border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55); flex-shrink: 0;
     }
-
-    .modal-title {
-      margin: 6px 0 8px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 24px;
-      font-weight: 800;
-      color: #fff;
-      line-height: 1.2;
-    }
-
-    .modal-summary {
-      margin: 0;
-      font-size: 14px;
-      color: var(--text-2);
-      line-height: 1.6;
-    }
-
-    .modal-section {
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(8, 11, 17, 0.6);
-      border: 1px solid var(--border);
-    }
-
-    .modal-section-title {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
+    .modal-title { margin: 6px 0 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; font-weight: 800; color: #fff; line-height: 1.2; }
+    .modal-summary { margin: 0; font-size: 14px; color: var(--text-2); line-height: 1.6; }
+    .modal-section { padding: 14px 16px; border-radius: 14px; background: rgba(8, 11, 17, 0.62); border: 1px solid var(--border); }
+    .modal-section-title { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px; }
 
     .empty {
-      grid-column: 1 / -1;
-      padding: 56px 24px;
-      text-align: center;
-      border-radius: var(--radius-xl);
-      border: 1px dashed var(--border-hi);
-      background: rgba(17, 22, 34, 0.55);
-      color: var(--muted);
-      font-size: 14.5px;
+      grid-column: 1 / -1; padding: 56px 24px; text-align: center;
+      border-radius: var(--radius-xl); border: 1px dashed var(--border-hi);
+      background: rgba(17, 22, 34, 0.55); color: var(--muted); font-size: 14.5px;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
     }
+    .empty .ico { width: 42px; height: 42px; color: var(--mint); opacity: 0.7; }
 
     .footer-meta {
-      margin-top: 36px;
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--muted);
+      margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--muted);
+      display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap;
     }
   </style>
 </head>
@@ -897,9 +682,11 @@
   <div class="wrap">
     <header class="hero">
       <div class="hero-left">
-        <div class="brand-mark">EP</div>
+        <div class="brand-mark">
+          <span class="iconify ico" data-icon="ph:game-controller-duotone"></span>
+        </div>
         <div>
-          <div class="hero-eyebrow"><i data-lucide="sparkles"></i> Comunidad Twitch</div>
+          <div class="hero-eyebrow"><span class="iconify ico ico-sm" data-icon="ph:sparkle-duotone"></span> Comunidad Twitch</div>
           <h1 id="pageTitle">Backlog de la Comunidad</h1>
           <p class="hero-sub">Juegos recomendados por el chat de <strong id="heroChannel">ELXPAOLO</strong> usando Puntos del Canal</p>
         </div>
@@ -907,10 +694,18 @@
 
       <div class="hero-right">
         <div class="hero-links">
-          <button id="btnSurprisePick" class="social-pill btn-surprise" type="button"><i data-lucide="shuffle"></i> Sugerencia al azar</button>
-          <a class="social-pill" href="https://twitch.tv/elXpaolo" target="_blank" rel="noopener"><i data-lucide="tv"></i> Twitch</a>
-          <a class="social-pill" href="https://youtube.com/@elXpaolo" target="_blank" rel="noopener"><i data-lucide="play-circle"></i> YouTube</a>
-          <a class="social-pill" href="https://backloggd.com/u/elxPaolo/" target="_blank" rel="noopener"><i data-lucide="book-open"></i> Backloggd</a>
+          <button id="btnSurprisePick" class="social-pill btn-surprise" type="button">
+            <span class="iconify ico" data-icon="ph:dice-five-duotone"></span> Sugerencia al azar
+          </button>
+          <a class="social-pill is-twitch" href="https://twitch.tv/elXpaolo" target="_blank" rel="noopener">
+            <span class="iconify ico" data-icon="simple-icons:twitch"></span> Twitch
+          </a>
+          <a class="social-pill is-youtube" href="https://youtube.com/@elXpaolo" target="_blank" rel="noopener">
+            <span class="iconify ico" data-icon="simple-icons:youtube"></span> YouTube
+          </a>
+          <a class="social-pill is-backloggd" href="https://backloggd.com/u/elxPaolo/" target="_blank" rel="noopener">
+            <span class="iconify ico" data-icon="ph:books-duotone"></span> Backloggd
+          </a>
         </div>
         <div id="statsRow" class="stats-strip"></div>
       </div>
@@ -921,50 +716,57 @@
     <section class="controls">
       <div class="controls-top">
         <div class="status-tabs" id="statusTabs">
-          <button class="stab active" data-st="all" type="button"><i data-lucide="layout-grid"></i> Todos</button>
-          <button class="stab" data-st="playing" type="button"><i data-lucide="gamepad-2"></i> Jugando</button>
-          <button class="stab" data-st="approved" type="button"><i data-lucide="bookmark"></i> En backlog</button>
-          <button class="stab" data-st="completed" type="button"><i data-lucide="trophy"></i> Completados</button>
+          <button class="stab active" data-st="all" type="button"><span class="iconify ico" data-icon="ph:squares-four-duotone"></span> Todos</button>
+          <button class="stab" data-st="playing" type="button"><span class="iconify ico" data-icon="ph:game-controller-duotone"></span> Jugando</button>
+          <button class="stab" data-st="approved" type="button"><span class="iconify ico" data-icon="ph:bookmark-simple-duotone"></span> En backlog</button>
+          <button class="stab" data-st="completed" type="button"><span class="iconify ico" data-icon="ph:trophy-duotone"></span> Completados</button>
         </div>
-        <div class="controls-right-meta">
-          <span id="resultCount" class="result-count">0 juegos</span>
-        </div>
+        <span id="resultCount" class="result-count"><span class="iconify ico ico-sm" data-icon="ph:stack-duotone"></span> 0 juegos</span>
       </div>
 
       <div class="filter-row">
-        <div class="search-box">
-          <i data-lucide="search"></i>
+        <div class="field-icon-wrap">
+          <span class="iconify ico" data-icon="ph:magnifying-glass-duotone"></span>
           <input id="qSearch" class="input" type="search" placeholder="Buscar juego, desarrolladora, consola o viewer...">
         </div>
-        <select id="fPlatform" class="select">
-          <option value="all">Todas las plataformas</option>
-          <option value="steam">Mejor versión en Steam</option>
-          <option value="retro">Juegos Retro</option>
-        </select>
-        <select id="fTier" class="select">
-          <option value="all">Todos los niveles</option>
-          <option value="subs">Solo Suscriptores (T1 / T2 / T3)</option>
-          <option value="vip">VIP / Mod / Host</option>
-          <option value="follower">Seguidores</option>
-        </select>
-        <select id="fSort" class="select">
-          <option value="votes">Orden: Más apoyados</option>
-          <option value="newest">Orden: Más recientes</option>
-          <option value="oldest">Orden: Más antiguos</option>
-          <option value="short">Orden: Más cortos (horas)</option>
-          <option value="az">Orden: A → Z</option>
-        </select>
+        <div class="field-icon-wrap">
+          <span class="iconify ico" data-icon="ph:desktop-tower-duotone"></span>
+          <select id="fPlatform" class="select">
+            <option value="all">Todas las plataformas</option>
+            <option value="steam">Mejor versión en Steam</option>
+            <option value="retro">Juegos Retro</option>
+          </select>
+        </div>
+        <div class="field-icon-wrap">
+          <span class="iconify ico" data-icon="ph:crown-simple-duotone"></span>
+          <select id="fTier" class="select">
+            <option value="all">Todos los niveles</option>
+            <option value="subs">Solo Suscriptores (T1 / T2 / T3)</option>
+            <option value="vip">VIP / Mod / Host</option>
+            <option value="follower">Seguidores</option>
+          </select>
+        </div>
+        <div class="field-icon-wrap">
+          <span class="iconify ico" data-icon="ph:sort-descending-duotone"></span>
+          <select id="fSort" class="select">
+            <option value="votes">Orden: Más apoyados</option>
+            <option value="newest">Orden: Más recientes</option>
+            <option value="oldest">Orden: Más antiguos</option>
+            <option value="short">Orden: Más cortos (horas)</option>
+            <option value="az">Orden: A → Z</option>
+          </select>
+        </div>
       </div>
     </section>
 
     <main id="cardsGrid" class="grid"></main>
-    <footer id="footerMeta" class="footer-meta">Cargando catálogo...</footer>
+    <footer id="footerMeta" class="footer-meta"><span class="iconify ico ico-sm" data-icon="ph:clock-duotone"></span> Cargando catálogo...</footer>
   </div>
 
   <!-- MODAL DETALLE DE JUEGO -->
   <div id="detailModal" class="modal-backdrop" hidden>
     <div class="modal-card" role="dialog" aria-modal="true">
-      <button id="btnCloseModal" class="modal-close" type="button" aria-label="Cerrar"><i data-lucide="x"></i></button>
+      <button id="btnCloseModal" class="modal-close" type="button" aria-label="Cerrar"><span class="iconify ico" data-icon="ph:x-bold"></span></button>
       <div id="modalHeroBg" class="modal-hero-bg"></div>
       <div id="modalBody" class="modal-body"></div>
     </div>
@@ -985,19 +787,19 @@
       );
 
       const TIER_ICONS = {
-        viewer: 'user',
-        follower: 'heart',
-        vip: 'shield',
-        sub_t1: 'star',
-        sub_t2: 'gem',
-        sub_t3: 'crown'
+        viewer: 'ph:user-circle-duotone',
+        follower: 'ph:heart-fill',
+        vip: 'ph:shield-star-fill',
+        sub_t1: 'ph:star-fill',
+        sub_t2: 'ph:diamond-fill',
+        sub_t3: 'ph:crown-fill'
       };
 
       const STATUS_MAP = {
-        playing: { cls: 'st-playing', label: 'Jugando ahora', dot: true },
-        approved: { cls: 'st-approved', label: 'En backlog', dot: false },
-        completed: { cls: 'st-completed', label: 'Completado', dot: false },
-        dropped: { cls: 'st-dropped', label: 'En pausa', dot: false }
+        playing: { cls: 'st-playing', label: 'Jugando ahora', icon: '', dot: true },
+        approved: { cls: 'st-approved', label: 'En backlog', icon: 'ph:bookmark-simple-duotone', dot: false },
+        completed: { cls: 'st-completed', label: 'Completado', icon: 'ph:trophy-fill', dot: false },
+        dropped: { cls: 'st-dropped', label: 'En pausa', icon: 'ph:pause-circle-duotone', dot: false }
       };
 
       const isTouch = matchMedia('(pointer: coarse)').matches;
@@ -1006,18 +808,27 @@
 
       const $ = (id) => document.getElementById(id);
       const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const ico = (name, cls = '') => `<span class="iconify ico ${cls}" data-icon="${esc(name)}"></span>`;
+
+      function getPlatformBrand(label, bestType) {
+        if (bestType === 'steam') return { icon: 'simple-icons:steam', cls: 'ver-steam' };
+        const s = String(label || '').toLowerCase();
+        if (/switch/.test(s)) return { icon: 'simple-icons:nintendoswitch', cls: 'ver-nintendo' };
+        if (/3ds/.test(s)) return { icon: 'simple-icons:nintendo3ds', cls: 'ver-nintendo' };
+        if (/gamecube/.test(s)) return { icon: 'simple-icons:nintendogamecube', cls: 'ver-nintendo' };
+        if (/nes|snes|n64|nintendo|wii|game boy|gba|nds|ds/.test(s)) return { icon: 'simple-icons:nintendo', cls: 'ver-nintendo' };
+        if (/ps1|ps2|ps3|ps4|ps5|psp|vita|playstation/.test(s)) return { icon: 'simple-icons:playstation', cls: 'ver-ps' };
+        if (/xbox/.test(s)) return { icon: 'simple-icons:xbox', cls: 'ver-xbox' };
+        if (/sega|mega drive|saturn|dreamcast|master system|game gear/.test(s)) return { icon: 'simple-icons:sega', cls: 'ver-ps' };
+        if (/pc|dos/.test(s)) return { icon: 'ph:desktop-duotone', cls: 'ver-steam' };
+        return { icon: 'ph:game-controller-duotone', cls: 'ver-retro' };
+      }
 
       function fmtDate(iso) {
         if (!iso) return '—';
         try {
           return new Date(iso).toLocaleDateString('es-CL', { day: '2-digit', month: 'short', year: 'numeric' });
         } catch { return iso; }
-      }
-
-      function refreshIcons() {
-        if (window.lucide && typeof window.lucide.createIcons === 'function') {
-          window.lucide.createIcons();
-        }
       }
 
       function initTilt() {
@@ -1039,7 +850,7 @@
           particleCount: 55,
           spread: 68,
           origin: { y: 0.62 },
-          colors: ['#b7d894', '#e0f8c7', '#f2d388', '#c084fc', '#38bdf8']
+          colors: ['#b7d894', '#e0f8c7', '#f2d388', '#c084fc', '#66c0f4']
         });
       }
 
@@ -1068,30 +879,30 @@
           const r = await fetch(`./backlog-data.json?t=${Date.now()}`, { cache: 'no-store' });
           if (r.ok) { data = await r.json(); render(); return; }
         } catch {}
-        $('cardsGrid').innerHTML = '<div class="empty">No se pudo cargar el Backlog de la Comunidad todavía.</div>';
-        refreshIcons();
+        $('cardsGrid').innerHTML = `<div class="empty">${ico('ph:cloud-warning-duotone')} No se pudo cargar el Backlog de la Comunidad todavía.</div>`;
       }
 
       function openDetailModal(it, celebrate = false) {
         if (!it) return;
         const stInfo = STATUS_MAP[it.status] || STATUS_MAP.approved;
         const tier = it.recommenderTier || 'viewer';
-        const iconName = TIER_ICONS[tier] || 'user';
+        const iconName = TIER_ICONS[tier] || 'ph:user-circle-duotone';
         const tierText = it.recommenderBadge ? `${it.recommenderBadge} · @${it.recommendedBy}` : `@${it.recommendedBy}`;
         const cover = it.coverUrl || it.fallbackCoverUrl || FALLBACK_SVG;
+        const platBrand = getPlatformBrand(it.bestVersionLabel || it.originalConsole, it.bestVersionType);
 
         $('modalHeroBg').style.backgroundImage = it.coverUrl ? `url("${it.coverUrl}")` : 'none';
 
         const links = [];
         if (it.steamUrl) {
-          links.push(`<a class="ver-pill ver-steam" href="${esc(it.steamUrl)}" target="_blank" rel="noopener"><i data-lucide="monitor"></i> Ver en Steam${it.steamPriceClp ? ` (${esc(it.steamPriceClp)})` : ''} <i data-lucide="external-link"></i></a>`);
+          links.push(`<a class="ver-pill ver-steam" href="${esc(it.steamUrl)}" target="_blank" rel="noopener">${ico('simple-icons:steam', 'ico-sm')} Ver en Steam${it.steamPriceClp ? ` (${esc(it.steamPriceClp)})` : ''} ${ico('ph:arrow-square-out-bold', 'ico-sm')}</a>`);
         }
         if (it.igdbUrl) {
-          links.push(`<a class="ver-pill ver-orig" href="${esc(it.igdbUrl)}" target="_blank" rel="noopener"><i data-lucide="info"></i> Ficha IGDB <i data-lucide="external-link"></i></a>`);
+          links.push(`<a class="ver-pill ver-orig" href="${esc(it.igdbUrl)}" target="_blank" rel="noopener">${ico('ph:database-duotone', 'ico-sm')} Ficha IGDB ${ico('ph:arrow-square-out-bold', 'ico-sm')}</a>`);
         }
 
         const supportersBlock = (it.supporters || []).length
-          ? `<div class="modal-section"><div class="modal-section-title">También apoyado por (${it.supporters.length})</div><div style="display:flex;flex-wrap:wrap;gap:6px;">${it.supporters.map((s) => `<span class="tier-badge tb-${esc(s.tier || 'viewer')}"><i data-lucide="${TIER_ICONS[s.tier] || 'user'}"></i> ${s.badge ? `${esc(s.badge)} · ` : ''}@${esc(s.username)}</span>`).join('')}</div></div>`
+          ? `<div class="modal-section"><div class="modal-section-title">${ico('ph:users-three-duotone', 'ico-sm')} También apoyado por (${it.supporters.length})</div><div style="display:flex;flex-wrap:wrap;gap:6px;">${it.supporters.map((s) => `<span class="tier-badge tb-${esc(s.tier || 'viewer')}">${ico(TIER_ICONS[s.tier] || 'ph:user-circle-duotone', 'ico-sm')} ${s.badge ? `${esc(s.badge)} · ` : ''}@${esc(s.username)}</span>`).join('')}</div></div>`
           : '';
 
         $('modalBody').innerHTML = `
@@ -1099,26 +910,26 @@
             <img class="modal-cover" src="${esc(cover)}" alt="${esc(it.name)}" onerror="this.onerror=null;this.src='${FALLBACK_SVG}';">
             <div style="flex:1;min-width:0;">
               <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-                <span class="status-pill ${stInfo.cls}">${stInfo.dot ? '<span class="live-dot"></span>' : ''}${stInfo.label}</span>
-                ${(it.votesCount || 1) > 1 ? `<span class="ver-pill" style="background:rgba(249,115,22,0.18);border:1px solid rgba(249,115,22,0.45);color:#fed7aa;"><i data-lucide="flame"></i> ×${it.votesCount} recomendaciones</span>` : ''}
+                <span class="status-pill ${stInfo.cls}">${stInfo.dot ? '<span class="live-dot"></span>' : ico(stInfo.icon, 'ico-sm')}${stInfo.label}</span>
+                ${(it.votesCount || 1) > 1 ? `<span class="ver-pill" style="background:rgba(249,115,22,0.18);border:1px solid rgba(249,115,22,0.45);color:#fed7aa;">${ico('ph:fire-fill', 'ico-sm')} ×${it.votesCount} recomendaciones</span>` : ''}
               </div>
               <h2 class="modal-title">${esc(it.name)}</h2>
               <div class="meta-list" style="margin-bottom:12px;">
-                <div class="meta-item"><i data-lucide="building-2"></i> <strong>${esc((it.developers || []).join(', ') || 'Estudio por confirmar')}</strong></div>
-                <div class="meta-item"><i data-lucide="calendar"></i> Lanzamiento: <strong>${esc(it.releaseHuman || 'Sin fecha')}</strong>${it.estimatedHours ? ` · ~${it.estimatedHours} h estimadas` : ''}</div>
-                <div class="meta-item"><i data-lucide="${it.bestVersionType === 'steam' ? 'monitor' : 'gamepad-2'}"></i> Plataforma recomendada: <strong>${esc(it.bestVersionLabel || it.originalConsole || '—')}</strong>${it.bestVersionType === 'steam' && it.isRetro && it.originalConsole ? ` (Original: ${esc(it.originalConsole)})` : ''}</div>
+                <div class="meta-item">${ico('ph:buildings-duotone', 'ico-sm')} <strong>${esc((it.developers || []).join(', ') || 'Estudio por confirmar')}</strong></div>
+                <div class="meta-item">${ico('ph:calendar-blank-duotone', 'ico-sm')} Lanzamiento: <strong>${esc(it.releaseHuman || 'Sin fecha')}</strong>${it.estimatedHours ? ` · ~${it.estimatedHours} h` : ''}</div>
+                <div class="meta-item">${ico(platBrand.icon, 'ico-sm')} Plataforma: <strong>${esc(it.bestVersionLabel || it.originalConsole || '—')}</strong>${it.bestVersionType === 'steam' && it.isRetro && it.originalConsole ? ` (Original: ${esc(it.originalConsole)})` : ''}</div>
               </div>
               <div class="version-row">${links.join('')}</div>
             </div>
           </div>
 
-          ${it.summary ? `<div class="modal-section"><div class="modal-section-title">Sinopsis</div><p class="modal-summary">${esc(it.summary)}</p></div>` : ''}
+          ${it.summary ? `<div class="modal-section"><div class="modal-section-title">${ico('ph:article-duotone', 'ico-sm')} Sinopsis</div><p class="modal-summary">${esc(it.summary)}</p></div>` : ''}
 
           <div class="modal-section">
-            <div class="modal-section-title">Recomendado por la comunidad</div>
+            <div class="modal-section-title">${ico('ph:sparkle-duotone', 'ico-sm')} Recomendado por la comunidad</div>
             <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-              <span class="tier-badge tb-${esc(tier)}"><i data-lucide="${iconName}"></i> ${esc(tierText)}</span>
-              <span class="rec-date"><i data-lucide="clock"></i> ${esc(fmtDate(it.recommendedAt))}</span>
+              <span class="tier-badge tb-${esc(tier)}">${ico(iconName, 'ico-sm')} ${esc(tierText)}</span>
+              <span class="rec-date">${ico('ph:clock-duotone', 'ico-sm')} ${esc(fmtDate(it.recommendedAt))}</span>
             </div>
             ${it.viewerNote ? `<p style="margin:10px 0 0;font-style:italic;color:var(--text-2);font-size:13.5px;">“${esc(it.viewerNote)}”</p>` : ''}
           </div>
@@ -1127,7 +938,6 @@
         `;
 
         $('detailModal').hidden = false;
-        refreshIcons();
         if (celebrate) fireConfetti();
       }
 
@@ -1136,13 +946,13 @@
         $('heroChannel').textContent = ch;
         const st = data.stats || {};
         $('statsRow').innerHTML = `
-          <span class="stat-chip accent"><strong>${st.approved ?? 0}</strong> en backlog</span>
-          <span class="stat-chip"><strong>${st.playing ?? 0}</strong> jugando</span>
-          <span class="stat-chip"><strong>${st.completed ?? 0}</strong> completados</span>
-          <span class="stat-chip"><strong>${st.steam ?? 0}</strong> Steam · <strong>${st.retro ?? 0}</strong> Retro</span>
+          <span class="stat-chip accent">${ico('ph:bookmark-simple-duotone', 'ico-sm')} <strong>${st.approved ?? 0}</strong> en backlog</span>
+          <span class="stat-chip playing">${ico('ph:game-controller-duotone', 'ico-sm')} <strong>${st.playing ?? 0}</strong> jugando</span>
+          <span class="stat-chip done">${ico('ph:trophy-duotone', 'ico-sm')} <strong>${st.completed ?? 0}</strong> completados</span>
+          <span class="stat-chip steam">${ico('simple-icons:steam', 'ico-sm')} <strong>${st.steam ?? 0}</strong> Steam</span>
+          <span class="stat-chip retro">${ico('ph:cassette-tape-duotone', 'ico-sm')} <strong>${st.retro ?? 0}</strong> Retro</span>
         `;
 
-        // Spotlight for currently playing game!
         const playingItem = (data.items || []).find((x) => x.status === 'playing');
         const spotEl = $('playingSpotlight');
         if (playingItem) {
@@ -1158,7 +968,7 @@
                   <span class="status-pill st-playing" style="margin-bottom:6px;"><span class="live-dot"></span> JUGANDO ACTUALMENTE EN STREAM</span>
                   <h2 style="margin:0 0 4px;font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;color:#fff;">${esc(playingItem.name)}</h2>
                   <div style="font-size:13px;color:var(--text-2);margin-bottom:10px;">${esc((playingItem.developers || []).join(', '))} · ${esc(playingItem.bestVersionLabel)}</div>
-                  <span class="tier-badge tb-${esc(t)}"><i data-lucide="${TIER_ICONS[t] || 'user'}"></i> Recomendado por ${esc(tLabel)}</span>
+                  <span class="tier-badge tb-${esc(t)}">${ico(TIER_ICONS[t] || 'ph:user-circle-duotone', 'ico-sm')} Recomendado por ${esc(tLabel)}</span>
                 </div>
               </div>
             </div>
@@ -1197,32 +1007,34 @@
           return (b.votesCount || 1) - (a.votesCount || 1) || Date.parse(b.recommendedAt || 0) - Date.parse(a.recommendedAt || 0);
         });
 
-        $('resultCount').textContent = `${list.length} ${list.length === 1 ? 'juego' : 'juegos'}`;
+        $('resultCount').innerHTML = `${ico('ph:stack-duotone', 'ico-sm')} ${list.length} ${list.length === 1 ? 'juego' : 'juegos'}`;
 
         $('cardsGrid').innerHTML = list.length ? list.map((it, idx) => {
           const stInfo = STATUS_MAP[it.status] || STATUS_MAP.approved;
           const tier = it.recommenderTier || 'viewer';
-          const iconName = TIER_ICONS[tier] || 'user';
+          const iconName = TIER_ICONS[tier] || 'ph:user-circle-duotone';
           const tierText = it.recommenderBadge ? `${it.recommenderBadge} · @${it.recommendedBy}` : `@${it.recommendedBy}`;
           const cover = it.coverUrl || it.fallbackCoverUrl || FALLBACK_SVG;
           const fb = it.fallbackCoverUrl && it.fallbackCoverUrl !== cover ? it.fallbackCoverUrl : FALLBACK_SVG;
+          const platBrand = getPlatformBrand(it.bestVersionLabel || it.originalConsole, it.bestVersionType);
+          const origBrand = getPlatformBrand(it.originalConsole, 'retro');
 
           const versionBadge = it.bestVersionType === 'steam'
             ? (it.steamUrl
-              ? `<a class="ver-pill ver-steam" href="${esc(it.steamUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()"><i data-lucide="monitor"></i> ${esc(it.bestVersionLabel)}${it.steamPriceClp ? ` · ${esc(it.steamPriceClp)}` : ''} <i data-lucide="external-link"></i></a>`
-              : `<span class="ver-pill ver-steam"><i data-lucide="monitor"></i> ${esc(it.bestVersionLabel)}</span>`)
-            : `<span class="ver-pill ver-retro"><i data-lucide="gamepad-2"></i> ${esc(it.bestVersionLabel || it.originalConsole || 'Consola')}</span>`;
+              ? `<a class="ver-pill ver-steam" href="${esc(it.steamUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ico('simple-icons:steam', 'ico-sm')} ${esc(it.bestVersionLabel)}${it.steamPriceClp ? ` · ${esc(it.steamPriceClp)}` : ''} ${ico('ph:arrow-square-out-bold', 'ico-sm')}</a>`
+              : `<span class="ver-pill ver-steam">${ico('simple-icons:steam', 'ico-sm')} ${esc(it.bestVersionLabel)}</span>`)
+            : `<span class="ver-pill ${platBrand.cls}">${ico(platBrand.icon, 'ico-sm')} ${esc(it.bestVersionLabel || it.originalConsole || 'Consola')}</span>`;
 
           const origBadge = it.bestVersionType === 'steam' && it.isRetro && it.originalConsole
-            ? `<span class="ver-pill ver-orig">Original: ${esc(it.originalConsole)}</span>`
+            ? `<span class="ver-pill ver-orig">${ico(origBrand.icon, 'ico-sm')} Orig: ${esc(it.originalConsole)}</span>`
             : '';
 
           const votesFloat = (it.votesCount || 1) > 1
-            ? `<span class="votes-float" title="Recomendado por ${it.votesCount} personas"><i data-lucide="flame"></i> ×${it.votesCount}</span>`
+            ? `<span class="votes-float" title="Recomendado por ${it.votesCount} personas">${ico('ph:fire-fill', 'ico-sm')} ×${it.votesCount}</span>`
             : '';
 
           const supportersHtml = (it.supporters || []).length
-            ? `<div class="supporters-row">También apoyado por ${it.supporters.map((s) => `@${esc(s.username)}`).join(', ')}</div>`
+            ? `<div class="supporters-row">${ico('ph:users-duotone', 'ico-sm')} También apoyado por ${it.supporters.map((s) => `@${esc(s.username)}`).join(', ')}</div>`
             : '';
 
           const devText = (it.developers || []).join(', ') || 'Estudio por confirmar';
@@ -1238,11 +1050,11 @@
                   ${votesFloat}
                 </div>
                 <div class="card-content">
-                  <span class="status-pill ${stInfo.cls}">${stInfo.dot ? '<span class="live-dot"></span>' : ''}${stInfo.label}</span>
+                  <span class="status-pill ${stInfo.cls}">${stInfo.dot ? '<span class="live-dot"></span>' : ico(stInfo.icon, 'ico-sm')}${stInfo.label}</span>
                   <h2 class="game-title" title="${esc(it.name)}">${esc(it.name)}</h2>
                   <div class="meta-list">
-                    <div class="meta-item"><i data-lucide="building-2"></i> <strong>${esc(devText)}</strong></div>
-                    <div class="meta-item"><i data-lucide="calendar"></i> <strong>${esc(it.releaseHuman || 'Sin fecha')}</strong>${esc(durText)}</div>
+                    <div class="meta-item">${ico('ph:buildings-duotone', 'ico-sm')} <strong>${esc(devText)}</strong></div>
+                    <div class="meta-item">${ico('ph:calendar-blank-duotone', 'ico-sm')} <strong>${esc(it.releaseHuman || 'Sin fecha')}</strong>${esc(durText)}</div>
                   </div>
                   <div class="version-row">
                     ${versionBadge}
@@ -1250,21 +1062,20 @@
                   </div>
                 </div>
               </div>
-              ${it.viewerNote ? `<div class="viewer-quote">“${esc(it.viewerNote)}”</div>` : ''}
+              ${it.viewerNote ? `<div class="viewer-quote">${ico('ph:quotes-duotone', 'ico-sm')} <span>${esc(it.viewerNote)}</span></div>` : ''}
               <div class="card-foot">
-                <span class="tier-badge tb-${esc(tier)}"><i data-lucide="${iconName}"></i> ${esc(tierText)}</span>
-                <span class="rec-date"><i data-lucide="clock"></i> ${esc(fmtDate(it.recommendedAt))}</span>
+                <span class="tier-badge tb-${esc(tier)}">${ico(iconName, 'ico-sm')} ${esc(tierText)}</span>
+                <span class="rec-date">${ico('ph:clock-duotone', 'ico-sm')} ${esc(fmtDate(it.recommendedAt))}</span>
                 ${supportersHtml}
               </div>
             </article>
           `;
-        }).join('') : '<div class="empty">Todavía no hay juegos en esta categoría. ¡Canjea Puntos del Canal en Twitch para recomendar el primero!</div>';
+        }).join('') : `<div class="empty">${ico('ph:game-controller-duotone')}<div>Todavía no hay juegos en esta categoría. ¡Canjea Puntos del Canal en Twitch para recomendar el primero!</div></div>`;
 
-        $('footerMeta').textContent = data.updatedAt
-          ? `Última actualización: ${new Date(data.updatedAt).toLocaleString('es-CL')} · Backlog interactivo de ${ch}`
-          : `Backlog interactivo de ${ch}`;
+        $('footerMeta').innerHTML = data.updatedAt
+          ? `${ico('ph:clock-duotone', 'ico-sm')} Última actualización: ${new Date(data.updatedAt).toLocaleString('es-CL')} · Backlog interactivo de ${esc(ch)}`
+          : `${ico('ph:game-controller-duotone', 'ico-sm')} Backlog interactivo de ${esc(ch)}`;
 
-        refreshIcons();
         initTilt();
       }
 
@@ -1298,7 +1109,7 @@
         $(id).addEventListener(id === 'qSearch' ? 'input' : 'change', render);
       });
 
-      window.addEventListener('load', () => { refreshIcons(); initTilt(); });
+      window.addEventListener('load', () => { initTilt(); });
       loadData();
       setInterval(loadData, 45000);
     })();
