@@ -1,55 +1,52 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ELXPAOLO — Pasados en Stream & Backlog de la Comunidad</title>
-  <meta name="description" content="Catálogo interactivo de ELXPAOLO: juegos pasados en stream con reseñas y links a YouTube, más el backlog recomendado por la comunidad de Twitch.">
+  <title>ELXPAOLO — Catálogo & Backlog de Stream</title>
+  <meta name="description" content="Catálogo interactivo de ELXPAOLO: juegos jugados en directo con series de YouTube y backlog elegido por la comunidad de Twitch.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS v4 Browser Play CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- Iconify (Phosphor Duotone + Simple Icons) & Confetti -->
   <script src="https://cdn.jsdelivr.net/npm/@iconify/iconify@3.1.1/dist/iconify.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
-  <style>
-    :root {
-      --bg: #0d1118;
-      --bg-elev: #141a24;
-      --bg-card: #171e2b;
-      --bg-hover: #1e2738;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text: #f1f5f9;
-      --text-2: #a8b5c9;
-      --muted: #6e7e97;
-      --mint: #b7d894;
-      --mint-bright: #e0f8c7;
-      --mint-dim: rgba(183, 216, 148, 0.14);
-      --gold: #f2d388;
-      --steam: #66c0f4;
-      --twitch: #a970ff;
-      --yt: #ff4e4e;
-      --nintendo: #f87171;
-      --ps: #60a5fa;
-      --xbox: #4ade80;
-      --radius: 14px;
-      --radius-sm: 10px;
+
+  <style type="text/tailwindcss">
+    @theme {
+      --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+      --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+      --color-ink: #090d14;
+      --color-surface: #111722;
+      --color-elevated: #171f2e;
+      --color-mint: #b7d894;
+      --color-mint-bright: #e0f8c7;
+      --color-gold: #f6d57a;
+      --color-twitch: #a970ff;
+      --color-yt: #ef4444;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
-    [hidden] { display: none !important; }
+    @layer base {
+      [hidden] { display: none !important; }
+      body {
+        font-family: var(--font-sans);
+        background-color: var(--color-ink);
+        color: #f1f5f9;
+        -webkit-font-smoothing: antialiased;
+      }
+      select option {
+        background-color: #111722;
+        color: #f1f5f9;
+      }
+    }
 
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(ellipse 80% 420px at 50% -80px, rgba(183, 216, 148, 0.11), transparent 72%),
-        radial-gradient(ellipse 45% 320px at 88% 0%, rgba(169, 112, 255, 0.07), transparent 68%),
-        var(--bg);
-      -webkit-font-smoothing: antialiased;
-      line-height: 1.45;
+    select#fSort {
+      -webkit-appearance: none !important;
+      -moz-appearance: none !important;
+      appearance: none !important;
+      background-image: none !important;
     }
 
     .ico {
@@ -61,413 +58,56 @@
     }
     .ico-sm { width: 14px; height: 14px; vertical-align: -0.18em; }
     .ico-xs { width: 12px; height: 12px; vertical-align: -0.14em; }
-    .ico-lg { width: 22px; height: 22px; }
 
-    /* TOP BAR (Backloggd-clean editorial navbar) */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      background: rgba(13, 17, 24, 0.86);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-    .topbar-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 12px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .brand-link {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      text-decoration: none;
-      color: var(--text);
-    }
-    .brand-emblem {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, rgba(183, 216, 148, 0.2), rgba(54, 65, 90, 0.45));
-      border: 1px solid rgba(183, 216, 148, 0.42);
-      display: grid;
-      place-items: center;
-      color: var(--mint-bright);
-    }
-    .brand-name {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
-    .brand-tag {
-      font-size: 11.5px;
-      color: var(--muted);
-      font-weight: 500;
+    /* Ambient top glow */
+    .page-atmosphere {
+      background:
+        radial-gradient(ellipse 75% 460px at 50% -110px, rgba(183, 216, 148, 0.13), transparent 72%),
+        radial-gradient(ellipse 40% 340px at 90% 0%, rgba(169, 112, 255, 0.08), transparent 68%),
+        var(--color-ink);
     }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .nav-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-2);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      text-decoration: none;
-      cursor: pointer;
-      font-family: inherit;
-      transition: background 0.16s, border-color 0.16s, color 0.16s, transform 0.14s;
-    }
-    .nav-pill:hover {
-      background: rgba(255, 255, 255, 0.09);
-      border-color: var(--border-strong);
-      color: #fff;
-      transform: translateY(-1px);
-    }
-    .nav-pill.is-twitch .ico { color: var(--twitch); }
-    .nav-pill.is-twitch:hover { border-color: rgba(169, 112, 255, 0.5); background: rgba(169, 112, 255, 0.14); }
-    .nav-pill.is-youtube .ico { color: var(--yt); }
-    .nav-pill.is-youtube:hover { border-color: rgba(255, 78, 78, 0.5); background: rgba(255, 78, 78, 0.14); }
-    .nav-pill.is-surprise {
-      background: rgba(183, 216, 148, 0.13);
-      border-color: rgba(183, 216, 148, 0.36);
-      color: var(--mint-bright);
-    }
-    .nav-pill.is-surprise:hover {
-      background: rgba(183, 216, 148, 0.24);
-      border-color: rgba(183, 216, 148, 0.65);
-    }
-
-    /* MAIN CONTAINER */
-    .wrap {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 26px 24px 64px;
-    }
-
-    /* EDITORIAL PROFILE HEADER */
-    .profile-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-    .profile-title-wrap h1 {
-      margin: 0;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(24px, 3vw, 34px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: #fff;
-      line-height: 1.12;
-    }
-    .profile-title-wrap h1 span {
-      color: var(--mint);
-    }
-    .profile-sub {
-      margin: 6px 0 0;
-      color: var(--text-2);
-      font-size: 14px;
-      max-width: 600px;
-    }
-
-    .kpi-strip {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 10px 18px;
-    }
-    .kpi-item {
-      display: flex;
-      flex-direction: column;
-      min-width: 64px;
-    }
-    .kpi-val {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 20px;
-      font-weight: 800;
-      line-height: 1.1;
-      color: #fff;
-    }
-    .kpi-val.is-mint { color: var(--mint-bright); }
-    .kpi-val.is-gold { color: var(--gold); }
-    .kpi-val.is-yt { color: #fca5a5; }
-    .kpi-lbl {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .kpi-div {
-      width: 1px;
-      height: 28px;
-      background: var(--border);
-    }
-
-    /* NOW PLAYING SPOTLIGHT STRIP */
-    .spotlight {
-      position: relative;
-      overflow: hidden;
-      border-radius: var(--radius);
-      border: 1px solid rgba(183, 216, 148, 0.34);
-      background: var(--bg-elev);
-      margin-bottom: 24px;
-      cursor: pointer;
-      transition: border-color 0.2s, transform 0.16s;
-    }
-    .spotlight:hover {
-      border-color: rgba(183, 216, 148, 0.65);
-      transform: translateY(-2px);
-    }
-    .spotlight-bg {
-      position: absolute;
-      inset: 0;
-      background-size: cover;
-      background-position: center;
-      filter: blur(26px) saturate(1.25);
-      opacity: 0.22;
-      transform: scale(1.12);
-    }
-    .spotlight-inner {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 14px 18px;
-      background: linear-gradient(90deg, rgba(13, 17, 24, 0.92), rgba(13, 17, 24, 0.65));
-      flex-wrap: wrap;
-    }
-    .spotlight-cover {
-      width: 58px;
-      height: 77px;
-      border-radius: 8px;
-      object-fit: cover;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      flex-shrink: 0;
-    }
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--mint-bright);
-      background: rgba(183, 216, 148, 0.16);
-      border: 1px solid rgba(183, 216, 148, 0.42);
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--mint-bright);
-      box-shadow: 0 0 8px var(--mint);
-      animation: pulse 1.6s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.78); }
-    }
-
-    /* MAIN 2-TAB UNDERLINE BAR (Backloggd clarity) */
-    .main-tabs-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-    .main-tabs {
-      display: flex;
-      gap: 6px;
-    }
-    .main-tab {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 16px 14px;
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: color 0.16s;
-    }
-    .main-tab:hover { color: var(--text); }
-    .main-tab.active { color: #fff; }
-    .main-tab.active::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -1px;
-      height: 3px;
-      border-radius: 3px 3px 0 0;
-      background: var(--mint);
-    }
-    .main-tab.active .ico { color: var(--mint); }
-    .tab-count {
-      font-family: 'Inter', sans-serif;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-2);
-    }
-    .main-tab.active .tab-count {
-      background: var(--mint-dim);
-      color: var(--mint-bright);
-    }
-
-    /* COMPACT FILTER BAR */
-    .filter-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-    .field-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .field-wrap.grow { flex: 1 1 240px; }
-    .field-wrap > .ico {
-      position: absolute;
-      left: 11px;
-      color: var(--muted);
-      pointer-events: none;
-    }
-    .input, .select {
-      width: 100%;
-      padding: 9px 12px 9px 34px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg-elev);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 13px;
-      outline: none;
-      transition: border-color 0.16s, background 0.16s;
-    }
-    .input::placeholder { color: var(--muted); }
-    .input:focus, .select:focus {
-      border-color: rgba(183, 216, 148, 0.55);
-      background: #18202e;
-    }
-    .select option { background: #141a24; color: var(--text); }
-    .result-label {
-      margin-left: auto;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    /* POSTER GRID (Backloggd signature readability!) */
-    .poster-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 22px 18px;
-    }
-    @media (max-width: 1120px) {
-      .poster-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
-    @media (max-width: 820px) {
-      .poster-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 14px; }
-    }
-    @media (max-width: 540px) {
-      .wrap { padding: 18px 14px 48px; }
-      .topbar-inner { padding: 10px 14px; }
-      .poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
-      .main-tab { font-size: 13.5px; padding: 10px 10px 12px; }
-    }
-
-    /* POSTER CARD */
-    .poster-card {
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      outline: none;
-      animation: fadeIn 0.28s ease backwards;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
+    /* Poster container query for responsive full-height editorial hover ratings */
     .poster-frame {
-      position: relative;
-      aspect-ratio: 3 / 4;
       container-type: inline-size;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #121722;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.34);
-      transition: transform 0.22s cubic-bezier(.22, 1, .36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+      transition: transform 0.24s cubic-bezier(.22, 1, .36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
     }
     .poster-card:hover .poster-frame {
-      transform: translateY(-4px);
-      border-color: rgba(183, 216, 148, 0.6);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(183, 216, 148, 0.28);
+      transform: translateY(-5px);
+      border-color: rgba(183, 216, 148, 0.62);
+      box-shadow: 0 18px 34px -8px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(183, 216, 148, 0.26);
+    }
+    .poster-card.is-dropped .poster-img {
+      filter: saturate(0.5) brightness(0.88);
+    }
+    .poster-card.is-dropped:hover .poster-img {
+      filter: saturate(0.95) brightness(1);
+    }
+    .poster-card.is-dropped:hover .poster-frame {
+      border-color: rgba(244, 63, 94, 0.58);
+      box-shadow: 0 18px 34px -8px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(244, 63, 94, 0.25);
     }
     .poster-card.is-ten:hover .poster-frame {
-      transform: translateY(-5px);
+      transform: translateY(-6px);
       border-color: #f6d57a;
       box-shadow:
-        0 0 0 2px rgba(246, 213, 122, 0.9),
-        0 0 28px rgba(242, 211, 136, 0.46),
-        0 18px 34px rgba(0, 0, 0, 0.62);
+        0 0 0 2px rgba(246, 213, 122, 0.92),
+        0 0 30px rgba(242, 211, 136, 0.48),
+        0 20px 36px -6px rgba(0, 0, 0, 0.72);
     }
     .poster-card.is-ten:hover .poster-title {
-      color: var(--gold);
+      color: var(--color-gold);
     }
     .poster-card.tier-sub_t3:hover .poster-frame {
-      border-color: rgba(242, 211, 136, 0.8);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(242, 211, 136, 0.35);
+      border-color: rgba(246, 213, 122, 0.8);
+      box-shadow: 0 18px 34px -8px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(246, 213, 122, 0.35);
     }
     .poster-card.tier-sub_t2:hover .poster-frame {
       border-color: rgba(192, 132, 252, 0.78);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(192, 132, 252, 0.32);
+      box-shadow: 0 18px 34px -8px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(192, 132, 252, 0.32);
     }
 
-    /* EDITORIAL FULL-HEIGHT HOVER SCORE OVERLAY */
+    /* Giant Editorial Hover Rating Overlay */
     .poster-score-overlay {
       position: absolute;
       inset: 0;
@@ -475,12 +115,12 @@
       pointer-events: none;
       overflow: hidden;
       opacity: 0;
-      background: linear-gradient(105deg, rgba(9, 13, 20, 0.14) 0%, rgba(9, 13, 20, 0.52) 56%, rgba(9, 13, 20, 0.76) 100%);
-      transition: opacity 0.32s cubic-bezier(.22, 1, .36, 1);
+      background: linear-gradient(105deg, rgba(9, 13, 20, 0.22) 0%, rgba(9, 13, 20, 0.62) 55%, rgba(9, 13, 20, 0.86) 100%);
+      transition: opacity 0.3s cubic-bezier(.22, 1, .36, 1);
     }
     .poster-card.is-ten .poster-score-overlay {
-      background: linear-gradient(110deg, rgba(22, 17, 7, 0.14) 0%, rgba(22, 17, 7, 0.48) 54%, rgba(28, 21, 7, 0.78) 100%);
-      box-shadow: inset 0 0 26px rgba(246, 213, 122, 0.28);
+      background: linear-gradient(110deg, rgba(22, 17, 7, 0.22) 0%, rgba(22, 17, 7, 0.56) 54%, rgba(28, 21, 7, 0.86) 100%);
+      box-shadow: inset 0 0 28px rgba(246, 213, 122, 0.32);
     }
     .poster-score-num {
       position: absolute;
@@ -490,20 +130,20 @@
       transform: translateY(-50%) translateX(12px);
       display: inline-flex;
       align-items: flex-end;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: var(--font-display);
       font-weight: 800;
       font-size: 195px;
       font-size: 122cqw;
       line-height: 0.8;
       letter-spacing: -0.05em;
       user-select: none;
-      opacity: 0.84;
-      filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.65));
+      opacity: 0.94;
+      filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.78));
       transition: transform 0.34s cubic-bezier(.22, 1, .36, 1);
     }
     .poster-score-num .score-int,
     .poster-score-num .score-dec {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(183, 216, 148, 0.72) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(183, 216, 148, 0.74) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -529,8 +169,8 @@
       letter-spacing: -0.09em;
     }
     .poster-card.is-ten .poster-score-num {
-      opacity: 0.9;
-      filter: drop-shadow(0 6px 26px rgba(242, 211, 136, 0.48));
+      opacity: 0.92;
+      filter: drop-shadow(0 6px 26px rgba(242, 211, 136, 0.5));
     }
     .poster-card.is-ten .poster-score-num .score-int,
     .poster-card.is-ten .poster-score-num .score-dec {
@@ -549,235 +189,7 @@
       }
     }
 
-    .poster-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.32s ease;
-    }
-    .poster-card:hover .poster-img {
-      transform: scale(1.035);
-    }
-    .poster-card.is-dropped .poster-img {
-      filter: saturate(0.55) brightness(0.9);
-    }
-    .poster-card.is-dropped:hover .poster-img {
-      filter: saturate(0.95) brightness(1);
-    }
-    .poster-card.is-dropped:hover .poster-frame {
-      border-color: rgba(244, 63, 94, 0.55);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(244, 63, 94, 0.25);
-    }
-
-    /* Subtle dark bottom vignette so floating pills always stay crisp */
-    .poster-vignette {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(180deg, rgba(8, 11, 17, 0.52) 0%, transparent 28%, transparent 66%, rgba(8, 11, 17, 0.86) 100%);
-      pointer-events: none;
-    }
-
-    .poster-top {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      right: 8px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 6px;
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    .plat-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 7px;
-      border-radius: 7px;
-      font-size: 10.5px;
-      font-weight: 700;
-      background: rgba(11, 15, 22, 0.82);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text);
-      max-width: 120px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .plat-chip.p-steam .ico { color: var(--steam); }
-    .plat-chip.p-nintendo .ico { color: var(--nintendo); }
-    .plat-chip.p-ps .ico { color: var(--ps); }
-    .plat-chip.p-xbox .ico { color: var(--xbox); }
-    .plat-chip.p-retro .ico { color: var(--gold); }
-
-    .score-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 4px 7px;
-      border-radius: 7px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 11.5px;
-      font-weight: 800;
-      background: rgba(14, 18, 26, 0.88);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(242, 211, 136, 0.55);
-      color: var(--gold);
-    }
-    .votes-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 4px 7px;
-      border-radius: 7px;
-      font-size: 11px;
-      font-weight: 800;
-      background: rgba(234, 88, 12, 0.92);
-      color: #fff;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
-    }
-
-    .poster-bottom {
-      position: absolute;
-      left: 8px;
-      right: 8px;
-      bottom: 8px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 6px;
-      z-index: 3;
-    }
-    .yt-float-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 8px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      background: rgba(220, 38, 38, 0.92);
-      color: #fff;
-      text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-      transition: transform 0.14s, background 0.14s;
-      margin-left: auto;
-    }
-    .yt-float-btn:hover {
-      background: #ef4444;
-      transform: scale(1.05);
-    }
-
-    .playing-float {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 8px;
-      border-radius: 7px;
-      font-size: 10.5px;
-      font-weight: 800;
-      background: rgba(22, 163, 74, 0.92);
-      color: #fff;
-      letter-spacing: 0.03em;
-    }
-
-    /* POSTER TEXT METADATA (Clean Backloggd hierarchy) */
-    .poster-info {
-      flex: 1;
-      padding: 9px 2px 0;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .poster-title {
-      margin: 0;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.25;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      transition: color 0.15s;
-    }
-    .poster-card:hover .poster-title { color: var(--mint-bright); }
-
-    .poster-sub {
-      font-size: 12px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .poster-tags {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: auto;
-      padding-top: 6px;
-    }
-
-    .badge-done {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 7px;
-      border-radius: 6px;
-      font-size: 10.5px;
-      font-weight: 700;
-      background: rgba(183, 216, 148, 0.14);
-      border: 1px solid rgba(183, 216, 148, 0.34);
-      color: var(--mint-bright);
-    }
-    .badge-dropped {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 7px;
-      border-radius: 6px;
-      font-size: 10.5px;
-      font-weight: 700;
-      background: rgba(244, 63, 94, 0.14);
-      border: 1px solid rgba(244, 63, 94, 0.38);
-      color: #fda4af;
-    }
-    .badge-dlc {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 3px 7px;
-      border-radius: 6px;
-      font-size: 10.5px;
-      font-weight: 700;
-      background: rgba(169, 112, 255, 0.14);
-      border: 1px solid rgba(169, 112, 255, 0.4);
-      color: #e9d5ff;
-    }
-
-    .tier-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 7px;
-      border-radius: 6px;
-      font-size: 10.5px;
-      font-weight: 700;
-      border: 1px solid transparent;
-      max-width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    /* Tier badges */
     .tp-viewer   { background: rgba(148, 163, 184, 0.12); border-color: rgba(148, 163, 184, 0.28); color: #cbd5e1; }
     .tp-follower { background: rgba(125, 211, 252, 0.14); border-color: rgba(125, 211, 252, 0.36); color: #bae6fd; }
     .tp-vip      { background: rgba(244, 114, 182, 0.14); border-color: rgba(244, 114, 182, 0.38); color: #fbcfe8; }
@@ -785,326 +197,152 @@
     .tp-sub_t2   { background: rgba(192, 132, 252, 0.18); border-color: rgba(192, 132, 252, 0.48); color: #e9d5ff; }
     .tp-sub_t3   { background: rgba(242, 211, 136, 0.2);  border-color: rgba(242, 211, 136, 0.56); color: #fef3c7; }
 
-    /* EMPTY STATE */
-    .empty {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 58px 22px;
-      border-radius: var(--radius);
-      border: 1px dashed rgba(255, 255, 255, 0.12);
-      background: rgba(20, 26, 36, 0.5);
-      color: var(--text-2);
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
-    .empty .ico { width: 34px; height: 34px; color: var(--mint); margin-bottom: 10px; }
-    .empty h3 {
-      margin: 0 0 6px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 17px;
-      color: #fff;
-    }
-    .empty p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .anim-card { animation: cardIn 0.28s cubic-bezier(.22, 1, .36, 1) backwards; }
 
-    /* FOOTER */
-    .footer {
-      margin-top: 44px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 12px;
-      color: var(--muted);
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
     }
+    .anim-modal { animation: modalIn 0.22s cubic-bezier(.22, 1, .36, 1); }
 
-    /* EDITORIAL DETAIL MODAL */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      background: rgba(6, 9, 14, 0.78);
-      backdrop-filter: blur(10px);
-      display: grid;
-      place-items: center;
-      padding: 18px;
-      overflow-y: auto;
-    }
-    .modal-card {
-      position: relative;
-      width: min(680px, 100%);
-      max-height: 92vh;
-      overflow-y: auto;
-      border-radius: 18px;
-      background: #131924;
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.65);
-    }
-    .modal-hero {
-      height: 152px;
-      background-size: cover;
-      background-position: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .modal-hero::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(19, 25, 36, 0.3) 0%, #131924 100%);
-    }
-    .modal-close {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      z-index: 5;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(11, 15, 22, 0.78);
-      color: #fff;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: background 0.15s;
-    }
-    .modal-close:hover { background: rgba(255, 255, 255, 0.18); }
-
-    .modal-body {
-      padding: 0 24px 24px;
-      margin-top: -78px;
-      position: relative;
-      z-index: 3;
-    }
-    .modal-top {
-      display: flex;
-      gap: 20px;
-      align-items: flex-end;
-      margin-bottom: 18px;
-    }
-    .modal-poster {
-      width: 124px;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 2px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
-      flex-shrink: 0;
-      background: #0d1118;
-    }
-    .modal-title {
-      margin: 8px 0 6px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 24px;
-      font-weight: 800;
-      line-height: 1.15;
-      color: #fff;
-    }
-    .modal-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-      font-size: 13px;
-      color: var(--text-2);
-      margin-bottom: 12px;
-    }
-    .modal-meta strong { color: var(--text); font-weight: 600; }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-      border: 1px solid transparent;
-      transition: transform 0.14s, filter 0.14s, box-shadow 0.14s;
-    }
-    .cta-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
-    .cta-yt {
-      background: linear-gradient(135deg, #ef4444, #dc2626);
-      border-color: rgba(255, 255, 255, 0.18);
-      color: #fff;
-      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.34);
-    }
-    .cta-yt .ico { color: #fff; }
-
-    .modal-box {
-      margin-top: 14px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-    }
-    .modal-box.is-streamer {
-      background: linear-gradient(135deg, rgba(183, 216, 148, 0.1), rgba(242, 211, 136, 0.05));
-      border-color: rgba(183, 216, 148, 0.3);
-    }
-    .modal-box-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-    .modal-box-title {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .modal-box.is-streamer .modal-box-title { color: var(--mint); }
-    .rating-big {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--gold);
-      background: rgba(242, 211, 136, 0.14);
-      border: 1px solid rgba(242, 211, 136, 0.42);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-    .modal-text {
-      margin: 0;
-      font-size: 13.5px;
-      line-height: 1.6;
-      color: var(--text-2);
-    }
-
-    @media (max-width: 600px) {
-      .modal-top { flex-direction: column; align-items: flex-start; gap: 12px; }
-      .modal-poster { width: 104px; }
-      .modal-body { padding: 0 16px 18px; }
-    }
+    /* Hide scrollbar cleanly on horizontal quick-filter chip rail */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body>
-  <!-- TOP NAVBAR -->
-  <nav class="topbar">
-    <div class="topbar-inner">
-      <a class="brand-link" href="#top">
-        <div class="brand-emblem">
+<body class="page-atmosphere min-h-screen text-slate-100 selection:bg-mint/30 selection:text-mint-bright">
+
+  <!-- STICKY GLASS TOP NAVBAR -->
+  <nav class="sticky top-0 z-50 border-b border-white/[0.07] bg-ink/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <!-- Brand -->
+      <a href="#top" class="group flex items-center gap-3 text-slate-100 no-underline">
+        <div class="grid h-9 w-9 place-items-center rounded-xl border border-mint/40 bg-gradient-to-br from-mint/20 to-slate-800/70 text-mint-bright shadow-inner transition group-hover:border-mint/70 group-hover:scale-105">
           <span class="iconify ico" data-icon="ph:game-controller-duotone"></span>
         </div>
-        <div>
-          <div class="brand-name" id="navChannel">ELXPAOLO</div>
-          <div class="brand-tag">Catálogo & Backlog de Stream</div>
+        <div class="leading-tight">
+          <div id="navChannel" class="font-display text-[15px] font-extrabold tracking-tight text-white">ELXPAOLO</div>
+          <div class="text-[11px] font-medium text-slate-400">Catálogo &amp; Backlog</div>
         </div>
       </a>
 
-      <div class="nav-actions">
-        <button id="btnSurprise" class="nav-pill is-surprise" type="button" hidden>
-          <span class="iconify ico" data-icon="ph:dice-five-duotone"></span> Al azar
+      <!-- Right Social + Surprise Actions -->
+      <div class="flex items-center gap-2">
+        <button id="btnSurprise" type="button" hidden class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-mint/40 bg-mint/15 px-3 py-1.5 text-xs font-bold text-mint-bright transition hover:-translate-y-0.5 hover:border-mint/70 hover:bg-mint/25">
+          <span class="iconify ico ico-sm" data-icon="ph:dice-five-duotone"></span>
+          <span class="hidden sm:inline">Al azar</span>
         </button>
-        <a class="nav-pill is-twitch" href="https://twitch.tv/elXpaolo" target="_blank" rel="noopener">
-          <span class="iconify ico" data-icon="simple-icons:twitch"></span> Twitch
+        <a href="https://twitch.tv/elXpaolo" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-full border border-white/[0.09] bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:-translate-y-0.5 hover:border-twitch/50 hover:bg-twitch/15 hover:text-white">
+          <span class="iconify ico ico-sm text-twitch" data-icon="simple-icons:twitch"></span>
+          <span>Twitch</span>
         </a>
-        <a class="nav-pill is-youtube" href="https://youtube.com/@elXpaolo" target="_blank" rel="noopener">
-          <span class="iconify ico" data-icon="simple-icons:youtube"></span> YouTube
+        <a href="https://youtube.com/@elXpaolo" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-full border border-white/[0.09] bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:-translate-y-0.5 hover:border-yt/50 hover:bg-yt/15 hover:text-white">
+          <span class="iconify ico ico-sm text-yt" data-icon="simple-icons:youtube"></span>
+          <span>YouTube</span>
         </a>
       </div>
     </div>
   </nav>
 
-  <div class="wrap" id="top">
-    <!-- EDITORIAL HEADER -->
-    <header class="profile-head">
-      <div class="profile-title-wrap">
-        <h1>Catálogo de <span id="heroChannel">ELXPAOLO</span></h1>
-        <p class="profile-sub">Juegos finalizados en directo con opinión y enlace a YouTube, junto al backlog elegido por la comunidad de Twitch.</p>
+  <!-- MAIN CONTENT -->
+  <div id="top" class="mx-auto max-w-7xl px-4 pb-20 pt-6 sm:px-6 sm:pt-8">
+
+    <!-- CINEMATIC EDITORIAL HERO CARD -->
+    <section class="relative mb-7 overflow-hidden rounded-2xl border border-white/[0.09] bg-surface/90 shadow-2xl">
+      <div id="heroAmbientBg" class="pointer-events-none absolute inset-0 scale-110 bg-cover bg-center opacity-20 blur-2xl saturate-150 transition-all duration-700"></div>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/85 to-ink/60"></div>
+
+      <div class="relative z-10 grid items-center gap-6 p-5 sm:p-7 lg:grid-cols-[1fr_auto]">
+        <!-- Left: Channel Title + Interactive KPI Tiles -->
+        <div>
+          <h1 class="font-display text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Catálogo de <span id="heroChannel" class="bg-gradient-to-r from-mint to-mint-bright bg-clip-text text-transparent">ELXPAOLO</span>
+          </h1>
+          <p class="mt-2 max-w-xl text-sm leading-relaxed text-slate-300/90">
+            Juegos completados y probados en directo con acceso directo a sus series en YouTube, junto al backlog elegido por la comunidad de Twitch.
+          </p>
+
+          <!-- Interactive Clickable KPI Tiles -->
+          <div id="kpiStrip" class="mt-5 grid grid-cols-2 gap-2.5 sm:inline-flex sm:flex-wrap sm:gap-3"></div>
+        </div>
+
+        <!-- Right: Dynamic Spotlight Card (Playing Now OR Latest Completed) -->
+        <div id="heroSpotlightSlot" class="flex flex-col gap-2.5"></div>
       </div>
-      <div id="kpiStrip" class="kpi-strip"></div>
-    </header>
+    </section>
 
-    <!-- NOW PLAYING SPOTLIGHT -->
-    <div id="playingSpotlight" hidden></div>
-
-    <!-- MAIN 2-TAB NAVIGATION -->
-    <div class="main-tabs-bar">
-      <div class="main-tabs" id="mainTabs" role="tablist">
-        <button class="main-tab active" data-tab="community" type="button" role="tab">
+    <!-- MAIN 2-TAB UNDERLINE NAVIGATION -->
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08]">
+      <div id="mainTabs" class="flex items-center gap-1 sm:gap-2" role="tablist">
+        <button data-tab="community" type="button" role="tab" class="main-tab-btn group relative inline-flex cursor-pointer items-center gap-2 px-3.5 pb-3.5 pt-2 font-display text-sm font-bold text-slate-400 transition hover:text-white sm:px-4 sm:text-[15px]">
           <span class="iconify ico" data-icon="ph:bookmark-simple-duotone"></span>
           <span>Backlog Comunidad</span>
-          <span id="cntCommunity" class="tab-count">0</span>
+          <span data-tab-cnt="community" class="tab-badge rounded-full bg-white/[0.07] px-2 py-0.5 font-sans text-[11px] font-bold text-slate-300">0</span>
         </button>
-        <button class="main-tab" data-tab="completed" type="button" role="tab">
+        <button data-tab="completed" type="button" role="tab" class="main-tab-btn group relative inline-flex cursor-pointer items-center gap-2 px-3.5 pb-3.5 pt-2 font-display text-sm font-bold text-slate-400 transition hover:text-white sm:px-4 sm:text-[15px]">
           <span class="iconify ico" data-icon="ph:trophy-duotone"></span>
           <span>Jugados en Stream</span>
-          <span id="cntCompleted" class="tab-count">0</span>
+          <span data-tab-cnt="completed" class="tab-badge rounded-full bg-white/[0.07] px-2 py-0.5 font-sans text-[11px] font-bold text-slate-300">0</span>
         </button>
       </div>
+      <span id="resultLabel" class="pb-3 text-xs font-semibold text-slate-400">0 juegos</span>
     </div>
 
-    <!-- COMPACT FILTERS -->
-    <div class="filter-bar">
-      <div class="field-wrap grow">
-        <span class="iconify ico ico-sm" data-icon="ph:magnifying-glass-duotone"></span>
-        <input id="qSearch" class="input" type="search" placeholder="Buscar juego, estudio, consola o viewer...">
+    <!-- INTUITIVE COMMAND BAR (Search + Quick Filter Pills + Sort) -->
+    <div class="mb-6 space-y-3">
+      <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+        <!-- Search Input with Clear Button -->
+        <div class="relative flex-1">
+          <span class="iconify ico ico-sm pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" data-icon="ph:magnifying-glass-duotone"></span>
+          <input id="qSearch" type="search" placeholder="Buscar juego, estudio o viewer..." class="w-full rounded-xl border border-white/[0.09] bg-surface/95 py-2.5 pl-10 pr-9 text-sm text-white placeholder-slate-500 outline-none transition focus:border-mint/60 focus:bg-elevated focus:ring-2 focus:ring-mint/15">
+          <button id="btnClearSearch" type="button" hidden aria-label="Limpiar búsqueda" class="absolute right-2.5 top-1/2 grid h-6 w-6 -translate-y-1/2 cursor-pointer place-items-center rounded-full text-slate-400 transition hover:bg-white/10 hover:text-white">
+            <span class="iconify ico ico-xs" data-icon="ph:x-bold"></span>
+          </button>
+        </div>
+
+        <!-- Sort Dropdown -->
+        <div class="relative sm:w-64 shrink-0">
+          <span class="iconify ico ico-sm pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" data-icon="ph:sort-descending-duotone"></span>
+          <select id="fSort" class="w-full cursor-pointer appearance-none rounded-xl border border-white/[0.09] bg-surface/95 py-2.5 pl-10 pr-9 text-sm font-medium whitespace-nowrap text-slate-200 outline-none transition focus:border-mint/60 focus:bg-elevated"></select>
+          <span class="iconify ico ico-xs pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400" data-icon="ph:caret-down-bold"></span>
+        </div>
       </div>
 
-      <div class="field-wrap" id="wrapOriginFilter" hidden>
-        <span class="iconify ico ico-sm" data-icon="ph:funnel-duotone"></span>
-        <select id="fOrigin" class="select">
-          <option value="all">Todos (Finalizados y Abandonados)</option>
-          <option value="only_completed">Solo Finalizados</option>
-          <option value="only_dropped">Solo Abandonados</option>
-          <option value="community">Pedidos por el chat</option>
-          <option value="personal">Propios de ELXPAOLO</option>
-          <option value="youtube">Con video en YouTube</option>
-        </select>
-      </div>
-
-      <div class="field-wrap" id="wrapTierFilter">
-        <span class="iconify ico ico-sm" data-icon="ph:crown-simple-duotone"></span>
-        <select id="fTier" class="select">
-          <option value="all">Todos los niveles</option>
-          <option value="subs">Solo Suscriptores</option>
-          <option value="vip">VIP / Mod</option>
-          <option value="follower">Seguidores</option>
-        </select>
-      </div>
-
-      <div class="field-wrap">
-        <span class="iconify ico ico-sm" data-icon="ph:sort-descending-duotone"></span>
-        <select id="fSort" class="select"></select>
-      </div>
-
-      <span id="resultLabel" class="result-label">0 juegos</span>
+      <!-- One-Click Visual Filter Pills -->
+      <div id="quickFilterRail" class="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1"></div>
     </div>
 
-    <!-- POSTER GRID -->
-    <main id="posterGrid" class="poster-grid"></main>
+    <!-- POSTER GRID (Responsive 2 → 3 → 4 → 5 columns) -->
+    <main id="posterGrid" class="grid grid-cols-2 gap-x-3.5 gap-y-5 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-6 lg:grid-cols-4 xl:grid-cols-5 xl:gap-x-5 xl:gap-y-7"></main>
 
     <!-- FOOTER -->
-    <footer class="footer">
-      <span id="footerMeta"><span class="iconify ico ico-sm" data-icon="ph:clock-duotone"></span> Cargando catálogo...</span>
-      <span>Recarga la página (F5) para ver los últimos cambios del stream</span>
+    <footer class="mt-14 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] pt-5 text-xs text-slate-500">
+      <span id="footerMeta" class="inline-flex items-center gap-1.5">
+        <span class="iconify ico ico-sm" data-icon="ph:clock-duotone"></span> Cargando catálogo...
+      </span>
+      <span>Recarga la página (F5) para ver las últimas novedades del stream</span>
     </footer>
   </div>
 
+  <!-- FLOATING BACK-TO-TOP BUTTON -->
+  <button id="btnScrollTop" type="button" aria-label="Volver arriba" class="pointer-events-none fixed bottom-6 right-6 z-40 grid h-11 w-11 translate-y-3 cursor-pointer place-items-center rounded-full border border-mint/40 bg-surface/90 text-mint-bright opacity-0 shadow-xl backdrop-blur-md transition duration-200 hover:border-mint hover:bg-elevated">
+    <span class="iconify ico" data-icon="ph:arrow-up-bold"></span>
+  </button>
+
   <!-- EDITORIAL DETAIL MODAL -->
-  <div id="detailModal" class="modal-backdrop" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true">
-      <button id="btnCloseModal" class="modal-close" type="button" aria-label="Cerrar">
+  <div id="detailModal" hidden class="fixed inset-0 z-[100] grid place-items-center overflow-y-auto bg-black/80 p-3 backdrop-blur-md sm:p-5">
+    <div class="anim-modal relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/15 bg-[#121824] shadow-[0_28px_80px_rgba(0,0,0,0.75)]" role="dialog" aria-modal="true">
+      <button id="btnCloseModal" type="button" aria-label="Cerrar" class="absolute right-3.5 top-3.5 z-20 grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur-md transition hover:scale-105 hover:bg-white/20">
         <span class="iconify ico" data-icon="ph:x-bold"></span>
       </button>
-      <div id="modalHero" class="modal-hero"></div>
-      <div id="modalBody" class="modal-body"></div>
+      <div id="modalHero" class="relative h-40 bg-cover bg-center">
+        <div class="absolute inset-0 bg-gradient-to-b from-[#121824]/25 via-[#121824]/60 to-[#121824]"></div>
+      </div>
+      <div id="modalBody" class="relative z-10 -mt-20 px-5 pb-6 sm:px-7 sm:pb-7"></div>
     </div>
   </div>
 
@@ -1121,7 +359,7 @@
       const activeGistFile = BAKED_GIST_FILE && !BAKED_GIST_FILE.startsWith('__') ? BAKED_GIST_FILE : 'elxpaolo-backlog.json';
 
       const FALLBACK_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="320" viewBox="0 0 240 320"><rect width="240" height="320" fill="#141a24"/><text x="120" y="172" fill="#b7d894" font-family="sans-serif" font-size="48" text-anchor="middle">🎮</text></svg>'
+        '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="320" viewBox="0 0 240 320"><rect width="240" height="320" fill="#111722"/><text x="120" y="172" fill="#b7d894" font-family="sans-serif" font-size="48" text-anchor="middle">🎮</text></svg>'
       );
 
       const TIER_ICONS = {
@@ -1134,7 +372,8 @@
       };
 
       let data = { channel: 'ELXPAOLO', items: [], stats: {} };
-      let activeTab = null; // auto-selected on first load ('community' | 'completed')
+      let activeTab = null;       // 'community' | 'completed'
+      let activeSubFilter = 'all'; // contextual chip filter
 
       const $ = (id) => document.getElementById(id);
       const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1161,7 +400,7 @@
           particleCount: 55,
           spread: 66,
           origin: { y: 0.62 },
-          colors: ['#b7d894', '#e0f8c7', '#f2d388', '#a970ff', '#66c0f4']
+          colors: ['#b7d894', '#e0f8c7', '#f6d57a', '#a970ff', '#66c0f4']
         });
       }
 
@@ -1232,7 +471,13 @@
           const r = await fetch(`./backlog-data.json?t=${Date.now()}`, { cache: 'no-store' });
           if (r.ok) { data = await r.json(); onDataReady(); return; }
         } catch {}
-        $('posterGrid').innerHTML = `<div class="empty">${ico('ph:cloud-warning-duotone')}<h3>No se pudo cargar el catálogo</h3><p>Intenta recargar la página en unos segundos.</p></div>`;
+        $('posterGrid').innerHTML = `
+          <div class="col-span-full rounded-2xl border border-dashed border-white/15 bg-surface/60 px-6 py-14 text-center">
+            <div class="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-mint/10 text-mint">${ico('ph:cloud-warning-duotone')}</div>
+            <h3 class="font-display text-base font-bold text-white">No se pudo cargar el catálogo</h3>
+            <p class="mt-1 text-sm text-slate-400">Intenta recargar la página en unos segundos.</p>
+          </div>
+        `;
       }
 
       function onDataReady() {
@@ -1249,6 +494,13 @@
         render();
       }
 
+      function setTab(nextTab, nextSubFilter = 'all') {
+        activeTab = nextTab;
+        activeSubFilter = nextSubFilter;
+        syncSortOptions();
+        render();
+      }
+
       function openDetailModal(it, celebrate = false) {
         if (!it) return;
         const personal = isPersonalItem(it);
@@ -1256,88 +508,147 @@
         const tierText = personal ? '' : (it.recommenderBadge ? `${it.recommenderBadge} · @${it.recommendedBy}` : `@${it.recommendedBy}`);
         const cover = it.coverUrl || it.fallbackCoverUrl || FALLBACK_SVG;
         const platDisplay = getDisplayPlatforms(it);
+        const scoreVal = it.streamerRating ? Math.round(Number(it.streamerRating) * 10) / 10 : null;
+        const hasReview = Boolean(String(it.streamerReview || '').trim());
+        const dlcs = Array.isArray(it.completedDlcs) ? it.completedDlcs.filter(Boolean) : [];
 
         $('modalHero').style.backgroundImage = it.coverUrl ? `url("${it.coverUrl}")` : 'none';
 
         const statusBadge = it.status === 'completed'
-          ? `<span class="badge-done">${ico('ph:check-circle-fill', 'ico-xs')} Finalizado${it.completedAt ? ` · ${esc(fmtDate(it.completedAt))}` : ''}</span>`
+          ? `<span class="inline-flex items-center gap-1.5 rounded-lg border border-mint/40 bg-mint/15 px-2.5 py-1 text-xs font-bold text-mint-bright">${ico('ph:check-circle-fill', 'ico-xs')} Finalizado${it.completedAt ? ` · ${esc(fmtDate(it.completedAt))}` : ''}</span>`
           : (it.status === 'dropped'
-            ? `<span class="badge-dropped">${ico('ph:prohibit-duotone', 'ico-xs')} Abandonado</span>`
+            ? `<span class="inline-flex items-center gap-1.5 rounded-lg border border-rose-400/40 bg-rose-500/15 px-2.5 py-1 text-xs font-bold text-rose-300">${ico('ph:prohibit-duotone', 'ico-xs')} Abandonado</span>`
             : (it.status === 'playing'
-              ? `<span class="live-pill"><span class="live-dot"></span> Jugando ahora</span>`
-              : `<span class="badge-done" style="background:rgba(169,112,255,0.14);border-color:rgba(169,112,255,0.4);color:#e9d5ff;">${ico('ph:bookmark-simple-duotone', 'ico-xs')} En Backlog</span>`));
+              ? `<span class="inline-flex items-center gap-1.5 rounded-full border border-mint/45 bg-mint/15 px-2.5 py-1 text-xs font-bold text-mint-bright"><span class="h-2 w-2 animate-pulse rounded-full bg-mint-bright"></span> Jugando ahora</span>`
+              : `<span class="inline-flex items-center gap-1.5 rounded-lg border border-twitch/40 bg-twitch/15 px-2.5 py-1 text-xs font-bold text-purple-200">${ico('ph:bookmark-simple-duotone', 'ico-xs')} En Backlog</span>`));
 
-        const ctas = [];
-        if (it.youtubeUrl && it.status === 'completed') {
-          const isPlaylist = /[?&]list=/i.test(it.youtubeUrl);
-          const ytLabel = isPlaylist ? 'Ver serie en YouTube' : 'Ver video en YouTube';
-          ctas.push(`<a class="cta-btn cta-yt" href="${esc(it.youtubeUrl)}" target="_blank" rel="noopener">${ico('simple-icons:youtube', 'ico-sm')} ${ytLabel} ${ico('ph:arrow-square-out-bold', 'ico-xs')}</a>`);
-        }
+        const ytCta = (it.youtubeUrl && (it.status === 'completed' || it.status === 'playing'))
+          ? `<a href="${esc(it.youtubeUrl)}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-gradient-to-r from-red-500 to-red-600 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-red-600/30 transition hover:-translate-y-0.5 hover:brightness-110">${ico('simple-icons:youtube', 'ico-sm')} ${/[?&]list=/i.test(it.youtubeUrl) ? 'Ver serie en YouTube' : 'Ver video en YouTube'} ${ico('ph:arrow-square-out-bold', 'ico-xs')}</a>`
+          : '';
 
-        const scoreVal = it.streamerRating ? Math.round(Number(it.streamerRating) * 10) / 10 : null;
-        const hasReview = Boolean(String(it.streamerReview || '').trim());
         const streamerBox = hasReview
           ? `
-            <div class="modal-box is-streamer">
-              <div class="modal-box-head">
-                <span class="modal-box-title">${ico('ph:sparkle-duotone', 'ico-sm')} Opinión de ${esc(data.channel || 'ELXPAOLO')}</span>
-                ${scoreVal ? `<span class="rating-big">${ico('ph:star-fill', 'ico-sm')} ${esc(scoreVal)} / 10</span>` : ''}
+            <div class="mt-4 rounded-xl border border-mint/30 bg-gradient-to-br from-mint/10 to-gold/5 p-4">
+              <div class="mb-2 flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-mint">${ico('ph:sparkle-duotone', 'ico-sm')} Opinión de ${esc(data.channel || 'ELXPAOLO')}</span>
+                ${scoreVal ? `<span class="inline-flex items-center gap-1 rounded-full border border-gold/45 bg-gold/15 px-2.5 py-0.5 font-display text-sm font-extrabold text-gold">${ico('ph:star-fill', 'ico-sm')} ${esc(scoreVal)} / 10</span>` : ''}
               </div>
-              <p class="modal-text" style="color:#e8f5da;">“${esc(it.streamerReview)}”</p>
+              <p class="text-sm leading-relaxed text-mint-bright/95">“${esc(it.streamerReview)}”</p>
+            </div>
+          `
+          : '';
+
+        const dlcModalBox = dlcs.length
+          ? `
+            <div class="mt-4 rounded-xl border border-twitch/30 bg-twitch/[0.08] p-4">
+              <div class="mb-2 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-purple-300">${ico('ph:sparkle-duotone', 'ico-sm')} DLCs / Expansiones completadas</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${dlcs.map((d) => `<span class="inline-flex items-center gap-1 rounded-md border border-twitch/40 bg-twitch/15 px-2.5 py-1 text-xs font-bold text-purple-100">${ico('ph:plus-bold', 'ico-xs')} ${esc(d)}</span>`).join('')}
+              </div>
             </div>
           `
           : '';
 
         const communityBox = !personal
           ? `
-            <div class="modal-box">
-              <div class="modal-box-head">
-                <span class="modal-box-title">${ico('ph:twitch-logo-duotone', 'ico-sm')} Recomendado por la comunidad</span>
-                <span style="font-size:12px;color:var(--muted);">${ico('ph:clock-duotone', 'ico-xs')} ${esc(fmtDate(it.recommendedAt))}</span>
+            <div class="mt-4 rounded-xl border border-white/[0.08] bg-white/[0.03] p-4">
+              <div class="mb-2.5 flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">${ico('ph:twitch-logo-duotone', 'ico-sm')} Recomendado por la comunidad</span>
+                <span class="text-xs text-slate-400">${ico('ph:clock-duotone', 'ico-xs')} ${esc(fmtDate(it.recommendedAt))}</span>
               </div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-                <span class="tier-pill tp-${esc(tier)}" style="font-size:12px;padding:4px 10px;">${ico(TIER_ICONS[tier] || 'ph:user-circle-duotone', 'ico-xs')} ${esc(tierText)}</span>
-                ${(it.votesCount || 1) > 1 ? `<span class="votes-chip">${ico('ph:fire-fill', 'ico-xs')} ×${it.votesCount} apoyos</span>` : ''}
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold tp-${esc(tier)}">${ico(TIER_ICONS[tier] || 'ph:user-circle-duotone', 'ico-xs')} ${esc(tierText)}</span>
+                ${(it.votesCount || 1) > 1 ? `<span class="inline-flex items-center gap-1 rounded-lg bg-orange-600/90 px-2.5 py-1 text-xs font-extrabold text-white">${ico('ph:fire-fill', 'ico-xs')} ×${it.votesCount} apoyos</span>` : ''}
               </div>
-              ${it.viewerNote ? `<p class="modal-text" style="margin-top:9px;font-style:italic;">“${esc(it.viewerNote)}”</p>` : ''}
-              ${(it.supporters || []).length ? `<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;"><span style="font-size:11.5px;color:var(--muted);">También apoyado por:</span>${it.supporters.map((s) => `<span class="tier-pill tp-${esc(s.tier || 'viewer')}">${ico(TIER_ICONS[s.tier] || 'ph:user-circle-duotone', 'ico-xs')} @${esc(s.username)}</span>`).join('')}</div>` : ''}
+              ${it.viewerNote ? `<p class="mt-2.5 text-sm italic text-slate-300">“${esc(it.viewerNote)}”</p>` : ''}
+              ${(it.supporters || []).length ? `<div class="mt-3 flex flex-wrap items-center gap-1.5"><span class="text-xs text-slate-400">También apoyado por:</span>${it.supporters.map((s) => `<span class="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-bold tp-${esc(s.tier || 'viewer')}">${ico(TIER_ICONS[s.tier] || 'ph:user-circle-duotone', 'ico-xs')} @${esc(s.username)}</span>`).join('')}</div>` : ''}
             </div>
           `
           : '';
 
-        const dlcs = Array.isArray(it.completedDlcs) ? it.completedDlcs.filter(Boolean) : [];
-        const dlcModalBox = dlcs.length
-          ? `<div class="modal-box" style="border-color:rgba(169,112,255,0.3);background:rgba(169,112,255,0.07);"><div class="modal-box-head" style="margin-bottom:6px;"><span class="modal-box-title" style="color:#d8b4fe;">${ico('ph:sparkle-duotone', 'ico-sm')} DLCs / Expansiones completadas</span></div><div style="display:flex;flex-wrap:wrap;gap:6px;">${dlcs.map((d) => `<span class="badge-dlc">${ico('ph:plus-bold', 'ico-xs')} ${esc(d)}</span>`).join('')}</div></div>`
-          : '';
-
         $('modalBody').innerHTML = `
-          <div class="modal-top">
-            <img class="modal-poster" src="${esc(cover)}" alt="${esc(it.name)}" onerror="this.onerror=null;this.src='${FALLBACK_SVG}';">
-            <div style="flex:1;min-width:0;">
-              <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:gap-5">
+            <img src="${esc(cover)}" alt="${esc(it.name)}" onerror="this.onerror=null;this.src='${FALLBACK_SVG}';" class="aspect-[3/4] w-28 shrink-0 rounded-xl border-2 border-white/15 bg-ink object-cover shadow-2xl sm:w-32">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
                 ${statusBadge}
-                ${scoreVal && !hasReview ? `<span class="rating-big" style="font-size:12px;padding:3px 9px;">${ico('ph:star-fill', 'ico-xs')} ${esc(scoreVal)} / 10</span>` : ''}
-                ${dlcs.length ? `<span class="badge-dlc">${ico('ph:sparkle-duotone', 'ico-xs')} ${dlcs.length > 1 ? `+${dlcs.length} DLCs` : '+ DLC'}</span>` : ''}
-                ${!personal && (it.status === 'completed' || it.status === 'dropped') ? `<span class="tier-pill tp-${esc(tier)}">${ico(TIER_ICONS[tier] || 'ph:user-circle-duotone', 'ico-xs')} ${esc(tierText)}</span>` : ''}
+                ${scoreVal && !hasReview ? `<span class="inline-flex items-center gap-1 rounded-full border border-gold/50 bg-gold/15 px-2.5 py-0.5 font-display text-xs font-extrabold text-gold">${ico('ph:star-fill', 'ico-xs')} ${esc(scoreVal)} / 10</span>` : ''}
+                ${dlcs.length ? `<span class="inline-flex items-center gap-1 rounded-lg border border-twitch/40 bg-twitch/15 px-2 py-1 text-[11px] font-bold text-purple-200">${ico('ph:sparkle-duotone', 'ico-xs')} ${dlcs.length > 1 ? `+${dlcs.length} DLCs` : '+ DLC'}</span>` : ''}
+                ${!personal && (it.status === 'completed' || it.status === 'dropped') ? `<span class="inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-bold tp-${esc(tier)}">${ico(TIER_ICONS[tier] || 'ph:user-circle-duotone', 'ico-xs')} ${esc(tierText)}</span>` : ''}
               </div>
-              <h2 class="modal-title">${esc(it.name)}</h2>
-              <div class="modal-meta">
-                <span>${ico('ph:buildings-duotone', 'ico-xs')} <strong>${esc((it.developers || []).join(', ') || 'Estudio por confirmar')}</strong></span>
-                <span>${ico('ph:calendar-blank-duotone', 'ico-xs')} <strong>${esc(it.releaseHuman || 'Sin fecha')}</strong>${it.estimatedHours ? ` · ~${it.estimatedHours} h` : ''}</span>
-                ${platDisplay ? `<span>${ico('ph:game-controller-duotone', 'ico-xs')} <strong>${esc(platDisplay)}</strong></span>` : ''}
+              <h2 class="mt-2 font-display text-2xl font-extrabold leading-tight text-white">${esc(it.name)}</h2>
+              <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-300">
+                <span class="inline-flex items-center gap-1">${ico('ph:buildings-duotone', 'ico-xs text-slate-400')} <strong class="font-semibold text-white">${esc((it.developers || []).join(', ') || 'Estudio por confirmar')}</strong></span>
+                <span class="inline-flex items-center gap-1">${ico('ph:calendar-blank-duotone', 'ico-xs text-slate-400')} <strong class="font-semibold text-white">${esc(it.releaseHuman || 'Sin fecha')}</strong>${it.estimatedHours ? ` · ~${it.estimatedHours} h` : ''}</span>
+                ${platDisplay ? `<span class="inline-flex items-center gap-1">${ico('ph:game-controller-duotone', 'ico-xs text-mint')} <strong class="font-semibold text-white">${esc(platDisplay)}</strong></span>` : ''}
               </div>
-              ${ctas.length ? `<div class="cta-row">${ctas.join('')}</div>` : ''}
+              ${ytCta ? `<div class="mt-3.5">${ytCta}</div>` : ''}
             </div>
           </div>
 
           ${streamerBox}
           ${dlcModalBox}
-          ${it.summary ? `<div class="modal-box"><div class="modal-box-head"><span class="modal-box-title">${ico('ph:article-duotone', 'ico-sm')} Sinopsis</span></div><p class="modal-text">${esc(it.summary)}</p></div>` : ''}
+          ${it.summary ? `<div class="mt-4 rounded-xl border border-white/[0.08] bg-white/[0.03] p-4"><div class="mb-1.5 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">${ico('ph:article-duotone', 'ico-sm')} Sinopsis</div><p class="text-sm leading-relaxed text-slate-300">${esc(it.summary)}</p></div>` : ''}
           ${communityBox}
         `;
 
         $('detailModal').hidden = false;
+        document.body.style.overflow = 'hidden';
         if (celebrate) fireConfetti();
+      }
+
+      function closeModal() {
+        $('detailModal').hidden = true;
+        document.body.style.overflow = '';
+      }
+
+      function renderQuickFilters(playedHistoryItems, communityItems) {
+        const rail = $('quickFilterRail');
+        let chips = [];
+        if (activeTab === 'completed') {
+          const cComp = playedHistoryItems.filter((x) => x.status === 'completed').length;
+          const cDrop = playedHistoryItems.filter((x) => x.status === 'dropped').length;
+          const cYt = playedHistoryItems.filter((x) => x.status === 'completed' && Boolean(x.youtubeUrl)).length;
+          const cTens = playedHistoryItems.filter((x) => Number(x.streamerRating) === 10).length;
+          const cComm = playedHistoryItems.filter((x) => !isPersonalItem(x)).length;
+          const cDlc = playedHistoryItems.filter((x) => Array.isArray(x.completedDlcs) && x.completedDlcs.length > 0).length;
+
+          chips = [
+            { id: 'all', label: 'Todos', count: playedHistoryItems.length, icon: 'ph:squares-four-duotone' },
+            { id: 'only_completed', label: 'Completados', count: cComp, icon: 'ph:check-circle-duotone' },
+            ...(cDrop > 0 ? [{ id: 'only_dropped', label: 'Abandonados', count: cDrop, icon: 'ph:prohibit-duotone' }] : []),
+            ...(cYt > 0 ? [{ id: 'youtube', label: 'Con video', count: cYt, icon: 'simple-icons:youtube' }] : []),
+            ...(cTens > 0 ? [{ id: 'tens', label: 'Obras Maestras (10)', count: cTens, icon: 'ph:star-fill' }] : []),
+            ...(cDlc > 0 ? [{ id: 'dlcs', label: 'Con DLC', count: cDlc, icon: 'ph:sparkle-duotone' }] : []),
+            ...(cComm > 0 ? [{ id: 'community', label: 'Pedidos por el chat', count: cComm, icon: 'ph:twitch-logo-duotone' }] : [])
+          ];
+        } else {
+          const cSubs = communityItems.filter((x) => ['sub_t1', 'sub_t2', 'sub_t3'].includes(x.recommenderTier)).length;
+          const cVip = communityItems.filter((x) => x.recommenderTier === 'vip').length;
+          const cFol = communityItems.filter((x) => x.recommenderTier === 'follower').length;
+          chips = [
+            { id: 'all', label: 'Todos', count: communityItems.length, icon: 'ph:squares-four-duotone' },
+            { id: 'subs', label: 'Suscriptores', count: cSubs, icon: 'ph:crown-fill' },
+            { id: 'vip', label: 'VIP / Mod', count: cVip, icon: 'ph:shield-star-fill' },
+            { id: 'follower', label: 'Seguidores', count: cFol, icon: 'ph:heart-fill' }
+          ];
+        }
+
+        if (!chips.some((c) => c.id === activeSubFilter)) activeSubFilter = 'all';
+
+        rail.innerHTML = chips.map((c) => {
+          const isAct = activeSubFilter === c.id;
+          const cls = isAct
+            ? 'border-mint/55 bg-mint/15 text-mint-bright shadow-sm'
+            : 'border-white/[0.08] bg-surface/80 text-slate-400 hover:border-white/20 hover:bg-elevated hover:text-slate-100';
+          return `
+            <button type="button" data-subfilter="${esc(c.id)}" class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${cls}">
+              ${ico(c.icon, 'ico-xs')}
+              <span>${esc(c.label)}</span>
+              <span class="rounded-full ${isAct ? 'bg-mint/25 text-mint-bright' : 'bg-white/[0.07] text-slate-400'} px-1.5 py-0.5 text-[10.5px] font-bold leading-none">${c.count}</span>
+            </button>
+          `;
+        }).join('');
       }
 
       function render() {
@@ -1346,85 +657,109 @@
         $('heroChannel').textContent = ch;
 
         const allItems = data.items || [];
+        const approvedOnly = allItems.filter((x) => x.status === 'approved');
         const communityItems = allItems.filter((x) => x.status === 'approved' || x.status === 'playing');
         const completedOnly = allItems.filter((x) => x.status === 'completed');
         const droppedOnly = allItems.filter((x) => x.status === 'dropped');
         const playedHistoryItems = allItems.filter((x) => x.status === 'completed' || x.status === 'dropped');
-        const ytCount = allItems.filter((x) => x.status === 'completed' && Boolean(x.youtubeUrl)).length;
+        const ytCount = completedOnly.filter((x) => Boolean(x.youtubeUrl)).length;
 
-        $('cntCommunity').textContent = String(communityItems.length);
-        $('cntCompleted').textContent = String(playedHistoryItems.length);
-        $('btnSurprise').hidden = communityItems.length === 0;
+        // Sync tab counters & active tab visuals
+        document.querySelectorAll('[data-tab-cnt="community"]').forEach((el) => { el.textContent = String(communityItems.length); });
+        document.querySelectorAll('[data-tab-cnt="completed"]').forEach((el) => { el.textContent = String(playedHistoryItems.length); });
+        $('btnSurprise').hidden = approvedOnly.length === 0;
 
-        $('kpiStrip').innerHTML = `
-          <div class="kpi-item">
-            <span class="kpi-val is-mint">${completedOnly.length}</span>
-            <span class="kpi-lbl">Completados</span>
-          </div>
-          ${droppedOnly.length > 0 ? `<div class="kpi-div"></div><div class="kpi-item"><span class="kpi-val" style="color:#fda4af;">${droppedOnly.length}</span><span class="kpi-lbl">Abandonados</span></div>` : ''}
-          <div class="kpi-div"></div>
-          <div class="kpi-item">
-            <span class="kpi-val">${communityItems.length}</span>
-            <span class="kpi-lbl">En Backlog</span>
-          </div>
-          ${ytCount > 0 ? `<div class="kpi-div"></div><div class="kpi-item"><span class="kpi-val is-yt">${ytCount}</span><span class="kpi-lbl">En YouTube</span></div>` : ''}
-        `;
-
-        // Active tab state + context filters
-        $('mainTabs').querySelectorAll('.main-tab').forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.tab === activeTab);
+        document.querySelectorAll('.main-tab-btn').forEach((btn) => {
+          const isAct = btn.dataset.tab === activeTab;
+          btn.classList.toggle('text-white', isAct);
+          btn.classList.toggle('text-slate-400', !isAct);
+          btn.classList.toggle('border-b-2', isAct);
+          btn.classList.toggle('border-mint', isAct);
+          const badge = btn.querySelector('.tab-badge');
+          if (badge) {
+            badge.className = isAct
+              ? 'tab-badge rounded-full bg-mint/20 px-2 py-0.5 font-sans text-[11px] font-bold text-mint-bright'
+              : 'tab-badge rounded-full bg-white/[0.07] px-2 py-0.5 font-sans text-[11px] font-bold text-slate-300';
+          }
         });
-        $('wrapOriginFilter').hidden = activeTab !== 'completed';
-        $('wrapTierFilter').hidden = activeTab !== 'community';
 
-        // Playing spotlight
-        const playingItem = allItems.find((x) => x.status === 'playing');
-        const spotEl = $('playingSpotlight');
-        if (playingItem) {
-          const personal = isPersonalItem(playingItem);
-          const t = personal ? '' : (playingItem.recommenderTier || 'viewer');
-          const tLabel = personal ? '' : (playingItem.recommenderBadge ? `${playingItem.recommenderBadge} · @${playingItem.recommendedBy}` : `@${playingItem.recommendedBy}`);
-          spotEl.hidden = false;
-          spotEl.innerHTML = `
-            <div class="spotlight" data-open-id="${esc(playingItem.id)}">
-              <div class="spotlight-bg" style="background-image:url('${esc(playingItem.coverUrl || '')}')"></div>
-              <div class="spotlight-inner">
-                <img class="spotlight-cover" src="${esc(playingItem.coverUrl || FALLBACK_SVG)}" alt="">
-                <div style="flex:1;min-width:200px;">
-                  <span class="live-pill"><span class="live-dot"></span> Jugando ahora en stream</span>
-                  <h2 style="margin:6px 0 3px;font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;color:#fff;">${esc(playingItem.name)}</h2>
-                  <div style="font-size:12.5px;color:var(--text-2);">${esc((playingItem.developers || []).join(', '))}${playingItem.releaseYear ? ` · ${esc(playingItem.releaseYear)}` : ''}</div>
-                </div>
-                ${!personal ? `<span class="tier-pill tp-${esc(t)}" style="font-size:12px;padding:5px 11px;">${ico(TIER_ICONS[t] || 'ph:user-circle-duotone', 'ico-xs')} Pedido por ${esc(tLabel)}</span>` : ''}
-              </div>
-            </div>
-          `;
-        } else {
-          spotEl.hidden = true;
-          spotEl.innerHTML = '';
+        // Interactive KPI tiles (clicking jumps straight to that tab/filter!)
+        const kpiCard = (val, lbl, colorCls, jumpTab, jumpSub) => `
+          <button type="button" data-kpi-tab="${jumpTab}" data-kpi-sub="${jumpSub}" class="group flex cursor-pointer flex-col items-start rounded-xl border border-white/[0.08] bg-ink/60 px-4 py-2.5 text-left backdrop-blur-md transition hover:-translate-y-0.5 hover:border-white/20 hover:bg-elevated/90">
+            <span class="font-display text-xl font-extrabold leading-none ${colorCls}">${val}</span>
+            <span class="mt-1 text-[10.5px] font-bold uppercase tracking-wider text-slate-400 group-hover:text-slate-200">${lbl}</span>
+          </button>
+        `;
+        $('kpiStrip').innerHTML = [
+          kpiCard(completedOnly.length, 'Completados', 'text-mint-bright', 'completed', 'only_completed'),
+          droppedOnly.length > 0 ? kpiCard(droppedOnly.length, 'Abandonados', 'text-rose-300', 'completed', 'only_dropped') : '',
+          kpiCard(approvedOnly.length, 'En Backlog', 'text-white', 'community', 'all'),
+          ytCount > 0 ? kpiCard(ytCount, 'En YouTube', 'text-red-400', 'completed', 'youtube') : ''
+        ].join('');
+
+        // Hero Spotlight (Playing Now [1 or more] > Latest Completed)
+        const playingItems = allItems.filter((x) => x.status === 'playing');
+        const latestCompleted = [...completedOnly].sort((a, b) => Date.parse(b.completedAt || 0) - Date.parse(a.completedAt || 0))[0] || null;
+        const primaryHero = playingItems[0] || latestCompleted || communityItems[0] || null;
+
+        if (primaryHero?.coverUrl) {
+          $('heroAmbientBg').style.backgroundImage = `url("${primaryHero.coverUrl}")`;
         }
 
-        // Filter current tab
+        const spotSlot = $('heroSpotlightSlot');
+        const spotCards = playingItems.length ? playingItems.slice(0, 2) : (latestCompleted ? [latestCompleted] : []);
+        if (spotCards.length) {
+          spotSlot.hidden = false;
+          spotSlot.innerHTML = spotCards.map((heroItem) => {
+            const isLive = heroItem.status === 'playing';
+            const personal = isPersonalItem(heroItem);
+            const t = personal ? '' : (heroItem.recommenderTier || 'viewer');
+            const tLabel = personal ? '' : (heroItem.recommenderBadge ? `${heroItem.recommenderBadge} · @${heroItem.recommendedBy}` : `@${heroItem.recommendedBy}`);
+            const platInfo = heroItem.playedPlatform ? ` · ${heroItem.playedPlatform}` : '';
+            return `
+              <div data-open-id="${esc(heroItem.id)}" class="group flex w-full cursor-pointer items-center gap-3.5 rounded-2xl border ${isLive ? 'border-mint/55 bg-ink/85 shadow-[0_0_24px_rgba(183,216,148,0.16)]' : 'border-white/10 bg-ink/70'} p-3.5 shadow-xl backdrop-blur-md transition hover:-translate-y-0.5 hover:border-mint/70 lg:w-80">
+                <img src="${esc(heroItem.coverUrl || FALLBACK_SVG)}" alt="${esc(heroItem.name)}" class="aspect-[3/4] w-16 shrink-0 rounded-lg border border-white/15 object-cover shadow-md transition group-hover:scale-105">
+                <div class="min-w-0 flex-1">
+                  <div class="inline-flex items-center gap-1.5 rounded-full ${isLive ? 'border border-mint/45 bg-mint/15 text-mint-bright' : 'border border-white/10 bg-white/[0.06] text-slate-300'} px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+                    ${isLive ? '<span class="h-1.5 w-1.5 animate-pulse rounded-full bg-mint-bright"></span> Jugando actualmente' : `${ico('ph:trophy-duotone', 'ico-xs text-mint')} Último completado`}
+                  </div>
+                  <div class="mt-1.5 truncate font-display text-sm font-bold text-white group-hover:text-mint-bright">${esc(heroItem.name)}</div>
+                  <div class="mt-0.5 truncate text-xs text-slate-400">${esc((heroItem.developers || [])[0] || '')}${isLive ? esc(platInfo) : (heroItem.completedAt ? ` · ${esc(fmtDate(heroItem.completedAt))}` : '')}</div>
+                  ${heroItem.youtubeUrl ? `<a href="${esc(heroItem.youtubeUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="mt-2 inline-flex items-center gap-1 rounded-lg bg-red-600/90 px-2.5 py-1 text-[11px] font-bold text-white transition hover:bg-red-500">${ico('simple-icons:youtube', 'ico-xs')} Ver serie</a>` : ''}
+                  ${isLive && !personal ? `<div class="mt-1.5"><span class="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10.5px] font-bold tp-${esc(t)}">${ico(TIER_ICONS[t] || 'ph:user-circle-duotone', 'ico-xs')} ${esc(tLabel)}</span></div>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('');
+        } else {
+          spotSlot.hidden = true;
+          spotSlot.innerHTML = '';
+        }
+
+        // Render contextual quick filter pills
+        renderQuickFilters(playedHistoryItems, communityItems);
+
+        // Apply Search + Subfilter + Sort
         const q = ($('qSearch').value || '').trim().toLowerCase();
-        const fo = $('fOrigin').value;
-        const ft = $('fTier').value;
+        $('btnClearSearch').hidden = !q;
         const fs = $('fSort').value;
 
         let list = (activeTab === 'completed' ? playedHistoryItems : communityItems).filter((it) => {
           const personal = isPersonalItem(it);
           if (activeTab === 'completed') {
-            if (fo === 'only_completed' && it.status !== 'completed') return false;
-            if (fo === 'only_dropped' && it.status !== 'dropped') return false;
-            if (fo === 'community' && personal) return false;
-            if (fo === 'personal' && !personal) return false;
-            if (fo === 'youtube' && !(it.status === 'completed' && it.youtubeUrl)) return false;
+            if (activeSubFilter === 'only_completed' && it.status !== 'completed') return false;
+            if (activeSubFilter === 'only_dropped' && it.status !== 'dropped') return false;
+            if (activeSubFilter === 'youtube' && !(it.status === 'completed' && it.youtubeUrl)) return false;
+            if (activeSubFilter === 'tens' && Number(it.streamerRating) !== 10) return false;
+            if (activeSubFilter === 'dlcs' && !(Array.isArray(it.completedDlcs) && it.completedDlcs.length > 0)) return false;
+            if (activeSubFilter === 'community' && personal) return false;
           } else {
-            if (ft === 'subs' && !['sub_t1', 'sub_t2', 'sub_t3'].includes(it.recommenderTier)) return false;
-            if (ft === 'vip' && it.recommenderTier !== 'vip') return false;
-            if (ft === 'follower' && it.recommenderTier !== 'follower') return false;
+            if (activeSubFilter === 'subs' && !['sub_t1', 'sub_t2', 'sub_t3'].includes(it.recommenderTier)) return false;
+            if (activeSubFilter === 'vip' && it.recommenderTier !== 'vip') return false;
+            if (activeSubFilter === 'follower' && it.recommenderTier !== 'follower') return false;
           }
           if (q) {
-            const hay = `${it.name} ${(it.developers || []).join(' ')} ${it.playedPlatform || ''} ${it.originalConsole} ${(it.allConsoles || []).join(' ')} ${it.recommendedBy || ''} ${(it.supporters || []).map((s) => s.username).join(' ')}`.toLowerCase();
+            const hay = `${it.name} ${(it.developers || []).join(' ')} ${it.playedPlatform || ''} ${it.recommendedBy || ''} ${(it.completedDlcs || []).join(' ')} ${(it.supporters || []).map((s) => s.username).join(' ')}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -1450,10 +785,19 @@
         $('resultLabel').textContent = `${list.length} ${list.length === 1 ? 'juego' : 'juegos'}`;
 
         if (!list.length) {
-          const emptyMsg = activeTab === 'completed'
-            ? `${ico('ph:trophy-duotone')}<h3>Todavía no hay juegos finalizados aquí</h3><p>Cuando termine un juego en stream o importe el historial de Backloggd, aparecerá en esta galería.</p>`
-            : `${ico('ph:game-controller-duotone')}<h3>No hay juegos pendientes en el backlog</h3><p>¡Canjea la recompensa <strong>Recomendar Juego</strong> en Twitch para proponer el próximo!</p>`;
-          $('posterGrid').innerHTML = `<div class="empty">${emptyMsg}</div>`;
+          const emptyTitle = q ? 'Sin resultados para tu búsqueda' : (activeTab === 'completed' ? 'Todavía no hay juegos aquí' : 'No hay juegos pendientes en el backlog');
+          const emptySub = q
+            ? 'Prueba con otro nombre o limpia el buscador para ver todo el catálogo.'
+            : (activeTab === 'completed'
+              ? 'A medida que se finalicen juegos en stream aparecerán en esta galería.'
+              : '¡Canjea la recompensa Recomendar Juego en Twitch para proponer el próximo!');
+          $('posterGrid').innerHTML = `
+            <div class="col-span-full rounded-2xl border border-dashed border-white/15 bg-surface/55 px-6 py-16 text-center">
+              <div class="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-mint/10 text-mint">${ico(activeTab === 'completed' ? 'ph:trophy-duotone' : 'ph:game-controller-duotone')}</div>
+              <h3 class="font-display text-base font-bold text-white">${emptyTitle}</h3>
+              <p class="mt-1 text-sm text-slate-400">${emptySub}</p>
+            </div>
+          `;
         } else {
           $('posterGrid').innerHTML = list.map((it, idx) => {
             const personal = isPersonalItem(it);
@@ -1471,60 +815,59 @@
             const isTen = scoreVal === 10;
             let scoreOverlayHtml = '';
             if (scoreVal) {
-              const scoreStr = String(scoreVal);
-              const [intPart, decPart] = scoreStr.split('.');
-              const cls = [
+              const [intPart, decPart] = String(scoreVal).split('.');
+              const numCls = [
                 Number(intPart) >= 10 ? 'is-double' : '',
                 decPart ? 'has-dec' : ''
               ].filter(Boolean).join(' ');
-              scoreOverlayHtml = `<div class="poster-score-overlay" aria-hidden="true"><span class="poster-score-num ${cls}"><span class="score-int">${esc(intPart)}</span>${decPart ? `<span class="score-dec">.${esc(decPart)}</span>` : ''}</span></div>`;
+              scoreOverlayHtml = `<div class="poster-score-overlay" aria-hidden="true"><span class="poster-score-num ${numCls}"><span class="score-int">${esc(intPart)}</span>${decPart ? `<span class="score-dec">.${esc(decPart)}</span>` : ''}</span></div>`;
             }
+
             const topRightBadge = activeTab === 'community' && (it.votesCount || 1) > 1
-              ? `<span class="votes-chip">${ico('ph:fire-fill', 'ico-xs')} ×${it.votesCount}</span>`
+              ? `<span class="inline-flex items-center gap-1 rounded-md bg-orange-600/95 px-2 py-1 text-[11px] font-extrabold text-white shadow-md">${ico('ph:fire-fill', 'ico-xs')} ×${it.votesCount}</span>`
               : '';
 
             const bottomLeft = it.status === 'playing'
-              ? `<span class="playing-float"><span class="live-dot"></span> EN VIVO</span>`
-              : '';
-            const bottomRight = (it.youtubeUrl && it.status === 'completed')
-              ? `<a class="yt-float-btn" href="${esc(it.youtubeUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Ver en YouTube">${ico('simple-icons:youtube', 'ico-xs')} Video</a>`
+              ? `<span class="inline-flex items-center gap-1 rounded-md bg-emerald-600/95 px-2 py-1 text-[10.5px] font-extrabold tracking-wide text-white shadow-md">${ico('ph:game-controller-duotone', 'ico-xs')} Jugando</span>`
               : '';
 
-            // Exact tag rule:
-            // - Played history: "Finalizado" or "Abandonado" + recommender tag ONLY if recommended by community
-            // - Community pending: recommender tier badge
+            const bottomRight = (it.youtubeUrl && it.status === 'completed')
+              ? `<a href="${esc(it.youtubeUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Ver en YouTube" class="ml-auto inline-flex items-center gap-1 rounded-lg border border-white/20 bg-red-600/92 px-2 py-1 text-[11px] font-bold text-white shadow-md transition hover:scale-105 hover:bg-red-500">${ico('simple-icons:youtube', 'ico-xs')} Video</a>`
+              : '';
+
             const isDropped = it.status === 'dropped';
             const dlcs = Array.isArray(it.completedDlcs) ? it.completedDlcs.filter(Boolean) : [];
             const dlcBadgeHtml = dlcs.length
-              ? `<span class="badge-dlc" title="Incluye DLC: ${esc(dlcs.join(', '))}">${ico('ph:sparkle-duotone', 'ico-xs')} ${dlcs.length > 1 ? `+${dlcs.length} DLC` : '+ DLC'}</span>`
+              ? `<span title="Incluye DLC: ${esc(dlcs.join(', '))}" class="inline-flex items-center gap-1 rounded-md border border-twitch/40 bg-twitch/15 px-1.5 py-0.5 text-[10.5px] font-bold text-purple-200">${ico('ph:sparkle-duotone', 'ico-xs')} ${dlcs.length > 1 ? `+${dlcs.length} DLC` : '+ DLC'}</span>`
               : '';
             const statusPillHtml = isDropped
-              ? `<span class="badge-dropped">${ico('ph:prohibit-duotone', 'ico-xs')} Abandonado</span>`
-              : `<span class="badge-done">${ico('ph:check-circle-fill', 'ico-xs')} Finalizado</span>`;
+              ? `<span class="inline-flex items-center gap-1 rounded-md border border-rose-400/40 bg-rose-500/15 px-1.5 py-0.5 text-[10.5px] font-bold text-rose-300">${ico('ph:prohibit-duotone', 'ico-xs')} Abandonado</span>`
+              : `<span class="inline-flex items-center gap-1 rounded-md border border-mint/35 bg-mint/15 px-1.5 py-0.5 text-[10.5px] font-bold text-mint-bright">${ico('ph:check-circle-fill', 'ico-xs')} Finalizado</span>`;
+
             const tagsHtml = activeTab === 'completed'
               ? `
                 ${statusPillHtml}
                 ${dlcBadgeHtml}
-                ${!personal ? `<span class="tier-pill tp-${esc(tier)}" title="Recomendado por @${esc(it.recommendedBy)}">${ico(TIER_ICONS[tier] || 'ph:user-circle-duotone', 'ico-xs')} @${esc(it.recommendedBy)}</span>` : ''}
+                ${!personal ? `<span title="Recomendado por @${esc(it.recommendedBy)}" class="inline-flex max-w-full items-center gap-1 truncate rounded-md border px-1.5 py-0.5 text-[10.5px] font-bold tp-${esc(tier)}">${ico(TIER_ICONS[tier] || 'ph:user-circle-duotone', 'ico-xs')} @${esc(it.recommendedBy)}</span>` : ''}
               `
               : `
-                ${!personal ? `<span class="tier-pill tp-${esc(tier)}">${ico(TIER_ICONS[tier] || 'ph:user-circle-duotone', 'ico-xs')} ${esc(tierShort)}</span>` : ''}
+                ${!personal ? `<span class="inline-flex max-w-full items-center gap-1 truncate rounded-md border px-1.5 py-0.5 text-[10.5px] font-bold tp-${esc(tier)}">${ico(TIER_ICONS[tier] || 'ph:user-circle-duotone', 'ico-xs')} ${esc(tierShort)}</span>` : ''}
               `;
 
-            const delayMs = Math.min(idx * 24, 260);
+            const delayMs = Math.min(idx * 20, 240);
             return `
-              <article class="poster-card ${tier ? `tier-${esc(tier)}` : ''} ${isDropped ? 'is-dropped' : ''} ${isTen ? 'is-ten' : ''}" data-open-id="${esc(it.id)}" tabindex="0" style="animation-delay:${delayMs}ms">
-                <div class="poster-frame">
-                  <img class="poster-img" src="${esc(cover)}" alt="${esc(it.name)}" loading="lazy" data-fb="${esc(fb)}" onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';}else{this.onerror=null;this.src='${FALLBACK_SVG}';}">
-                  <div class="poster-vignette"></div>
+              <article class="poster-card anim-card group flex cursor-pointer flex-col outline-none ${tier ? `tier-${esc(tier)}` : ''} ${isDropped ? 'is-dropped' : ''} ${isTen ? 'is-ten' : ''}" data-open-id="${esc(it.id)}" tabindex="0" style="animation-delay:${delayMs}ms">
+                <div class="poster-frame relative aspect-[3/4] overflow-hidden rounded-xl border border-white/10 bg-surface shadow-lg">
+                  <img class="poster-img block h-full w-full object-cover transition duration-300 group-hover:scale-[1.035]" src="${esc(cover)}" alt="${esc(it.name)}" loading="lazy" data-fb="${esc(fb)}" onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';}else{this.onerror=null;this.src='${FALLBACK_SVG}';}">
+                  <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/80"></div>
                   ${scoreOverlayHtml}
-                  ${topRightBadge ? `<div class="poster-top" style="justify-content:flex-end;">${topRightBadge}</div>` : ''}
-                  ${(bottomLeft || bottomRight) ? `<div class="poster-bottom">${bottomLeft}${bottomRight}</div>` : ''}
+                  ${topRightBadge ? `<div class="pointer-events-none absolute inset-x-2 top-2 z-10 flex justify-end">${topRightBadge}</div>` : ''}
+                  ${(bottomLeft || bottomRight) ? `<div class="absolute inset-x-2 bottom-2 z-10 flex items-end justify-between gap-1.5">${bottomLeft}${bottomRight}</div>` : ''}
                 </div>
-                <div class="poster-info">
-                  <h2 class="poster-title" title="${esc(it.name)}">${esc(it.name)}</h2>
-                  <div class="poster-sub">${esc(devYear || it.releaseHuman || 'Videojuego')}</div>
-                  <div class="poster-tags">${tagsHtml}</div>
+                <div class="flex flex-1 flex-col gap-1 px-0.5 pt-2.5">
+                  <h2 class="poster-title line-clamp-2 font-display text-[13.5px] font-bold leading-snug text-slate-100 transition group-hover:text-mint-bright sm:text-[14px]" title="${esc(it.name)}">${esc(it.name)}</h2>
+                  <div class="truncate text-[11.5px] text-slate-400">${esc(devYear || it.releaseHuman || 'Videojuego')}</div>
+                  <div class="mt-auto flex flex-wrap items-center gap-1.5 pt-1.5">${tagsHtml}</div>
                 </div>
               </article>
             `;
@@ -1536,7 +879,25 @@
           : `${ico('ph:game-controller-duotone', 'ico-sm')} Catálogo interactivo de ${esc(ch)}`;
       }
 
+      // Event delegation: open modal, switch tabs, KPI quick jump, subfilter pills
       document.body.addEventListener('click', (e) => {
+        const tabBtn = e.target.closest('[data-tab]');
+        if (tabBtn) {
+          if (tabBtn.dataset.tab !== activeTab) setTab(tabBtn.dataset.tab, 'all');
+          return;
+        }
+        const kpiBtn = e.target.closest('[data-kpi-tab]');
+        if (kpiBtn) {
+          setTab(kpiBtn.dataset.kpiTab, kpiBtn.dataset.kpiSub || 'all');
+          $('mainTabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        const subBtn = e.target.closest('[data-subfilter]');
+        if (subBtn) {
+          activeSubFilter = subBtn.dataset.subfilter;
+          render();
+          return;
+        }
         const card = e.target.closest('[data-open-id]');
         if (!card || e.target.closest('a')) return;
         const found = (data.items || []).find((x) => x.id === card.dataset.openId);
@@ -1550,15 +911,9 @@
             const found = (data.items || []).find((x) => x.id === card.dataset.openId);
             if (found) openDetailModal(found, false);
           }
+        } else if (e.key === 'Escape') {
+          closeModal();
         }
-      });
-
-      $('mainTabs').addEventListener('click', (e) => {
-        const b = e.target.closest('[data-tab]');
-        if (!b || b.dataset.tab === activeTab) return;
-        activeTab = b.dataset.tab;
-        syncSortOptions();
-        render();
       });
 
       $('btnSurprise').addEventListener('click', () => {
@@ -1568,13 +923,26 @@
         openDetailModal(pick, true);
       });
 
-      ['qSearch', 'fOrigin', 'fTier', 'fSort'].forEach((id) => {
-        $(id).addEventListener(id === 'qSearch' ? 'input' : 'change', render);
+      $('qSearch').addEventListener('input', render);
+      $('fSort').addEventListener('change', render);
+      $('btnClearSearch').addEventListener('click', () => {
+        $('qSearch').value = '';
+        $('qSearch').focus();
+        render();
       });
 
-      $('btnCloseModal').addEventListener('click', () => { $('detailModal').hidden = true; });
-      $('detailModal').addEventListener('click', (e) => { if (e.target === $('detailModal')) $('detailModal').hidden = true; });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('detailModal').hidden = true; });
+      $('btnCloseModal').addEventListener('click', closeModal);
+      $('detailModal').addEventListener('click', (e) => { if (e.target === $('detailModal')) closeModal(); });
+
+      // Back to top button visibility
+      const topBtn = $('btnScrollTop');
+      window.addEventListener('scroll', () => {
+        const show = window.scrollY > 420;
+        topBtn.classList.toggle('opacity-0', !show);
+        topBtn.classList.toggle('translate-y-3', !show);
+        topBtn.classList.toggle('pointer-events-none', !show);
+      }, { passive: true });
+      topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
       // Single load on open (zero background polling)
       loadData();
