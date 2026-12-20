@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backlog de la Comunidad — ELXPAOLO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #040508;
+      --elev: #121722;
+      --panel: #202734;
+      --panel-alt: #161c28;
+      --border: #36415a;
+      --mint: #b7d894;
+      --mint-hi: #e0f8c7;
+      --text: #eef3fb;
+      --muted: #9aa7bf;
+      --blue: #60a5fa;
+      --purple: #d7b7ff;
+      --gold: #f2d388;
+      --amber: #fbbf24;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top right, rgba(183, 216, 148, 0.08), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(96, 165, 250, 0.07), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+    }
+    .wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+    .hero {
+      background: var(--elev);
+      border: 2px solid var(--border);
+      box-shadow: 6px 6px 0 #000;
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .hero-pill {
+      font-family: 'Silkscreen', monospace;
+      font-size: 12px;
+      background: var(--mint);
+      color: #040508;
+      border: 2px solid var(--mint-hi);
+      padding: 7px 11px;
+      font-weight: 700;
+      box-shadow: 3px 3px 0 #000;
+    }
+    .hero h1 {
+      margin: 0;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 26px;
+      color: var(--mint-hi);
+      letter-spacing: 0.03em;
+    }
+    .hero p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .link-btn {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 14px;
+      background: var(--panel);
+      color: var(--text);
+      border: 2px solid var(--border);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .link-btn:hover { border-color: var(--mint); color: var(--mint-hi); }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 820px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
+    .stat-box {
+      background: var(--panel);
+      border: 2px solid var(--border);
+      box-shadow: 4px 4px 0 #000;
+      padding: 12px 14px;
+    }
+    .stat-label {
+      font-family: 'Silkscreen', monospace;
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .stat-val {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--mint-hi);
+      margin-top: 2px;
+    }
+    .controls {
+      background: var(--panel);
+      border: 2px solid var(--border);
+      box-shadow: 4px 4px 0 #000;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .status-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .stab {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 7px 13px;
+      background: var(--panel-alt);
+      color: var(--muted);
+      border: 2px solid var(--border);
+      cursor: pointer;
+    }
+    .stab.active {
+      background: var(--mint);
+      color: #040508;
+      border-color: var(--mint-hi);
+      box-shadow: 3px 3px 0 #000;
+    }
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(3, minmax(140px, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 820px) { .filter-row { grid-template-columns: 1fr 1fr; } }
+    .input, .select {
+      background: #0b0f18;
+      color: var(--text);
+      border: 2px solid var(--border);
+      padding: 8px 11px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--mint); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+    @keyframes tierShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 220% 50%; }
+    }
+    @keyframes holoCardAura {
+      0% { box-shadow: 5px 5px 0 #000, 0 0 14px rgba(255, 245, 192, 0.25); }
+      50% { box-shadow: 5px 5px 0 #000, 0 0 20px rgba(229, 198, 255, 0.34); }
+      100% { box-shadow: 5px 5px 0 #000, 0 0 20px rgba(183, 245, 255, 0.34); }
+    }
+    .card {
+      background: var(--panel);
+      border: 2px solid var(--border);
+      box-shadow: 5px 5px 0 #000;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+    .card.tier-sub_t1 { border-color: rgba(242, 211, 136, 0.65); }
+    .card.tier-sub_t2 {
+      border-color: var(--purple);
+      box-shadow: 5px 5px 0 #000, 0 0 16px rgba(196, 154, 255, 0.24);
+    }
+    .card.tier-sub_t3 {
+      border-color: #ffffff;
+      background:
+        repeating-linear-gradient(-45deg, rgba(255,255,255,0.04) 0, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 12px),
+        linear-gradient(145deg, #211c2d 0%, #19202d 55%, #241d29 100%);
+      animation: holoCardAura 3s ease-in-out infinite alternate;
+    }
+    .card-top {
+      display: flex;
+      gap: 14px;
+      padding: 14px;
+    }
+    .cover {
+      width: 96px;
+      height: 128px;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      background: #0a0e17;
+      flex-shrink: 0;
+    }
+    .card-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .badge {
+      font-family: 'Silkscreen', monospace;
+      font-size: 9px;
+      padding: 3px 6px;
+      border: 1px solid var(--border);
+      background: #0f1420;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .badge-playing { background: rgba(74, 222, 128, 0.2); border-color: #4ade80; color: #bbf7d0; }
+    .badge-approved { background: rgba(183, 216, 148, 0.16); border-color: var(--mint); color: var(--mint-hi); }
+    .badge-completed { background: rgba(251, 191, 36, 0.2); border-color: var(--amber); color: #fef3c7; }
+    .badge-dropped { background: rgba(148, 163, 184, 0.14); border-color: #64748b; color: #cbd5e1; }
+    .badge-steam { background: rgba(56, 189, 248, 0.16); border-color: #38bdf8; color: #bae6fd; text-decoration: none; }
+    .badge-retro { background: rgba(192, 132, 252, 0.18); border-color: #c084fc; color: #f3e8ff; }
+    .badge-votes { background: rgba(251, 146, 60, 0.2); border-color: #fb923c; color: #ffedd5; }
+    .title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+      margin: 0;
+    }
+    .meta-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .meta-grid strong { color: #dbe5f4; }
+    .note {
+      margin: 0 14px 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-style: italic;
+      color: #cbd5e1;
+      background: rgba(10, 14, 24, 0.55);
+      border-left: 3px solid var(--mint);
+    }
+    .card-foot {
+      margin-top: auto;
+      padding: 10px 14px;
+      background: #121722;
+      border-top: 2px solid rgba(54, 65, 90, 0.7);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tier-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      border: 1.5px solid #0b0b0c;
+      text-transform: uppercase;
+    }
+    .tier-tag-viewer { background: #1e2432; color: #e2e8f0; border-color: #64748b; }
+    .tier-tag-follower { background: #b7d894; color: #040508; border-color: #e0f8c7; }
+    .tier-tag-vip {
+      background: linear-gradient(90deg, #b4b4c0, #ffffff, #d4d4de, #b4b4c0);
+      background-size: 220% 100%;
+      color: #040508;
+      border-color: #ffffff;
+      animation: tierShimmer 3s linear infinite;
+    }
+    .tier-tag-sub_t1 {
+      background: linear-gradient(90deg, #e5be67, #fff6d6, #f2d388, #e5be67);
+      background-size: 220% 100%;
+      color: #040508;
+      border-color: #fff3c4;
+      animation: tierShimmer 2.8s linear infinite;
+    }
+    .tier-tag-sub_t2 {
+      background: linear-gradient(90deg, #c084fc, #ffffff, #e9d5ff, #a855f7, #c084fc);
+      background-size: 240% 100%;
+      color: #040508;
+      border-color: #f3e8ff;
+      animation: tierShimmer 2.4s linear infinite;
+    }
+    .tier-tag-sub_t3 {
+      background: linear-gradient(90deg, #fff5c0, #e5c6ff, #b7f5ff, #ffffff, #ffe2a8);
+      background-size: 260% 100%;
+      color: #040508;
+      border-color: #ffffff;
+      animation: tierShimmer 2s linear infinite;
+    }
+    .rec-date {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .supporters-line {
+      width: 100%;
+      font-size: 11px;
+      color: var(--mint);
+    }
+    .empty {
+      padding: 40px 20px;
+      text-align: center;
+      border: 2px dashed var(--border);
+      color: var(--muted);
+      background: rgba(15, 20, 32, 0.5);
+    }
+    .footer-meta {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-brand">
+        <div class="hero-pill">16-BIT</div>
+        <div>
+          <h1 id="pageTitle">BACKLOG DE LA COMUNIDAD · ELXPAOLO</h1>
+          <p>Juegos recomendados por el chat con Puntos del Canal en Twitch</p>
+        </div>
+      </div>
+      <div class="hero-links">
+        <a class="link-btn" href="https://twitch.tv/elXpaolo" target="_blank" rel="noopener">🟣 Twitch</a>
+        <a class="link-btn" href="https://youtube.com/@elXpaolo" target="_blank" rel="noopener">🔴 YouTube</a>
+        <a class="link-btn" href="https://backloggd.com/u/elxPaolo/" target="_blank" rel="noopener">📘 Backloggd</a>
+      </div>
+    </header>
+
+    <section class="stats-row" id="statsRow"></section>
+
+    <section class="controls">
+      <div class="status-tabs" id="statusTabs">
+        <button class="stab active" data-st="all" type="button">📚 Todos</button>
+        <button class="stab" data-st="playing" type="button">🎮 Jugando Ahora</button>
+        <button class="stab" data-st="approved" type="button">⏳ En Backlog</button>
+        <button class="stab" data-st="completed" type="button">🏆 Completados</button>
+      </div>
+      <div class="filter-row">
+        <input id="qSearch" class="input" type="search" placeholder="Buscar juego, desarrolladora, consola o viewer...">
+        <select id="fPlatform" class="select">
+          <option value="all">Todas las versiones</option>
+          <option value="steam">🖥️ Disponible en Steam</option>
+          <option value="retro">🕹️ Juegos Retro</option>
+        </select>
+        <select id="fTier" class="select">
+          <option value="all">Todos los Tiers</option>
+          <option value="subs">⭐ Solo Subs (T1/T2/T3)</option>
+          <option value="vip">◆ VIP / Mod / Host</option>
+          <option value="follower">♥ Seguidores</option>
+        </select>
+        <select id="fSort" class="select">
+          <option value="votes">Orden: Más apoyados / Recientes</option>
+          <option value="newest">Orden: Más recientes</option>
+          <option value="oldest">Orden: Más antiguos primero</option>
+          <option value="short">Orden: Más cortos (horas)</option>
+          <option value="az">Orden: A → Z</option>
+        </select>
+      </div>
+    </section>
+
+    <main id="cardsGrid" class="grid"></main>
+    <div id="footerMeta" class="footer-meta">Cargando catálogo...</div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+      const BAKED_GIST_ID = '49a5cf61aa5803c870ea1047271726ba';
+      const BAKED_GIST_FILE = 'elxpaolo-backlog.json';
+      const params = new URLSearchParams(window.location.search);
+      const queryGist = params.get('gist') || '';
+      const activeGistId = queryGist || (BAKED_GIST_ID && !BAKED_GIST_ID.startsWith('__') ? BAKED_GIST_ID : '');
+      const activeGistFile = BAKED_GIST_FILE && !BAKED_GIST_FILE.startsWith('__') ? BAKED_GIST_FILE : 'elxpaolo-backlog.json';
+
+      const FALLBACK_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="240" viewBox="0 0 180 240"><rect width="180" height="240" fill="#121722"/><rect x="6" y="6" width="168" height="228" fill="none" stroke="#36415a" stroke-width="4"/><text x="90" y="130" fill="#b7d894" font-family="monospace" font-size="38" text-anchor="middle">🎮</text></svg>'
+      );
+      const TIER_ICONS = { viewer: '♪', follower: '♥', vip: '◆', sub_t1: '★', sub_t2: '✦', sub_t3: '✧' };
+      const STATUS_MAP = {
+        playing: { cls: 'badge-playing', label: '🎮 JUGANDO' },
+        approved: { cls: 'badge-approved', label: '📚 EN BACKLOG' },
+        completed: { cls: 'badge-completed', label: '🏆 COMPLETADO' },
+        dropped: { cls: 'badge-dropped', label: '⏸️ PAUSADO' }
+      };
+
+      let data = { channel: 'ELXPAOLO', items: [], stats: {} };
+      let activeStatus = 'all';
+
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+      function fmtDate(iso) {
+        if (!iso) return '—';
+        try {
+          return new Date(iso).toLocaleDateString('es-CL', { day: '2-digit', month: 'short', year: 'numeric' });
+        } catch { return iso; }
+      }
+
+      async function loadData() {
+        // 1. Live local API when served by Game Release Radar (:3008/backlog)
+        if (!queryGist && (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || /^192\.168\.|^10\./.test(location.hostname))) {
+          try {
+            const r = await fetch('/api/backlog/public', { cache: 'no-store' });
+            if (r.ok) { data = await r.json(); render(); return; }
+          } catch {}
+        }
+        // 2. Live Public GitHub Gist (~1-2s instant updates on GitHub Pages / Cloudflare Pages!)
+        if (activeGistId) {
+          try {
+            const r = await fetch(`https://api.github.com/gists/${encodeURIComponent(activeGistId)}?t=${Date.now()}`, { cache: 'no-store' });
+            if (r.ok) {
+              const gj = await r.json();
+              const fileObj = gj.files?.[activeGistFile] || Object.values(gj.files || {})[0];
+              if (fileObj?.content) {
+                data = JSON.parse(fileObj.content);
+                render();
+                return;
+              }
+            }
+          } catch {}
+        }
+        // 3. Local static JSON fallback beside index.html
+        try {
+          const r = await fetch(`./backlog-data.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (r.ok) { data = await r.json(); render(); return; }
+        } catch {}
+        $('cardsGrid').innerHTML = '<div class="empty">No se pudo cargar el Backlog de la Comunidad todavía.</div>';
+      }
+
+      function render() {
+        const ch = data.channel || 'ELXPAOLO';
+        $('pageTitle').textContent = `BACKLOG DE LA COMUNIDAD · ${ch.toUpperCase()}`;
+        const st = data.stats || {};
+        $('statsRow').innerHTML = `
+          <div class="stat-box"><div class="stat-label">TOTAL</div><div class="stat-val">${st.total ?? data.items.length}</div></div>
+          <div class="stat-box"><div class="stat-label">EN BACKLOG</div><div class="stat-val">${st.approved ?? 0}</div></div>
+          <div class="stat-box"><div class="stat-label">JUGANDO</div><div class="stat-val">${st.playing ?? 0}</div></div>
+          <div class="stat-box"><div class="stat-label">COMPLETADOS</div><div class="stat-val">${st.completed ?? 0}</div></div>
+          <div class="stat-box"><div class="stat-label">STEAM / RETRO</div><div class="stat-val">${st.steam ?? 0} / ${st.retro ?? 0}</div></div>
+        `;
+
+        const q = ($('qSearch').value || '').trim().toLowerCase();
+        const fp = $('fPlatform').value;
+        const ft = $('fTier').value;
+        const fs = $('fSort').value;
+
+        let list = (data.items || []).filter((it) => {
+          if (activeStatus !== 'all' && it.status !== activeStatus) return false;
+          if (fp === 'steam' && it.bestVersionType !== 'steam') return false;
+          if (fp === 'retro' && !it.isRetro) return false;
+          if (ft === 'subs' && !['sub_t1', 'sub_t2', 'sub_t3'].includes(it.recommenderTier)) return false;
+          if (ft === 'vip' && it.recommenderTier !== 'vip') return false;
+          if (ft === 'follower' && it.recommenderTier !== 'follower') return false;
+          if (q) {
+            const hay = `${it.name} ${(it.developers || []).join(' ')} ${it.originalConsole} ${it.bestVersionLabel} ${it.recommendedBy} ${(it.supporters || []).map((s) => s.username).join(' ')}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        list.sort((a, b) => {
+          if (a.status === 'playing' && b.status !== 'playing') return -1;
+          if (b.status === 'playing' && a.status !== 'playing') return 1;
+          if (fs === 'newest') return Date.parse(b.recommendedAt || 0) - Date.parse(a.recommendedAt || 0);
+          if (fs === 'oldest') return Date.parse(a.recommendedAt || 0) - Date.parse(b.recommendedAt || 0);
+          if (fs === 'short') return (a.estimatedHours || 999) - (b.estimatedHours || 999);
+          if (fs === 'az') return String(a.name).localeCompare(String(b.name));
+          return (b.votesCount || 1) - (a.votesCount || 1) || Date.parse(b.recommendedAt || 0) - Date.parse(a.recommendedAt || 0);
+        });
+
+        $('cardsGrid').innerHTML = list.length ? list.map((it) => {
+          const stInfo = STATUS_MAP[it.status] || STATUS_MAP.approved;
+          const tier = it.recommenderTier || 'viewer';
+          const tIcon = TIER_ICONS[tier] || '♪';
+          const tierLabel = it.recommenderBadge ? `${it.recommenderBadge} · @${it.recommendedBy}` : `@${it.recommendedBy}`;
+          const cover = it.coverUrl || it.fallbackCoverUrl || FALLBACK_SVG;
+          const fb = it.fallbackCoverUrl && it.fallbackCoverUrl !== cover ? it.fallbackCoverUrl : FALLBACK_SVG;
+
+          const versionBadge = it.bestVersionType === 'steam'
+            ? (it.steamUrl
+              ? `<a class="badge badge-steam" href="${esc(it.steamUrl)}" target="_blank" rel="noopener">🖥️ ${esc(it.bestVersionLabel)}${it.steamPriceClp ? ` · ${esc(it.steamPriceClp)}` : ''}</a>`
+              : `<span class="badge badge-steam">🖥️ ${esc(it.bestVersionLabel)}</span>`)
+            : `<span class="badge badge-retro">🕹️ ${esc(it.bestVersionLabel || it.originalConsole || 'Consola')}</span>`;
+
+          const origRetroBadge = it.bestVersionType === 'steam' && it.isRetro && it.originalConsole
+            ? `<span class="badge badge-retro">ORIG: ${esc(it.originalConsole)}</span>`
+            : '';
+
+          const votesBadge = (it.votesCount || 1) > 1
+            ? `<span class="badge badge-votes">🔥 ×${it.votesCount} APOYOS</span>`
+            : '';
+
+          const supportersHtml = (it.supporters || []).length
+            ? `<div class="supporters-line">Apoyado también por: ${it.supporters.map((s) => `@${esc(s.username)}`).join(', ')}</div>`
+            : '';
+
+          return `
+            <article class="card tier-${esc(tier)}">
+              <div class="card-top">
+                <img class="cover" src="${esc(cover)}" alt="" loading="lazy" data-fb="${esc(fb)}" onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';}else{this.onerror=null;this.src='${FALLBACK_SVG}';}">
+                <div class="card-body">
+                  <div class="badges">
+                    <span class="badge ${stInfo.cls}">${stInfo.label}</span>
+                    ${votesBadge}
+                  </div>
+                  <h2 class="title">${esc(it.name)}</h2>
+                  <div class="badges">
+                    ${versionBadge}
+                    ${origRetroBadge}
+                  </div>
+                  <div class="meta-grid">
+                    <div>🛠️ <strong>${esc((it.developers || []).join(', ') || 'Estudio por confirmar')}</strong></div>
+                    <div>📅 <strong>${esc(it.releaseHuman || 'Sin fecha')}</strong>${it.estimatedHours ? ` · ⏱️ ~${it.estimatedHours} h` : ''}</div>
+                  </div>
+                </div>
+              </div>
+              ${it.viewerNote ? `<div class="note">"${esc(it.viewerNote)}"</div>` : ''}
+              <div class="card-foot">
+                <span class="tier-tag tier-tag-${esc(tier)}">${tIcon} ${esc(tierLabel)}</span>
+                <span class="rec-date">📅 ${esc(fmtDate(it.recommendedAt))}</span>
+                ${supportersHtml}
+              </div>
+            </article>
+          `;
+        }).join('') : '<div class="empty">Aún no hay juegos en esta vista del Backlog de la Comunidad.</div>';
+
+        $('footerMeta').textContent = data.updatedAt
+          ? `Actualizado: ${new Date(data.updatedAt).toLocaleString('es-CL')} · Backlog interactivo de la comunidad ${ch}`
+          : `Backlog interactivo de la comunidad ${ch}`;
+      }
+
+      $('statusTabs').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-st]');
+        if (!b) return;
+        activeStatus = b.dataset.st;
+        $('statusTabs').querySelectorAll('.stab').forEach((x) => x.classList.toggle('active', x === b));
+        render();
+      });
+      ['qSearch', 'fPlatform', 'fTier', 'fSort'].forEach((id) => {
+        $(id).addEventListener(id === 'qSearch' ? 'input' : 'change', render);
+      });
+
+      loadData();
+      setInterval(loadData, 45000);
+    })();
+  </script>
+</body>
+</html>
