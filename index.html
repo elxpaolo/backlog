@@ -1133,13 +1133,7 @@
       });
 
       window.addEventListener('load', () => { initTilt(); });
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) loadData();
-      });
       loadData();
-      setInterval(() => {
-        if (!document.hidden) loadData();
-      }, 30000);
     })();
   </script>
 </body>
