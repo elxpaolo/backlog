@@ -830,33 +830,23 @@
     .cta-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 8px 13px;
-      border-radius: 9px;
-      font-size: 12.5px;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
       font-weight: 700;
       text-decoration: none;
       border: 1px solid transparent;
-      transition: transform 0.14s, filter 0.14s;
+      transition: transform 0.14s, filter 0.14s, box-shadow 0.14s;
     }
     .cta-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
     .cta-yt {
-      background: rgba(239, 68, 68, 0.18);
-      border-color: rgba(239, 68, 68, 0.48);
-      color: #fecaca;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.34);
     }
-    .cta-yt .ico { color: var(--yt); }
-    .cta-steam {
-      background: rgba(102, 192, 244, 0.14);
-      border-color: rgba(102, 192, 244, 0.36);
-      color: #c5e8ff;
-    }
-    .cta-steam .ico { color: var(--steam); }
-    .cta-igdb {
-      background: rgba(255, 255, 255, 0.05);
-      border-color: var(--border-strong);
-      color: var(--text-2);
-    }
+    .cta-yt .ico { color: #fff; }
 
     .modal-box {
       margin-top: 14px;
@@ -1002,18 +992,6 @@
       </div>
 
       <div class="field-wrap">
-        <span class="iconify ico ico-sm" data-icon="ph:desktop-tower-duotone"></span>
-        <select id="fPlatform" class="select">
-          <option value="all">Todas las plataformas</option>
-          <option value="pc">PC</option>
-          <option value="nintendo">Nintendo</option>
-          <option value="playstation">PlayStation</option>
-          <option value="xbox">Xbox</option>
-          <option value="retro">Consolas Retro</option>
-        </select>
-      </div>
-
-      <div class="field-wrap">
         <span class="iconify ico ico-sm" data-icon="ph:sort-descending-duotone"></span>
         <select id="fSort" class="select"></select>
       </div>
@@ -1079,21 +1057,7 @@
       }
 
       function getDisplayPlatforms(it) {
-        if (it.isRetro && it.originalConsole) return it.originalConsole;
-        const list = (it.allConsoles || []).filter((p) => p && !/^switch 2$/i.test(p) || (it.releaseYear && it.releaseYear >= 2025));
-        if (list.length) return list.slice(0, 4).join(', ');
-        return it.originalConsole || '';
-      }
-
-      function matchesPlatformFilter(it, fp) {
-        if (fp === 'all') return true;
-        if (fp === 'retro') return Boolean(it.isRetro);
-        const hay = `${it.originalConsole || ''} ${(it.allConsoles || []).join(' ')}`.toLowerCase();
-        if (fp === 'pc') return /\bpc\b|\bdos\b/.test(hay) || Boolean(it.steamUrl);
-        if (fp === 'nintendo') return /nintendo|switch|nes|snes|n64|gamecube|wii|game boy|gba|3ds|\bnds\b|\bds\b/.test(hay);
-        if (fp === 'playstation') return /ps1|ps2|ps3|ps4|ps5|psp|vita|playstation/.test(hay);
-        if (fp === 'xbox') return /xbox/.test(hay);
-        return true;
+        return it.playedPlatform ? `Jugado en ${it.playedPlatform}` : '';
       }
 
       function fmtDate(iso) {
@@ -1217,13 +1181,9 @@
 
         const ctas = [];
         if (it.youtubeUrl && it.status === 'completed') {
-          ctas.push(`<a class="cta-btn cta-yt" href="${esc(it.youtubeUrl)}" target="_blank" rel="noopener">${ico('simple-icons:youtube', 'ico-sm')} Ver en YouTube ${ico('ph:arrow-square-out-bold', 'ico-xs')}</a>`);
-        }
-        if (it.steamUrl) {
-          ctas.push(`<a class="cta-btn cta-steam" href="${esc(it.steamUrl)}" target="_blank" rel="noopener">${ico('simple-icons:steam', 'ico-sm')} Ver en Steam ${ico('ph:arrow-square-out-bold', 'ico-xs')}</a>`);
-        }
-        if (it.igdbUrl) {
-          ctas.push(`<a class="cta-btn cta-igdb" href="${esc(it.igdbUrl)}" target="_blank" rel="noopener">${ico('ph:database-duotone', 'ico-sm')} IGDB ${ico('ph:arrow-square-out-bold', 'ico-xs')}</a>`);
+          const isPlaylist = /[?&]list=/i.test(it.youtubeUrl);
+          const ytLabel = isPlaylist ? 'Ver serie en YouTube' : 'Ver video en YouTube';
+          ctas.push(`<a class="cta-btn cta-yt" href="${esc(it.youtubeUrl)}" target="_blank" rel="noopener">${ico('simple-icons:youtube', 'ico-sm')} ${ytLabel} ${ico('ph:arrow-square-out-bold', 'ico-xs')}</a>`);
         }
 
         const streamerBox = (it.streamerRating || it.streamerReview)
@@ -1275,7 +1235,7 @@
                 <span>${ico('ph:calendar-blank-duotone', 'ico-xs')} <strong>${esc(it.releaseHuman || 'Sin fecha')}</strong>${it.estimatedHours ? ` · ~${it.estimatedHours} h` : ''}</span>
                 ${platDisplay ? `<span>${ico('ph:game-controller-duotone', 'ico-xs')} <strong>${esc(platDisplay)}</strong></span>` : ''}
               </div>
-              <div class="cta-row">${ctas.join('')}</div>
+              ${ctas.length ? `<div class="cta-row">${ctas.join('')}</div>` : ''}
             </div>
           </div>
 
@@ -1358,14 +1318,12 @@
 
         // Filter current tab
         const q = ($('qSearch').value || '').trim().toLowerCase();
-        const fp = $('fPlatform').value;
         const fo = $('fOrigin').value;
         const ft = $('fTier').value;
         const fs = $('fSort').value;
 
         let list = (activeTab === 'completed' ? playedHistoryItems : communityItems).filter((it) => {
           const personal = isPersonalItem(it);
-          if (!matchesPlatformFilter(it, fp)) return false;
           if (activeTab === 'completed') {
             if (fo === 'only_completed' && it.status !== 'completed') return false;
             if (fo === 'only_dropped' && it.status !== 'dropped') return false;
@@ -1378,7 +1336,7 @@
             if (ft === 'follower' && it.recommenderTier !== 'follower') return false;
           }
           if (q) {
-            const hay = `${it.name} ${(it.developers || []).join(' ')} ${it.originalConsole} ${(it.allConsoles || []).join(' ')} ${it.recommendedBy || ''} ${(it.supporters || []).map((s) => s.username).join(' ')}`.toLowerCase();
+            const hay = `${it.name} ${(it.developers || []).join(' ')} ${it.playedPlatform || ''} ${it.originalConsole} ${(it.allConsoles || []).join(' ')} ${it.recommendedBy || ''} ${(it.supporters || []).map((s) => s.username).join(' ')}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -1509,7 +1467,7 @@
         openDetailModal(pick, true);
       });
 
-      ['qSearch', 'fOrigin', 'fTier', 'fPlatform', 'fSort'].forEach((id) => {
+      ['qSearch', 'fOrigin', 'fTier', 'fSort'].forEach((id) => {
         $(id).addEventListener(id === 'qSearch' ? 'input' : 'change', render);
       });
 
