@@ -776,10 +776,12 @@
     (() => {
       'use strict';
       const BAKED_GIST_ID = '49a5cf61aa5803c870ea1047271726ba';
+      const BAKED_GIST_OWNER = 'elxpaolo';
       const BAKED_GIST_FILE = 'elxpaolo-backlog.json';
       const params = new URLSearchParams(window.location.search);
       const queryGist = params.get('gist') || '';
       const activeGistId = queryGist || (BAKED_GIST_ID && !BAKED_GIST_ID.startsWith('__') ? BAKED_GIST_ID : '');
+      const activeGistOwner = params.get('owner') || (BAKED_GIST_OWNER && !BAKED_GIST_OWNER.startsWith('__') ? BAKED_GIST_OWNER : '');
       const activeGistFile = BAKED_GIST_FILE && !BAKED_GIST_FILE.startsWith('__') ? BAKED_GIST_FILE : 'elxpaolo-backlog.json';
 
       const FALLBACK_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
@@ -862,8 +864,29 @@
           } catch {}
         }
         if (activeGistId) {
+          const cb = Date.now();
+          // Priority 1: Unlimited GitHub Gist Raw CDN (NO 60/hr api.github.com rate limit + CORS '*' + cache-bust!)
+          const rawUrls = [];
+          if (activeGistOwner) {
+            rawUrls.push(`https://gist.githubusercontent.com/${encodeURIComponent(activeGistOwner)}/${encodeURIComponent(activeGistId)}/raw/${encodeURIComponent(activeGistFile)}?cb=${cb}`);
+          }
+          rawUrls.push(`https://gist.githubusercontent.com/raw/${encodeURIComponent(activeGistId)}/${encodeURIComponent(activeGistFile)}?cb=${cb}`);
+          for (const rawUrl of rawUrls) {
+            try {
+              const r = await fetch(rawUrl, { cache: 'no-store' });
+              if (r.ok) {
+                const parsed = await r.json();
+                if (parsed && Array.isArray(parsed.items)) {
+                  data = parsed;
+                  render();
+                  return;
+                }
+              }
+            } catch {}
+          }
+          // Priority 2: Fallback to GitHub Gist REST API only if raw CDN is unreachable
           try {
-            const r = await fetch(`https://api.github.com/gists/${encodeURIComponent(activeGistId)}?t=${Date.now()}`, { cache: 'no-store' });
+            const r = await fetch(`https://api.github.com/gists/${encodeURIComponent(activeGistId)}?t=${cb}`, { cache: 'no-store' });
             if (r.ok) {
               const gj = await r.json();
               const fileObj = gj.files?.[activeGistFile] || Object.values(gj.files || {})[0];
@@ -1110,8 +1133,13 @@
       });
 
       window.addEventListener('load', () => { initTilt(); });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) loadData();
+      });
       loadData();
-      setInterval(loadData, 45000);
+      setInterval(() => {
+        if (!document.hidden) loadData();
+      }, 30000);
     })();
   </script>
 </body>
