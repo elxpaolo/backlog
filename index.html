@@ -5,25 +5,86 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ELXPAOLO — Catálogo & Backlog de Stream</title>
   <meta name="description" content="Catálogo interactivo de ELXPAOLO: juegos jugados en directo con series de YouTube y backlog elegido por la comunidad de Twitch.">
+  <meta name="theme-color" content="#090d14">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180x180.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ELXPAOLO">
+  <meta property="og:title" content="ELXPAOLO — Catálogo & Backlog de Stream">
+  <meta property="og:description" content="Juegos completados en directo con acceso a sus series en YouTube y backlog elegido por la comunidad de Twitch.">
+  <meta property="og:image" content="https://backlog.elxpaolo.cl/og-avatar.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ELXPAOLO — Catálogo & Backlog de Stream">
+  <meta name="twitter:description" content="Juegos completados en directo y backlog de la comunidad de ELXPAOLO.">
+  <meta name="twitter:image" content="https://backlog.elxpaolo.cl/og-avatar.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- Tailwind CSS v4 Browser Play CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <!-- Iconify (Phosphor Duotone + Simple Icons) & Confetti -->
   <script src="https://cdn.jsdelivr.net/npm/@iconify/iconify@3.1.1/dist/iconify.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
 
+  <!-- Pure CSS overrides (outside Tailwind Play compiler for guaranteed specificity) -->
+  <style>
+    select#fSort {
+      -webkit-appearance: none !important;
+      -moz-appearance: none !important;
+      appearance: none !important;
+      background-image: none !important;
+    }
+    select#fSort::-ms-expand {
+      display: none;
+    }
+    /* Subtle Aionios 45-degree geometric diamond pattern + Mint & Gold atmosphere */
+    .page-atmosphere {
+      background-color: #090d14;
+      background-image:
+        radial-gradient(ellipse 72% 440px at 50% -100px, rgba(183, 216, 148, 0.12), transparent 72%),
+        radial-gradient(ellipse 46% 360px at 92% -10px, rgba(242, 211, 136, 0.085), transparent 68%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none'%3E%3Cpath d='M42 0L84 42L42 84L0 42Z' stroke='%23b7d894' stroke-opacity='0.045' stroke-width='0.85'/%3E%3Cpath d='M42 36.5L47.5 42L42 47.5L36.5 42Z' stroke='%23f2d388' stroke-opacity='0.075' stroke-width='0.9'/%3E%3Cpath d='M0 -3L3 0L0 3L-3 0Z M84 -3L87 0L84 3L81 0Z M0 81L3 84L0 87L-3 84Z M84 81L87 84L84 87L81 84Z' fill='%23b7d894' fill-opacity='0.07'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: no-repeat, no-repeat, repeat;
+      background-size: auto, auto, 84px 84px;
+    }
+    .aionios-frame {
+      position: relative;
+    }
+    .aionios-frame::before,
+    .aionios-frame::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .aionios-frame::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid rgba(183, 216, 148, 0.65);
+      border-left: 2px solid rgba(183, 216, 148, 0.65);
+    }
+    .aionios-frame::after {
+      right: -1px;
+      bottom: -1px;
+      border-right: 2px solid rgba(242, 211, 136, 0.65);
+      border-bottom: 2px solid rgba(242, 211, 136, 0.65);
+    }
+  </style>
+
   <style type="text/tailwindcss">
     @theme {
-      --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+      --font-display: "Chakra Petch", system-ui, sans-serif;
       --font-sans: "Inter", system-ui, -apple-system, sans-serif;
       --color-ink: #090d14;
-      --color-surface: #111722;
-      --color-elevated: #171f2e;
+      --color-surface: #101622;
+      --color-elevated: #182132;
+      --color-slatebrand: #202734;
       --color-mint: #b7d894;
       --color-mint-bright: #e0f8c7;
-      --color-gold: #f6d57a;
+      --color-gold: #f2d388;
       --color-twitch: #a970ff;
       --color-yt: #ef4444;
     }
@@ -37,16 +98,9 @@
         -webkit-font-smoothing: antialiased;
       }
       select option {
-        background-color: #111722;
+        background-color: #101622;
         color: #f1f5f9;
       }
-    }
-
-    select#fSort {
-      -webkit-appearance: none !important;
-      -moz-appearance: none !important;
-      appearance: none !important;
-      background-image: none !important;
     }
 
     .ico {
@@ -59,14 +113,6 @@
     .ico-sm { width: 14px; height: 14px; vertical-align: -0.18em; }
     .ico-xs { width: 12px; height: 12px; vertical-align: -0.14em; }
 
-    /* Ambient top glow */
-    .page-atmosphere {
-      background:
-        radial-gradient(ellipse 75% 460px at 50% -110px, rgba(183, 216, 148, 0.13), transparent 72%),
-        radial-gradient(ellipse 40% 340px at 90% 0%, rgba(169, 112, 255, 0.08), transparent 68%),
-        var(--color-ink);
-    }
-
     /* Poster container query for responsive full-height editorial hover ratings */
     .poster-frame {
       container-type: inline-size;
@@ -74,8 +120,8 @@
     }
     .poster-card:hover .poster-frame {
       transform: translateY(-5px);
-      border-color: rgba(183, 216, 148, 0.62);
-      box-shadow: 0 18px 34px -8px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(183, 216, 148, 0.26);
+      border-color: rgba(183, 216, 148, 0.72);
+      box-shadow: 0 18px 34px -8px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(183, 216, 148, 0.3);
     }
     .poster-card.is-dropped .poster-img {
       filter: saturate(0.5) brightness(0.88);
@@ -89,18 +135,18 @@
     }
     .poster-card.is-ten:hover .poster-frame {
       transform: translateY(-6px);
-      border-color: #f6d57a;
+      border-color: #f2d388;
       box-shadow:
-        0 0 0 2px rgba(246, 213, 122, 0.92),
-        0 0 30px rgba(242, 211, 136, 0.48),
-        0 20px 36px -6px rgba(0, 0, 0, 0.72);
+        0 0 0 2px rgba(242, 211, 136, 0.94),
+        0 0 30px rgba(242, 211, 136, 0.45),
+        0 20px 36px -6px rgba(0, 0, 0, 0.75);
     }
     .poster-card.is-ten:hover .poster-title {
       color: var(--color-gold);
     }
     .poster-card.tier-sub_t3:hover .poster-frame {
-      border-color: rgba(246, 213, 122, 0.8);
-      box-shadow: 0 18px 34px -8px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(246, 213, 122, 0.35);
+      border-color: rgba(242, 211, 136, 0.8);
+      box-shadow: 0 18px 34px -8px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(242, 211, 136, 0.35);
     }
     .poster-card.tier-sub_t2:hover .poster-frame {
       border-color: rgba(192, 132, 252, 0.78);
@@ -115,12 +161,12 @@
       pointer-events: none;
       overflow: hidden;
       opacity: 0;
-      background: linear-gradient(105deg, rgba(9, 13, 20, 0.22) 0%, rgba(9, 13, 20, 0.62) 55%, rgba(9, 13, 20, 0.86) 100%);
+      background: linear-gradient(105deg, rgba(9, 13, 20, 0.22) 0%, rgba(9, 13, 20, 0.64) 55%, rgba(9, 13, 20, 0.88) 100%);
       transition: opacity 0.3s cubic-bezier(.22, 1, .36, 1);
     }
     .poster-card.is-ten .poster-score-overlay {
-      background: linear-gradient(110deg, rgba(22, 17, 7, 0.22) 0%, rgba(22, 17, 7, 0.56) 54%, rgba(28, 21, 7, 0.86) 100%);
-      box-shadow: inset 0 0 28px rgba(246, 213, 122, 0.32);
+      background: linear-gradient(110deg, rgba(22, 17, 7, 0.22) 0%, rgba(22, 17, 7, 0.56) 54%, rgba(28, 21, 7, 0.88) 100%);
+      box-shadow: inset 0 0 28px rgba(242, 211, 136, 0.32);
     }
     .poster-score-num {
       position: absolute;
@@ -131,19 +177,19 @@
       display: inline-flex;
       align-items: flex-end;
       font-family: var(--font-display);
-      font-weight: 800;
+      font-weight: 700;
       font-size: 195px;
       font-size: 122cqw;
       line-height: 0.8;
       letter-spacing: -0.05em;
       user-select: none;
       opacity: 0.94;
-      filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.78));
+      filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.82));
       transition: transform 0.34s cubic-bezier(.22, 1, .36, 1);
     }
     .poster-score-num .score-int,
     .poster-score-num .score-dec {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(183, 216, 148, 0.74) 100%);
+      background: linear-gradient(180deg, rgba(224, 248, 199, 0.96) 0%, rgba(183, 216, 148, 0.78) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -169,12 +215,12 @@
       letter-spacing: -0.09em;
     }
     .poster-card.is-ten .poster-score-num {
-      opacity: 0.92;
-      filter: drop-shadow(0 6px 26px rgba(242, 211, 136, 0.5));
+      opacity: 0.94;
+      filter: drop-shadow(0 6px 26px rgba(242, 211, 136, 0.55));
     }
     .poster-card.is-ten .poster-score-num .score-int,
     .poster-card.is-ten .poster-score-num .score-dec {
-      background: linear-gradient(180deg, #fff9e0 0%, #f6d57a 52%, #d69e32 100%);
+      background: linear-gradient(180deg, #fff9e0 0%, #f2d388 52%, #cfa041 100%);
       -webkit-background-clip: text;
       background-clip: text;
     }
@@ -217,30 +263,45 @@
 <body class="page-atmosphere min-h-screen text-slate-100 selection:bg-mint/30 selection:text-mint-bright">
 
   <!-- STICKY GLASS TOP NAVBAR -->
-  <nav class="sticky top-0 z-50 border-b border-white/[0.07] bg-ink/80 backdrop-blur-xl">
+  <nav class="sticky top-0 z-50 border-b border-mint/15 bg-ink/85 backdrop-blur-xl">
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-      <!-- Brand -->
-      <a href="#top" class="group flex items-center gap-3 text-slate-100 no-underline">
-        <div class="grid h-9 w-9 place-items-center rounded-xl border border-mint/40 bg-gradient-to-br from-mint/20 to-slate-800/70 text-mint-bright shadow-inner transition group-hover:border-mint/70 group-hover:scale-105">
-          <span class="iconify ico" data-icon="ph:game-controller-duotone"></span>
-        </div>
-        <div class="leading-tight">
-          <div id="navChannel" class="font-display text-[15px] font-extrabold tracking-tight text-white">ELXPAOLO</div>
-          <div class="text-[11px] font-medium text-slate-400">Catálogo &amp; Backlog</div>
-        </div>
+      <!-- Brand (Logo Horizontal Oficial ELXPAOLO — Multicolor Aionios) -->
+      <a href="#top" class="group flex items-center gap-3 text-slate-100 no-underline" aria-label="ELXPAOLO — Catálogo y Backlog">
+        <svg id="navWordmarkSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 120" class="h-8 w-auto shrink-0 transition duration-200 group-hover:brightness-110 sm:h-9" aria-hidden="true">
+          <g transform="translate(8,0)">
+            <path d="M 40 23 L 60 11 L 80 23 L 60 18 Z" fill="#F2D388"/>
+            <path d="M 40 97 L 60 109 L 80 97 L 60 102 Z" fill="#F2D388"/>
+            <path d="M 14 32 L 35 32 L 39 41 L 17 41 L 17 55.5 L 38 55.5 L 42.5 60 L 38 64.5 L 17 64.5 L 17 79 L 39 79 L 35 88 L 14 88 L 8 82 L 8 38 Z" fill="#E0F8C7"/>
+            <path d="M 42 32 L 53 32 L 60 47.7 L 67 32 L 78 32 L 65.5 60 L 78 88 L 67 88 L 60 72.3 L 53 88 L 42 88 L 54.5 60 Z" fill="#B7D894"/>
+            <path fill-rule="evenodd" d="M 84 32 L 106 32 L 112 38 L 112 58.5 L 106 64.5 L 93 64.5 L 93 88 L 84 88 Z M 93 41 L 100 41 L 103 44 L 103 52.5 L 100 55.5 L 93 55.5 Z" fill="#E0F8C7"/>
+          </g>
+          <g transform="translate(144,36)">
+            <path d="M 6 0 L 30 0 L 30 8 L 8 8 L 8 20 L 27 20 L 27 28 L 8 28 L 8 40 L 30 40 L 30 48 L 6 48 L 0 42 L 0 6 Z" fill="#E0F8C7"/>
+            <path transform="translate(39,0)" d="M 0 0 L 8 0 L 8 40 L 28 40 L 28 48 L 6 48 L 0 42 Z" fill="#E0F8C7"/>
+            <path transform="translate(74,0)" d="M 0 0 L 9.5 0 L 17 15 L 24.5 0 L 34 0 L 22 24 L 34 48 L 24.5 48 L 17 33 L 9.5 48 L 0 48 L 12 24 Z" fill="#B7D894"/>
+            <path transform="translate(118,0)" fill-rule="evenodd" d="M 0 0 L 24 0 L 30 6 L 30 23 L 24 29 L 8 29 L 8 48 L 0 48 Z M 8 8 L 20 8 L 22 10 L 22 19 L 20 21 L 8 21 Z" fill="#E0F8C7"/>
+            <path transform="translate(155,0)" fill-rule="evenodd" d="M 7 0 L 25 0 L 32 7 L 32 48 L 24 48 L 24 31 L 8 31 L 8 48 L 0 48 L 0 7 Z M 10 8 L 22 8 L 24 10 L 24 23 L 8 23 L 8 10 Z" fill="#E0F8C7"/>
+            <path transform="translate(196,0)" fill-rule="evenodd" d="M 7 0 L 25 0 L 32 7 L 32 41 L 25 48 L 7 48 L 0 41 L 0 7 Z M 10 8 L 22 8 L 24 10 L 24 38 L 22 40 L 10 40 L 8 38 L 8 10 Z" fill="#E0F8C7"/>
+            <path transform="translate(237,0)" d="M 0 0 L 8 0 L 8 40 L 28 40 L 28 48 L 6 48 L 0 42 Z" fill="#E0F8C7"/>
+            <path transform="translate(273,0)" fill-rule="evenodd" d="M 7 0 L 25 0 L 32 7 L 32 41 L 25 48 L 7 48 L 0 41 L 0 7 Z M 10 8 L 22 8 L 24 10 L 24 38 L 22 40 L 10 40 L 8 38 L 8 10 Z" fill="#E0F8C7"/>
+          </g>
+        </svg>
+        <div id="navChannel" class="sr-only font-display text-[15px] font-bold tracking-wide text-white">ELXPAOLO</div>
+        <span class="hidden h-4 w-px bg-gold/30 sm:inline-block" aria-hidden="true"></span>
+        <span class="hidden font-display text-xs font-semibold uppercase tracking-[0.14em] text-slate-400 sm:inline">Catálogo &amp; Backlog</span>
       </a>
 
       <!-- Right Social + Surprise Actions -->
       <div class="flex items-center gap-2">
-        <button id="btnSurprise" type="button" hidden class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-mint/40 bg-mint/15 px-3 py-1.5 text-xs font-bold text-mint-bright transition hover:-translate-y-0.5 hover:border-mint/70 hover:bg-mint/25">
+        <button id="btnSurprise" type="button" hidden class="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-gold/45 bg-gold/10 px-3 py-1.5 font-display text-xs font-bold uppercase tracking-wider text-gold transition hover:-translate-y-0.5 hover:border-gold hover:bg-gold/20">
           <span class="iconify ico ico-sm" data-icon="ph:dice-five-duotone"></span>
           <span class="hidden sm:inline">Al azar</span>
         </button>
-        <a href="https://twitch.tv/elXpaolo" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-full border border-white/[0.09] bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:-translate-y-0.5 hover:border-twitch/50 hover:bg-twitch/15 hover:text-white">
+        <a href="https://twitch.tv/elXpaolo" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-md border border-white/12 bg-slatebrand/70 px-3 py-1.5 font-display text-xs font-semibold uppercase tracking-wider text-slate-200 transition hover:-translate-y-0.5 hover:border-twitch/60 hover:bg-twitch/15 hover:text-white">
           <span class="iconify ico ico-sm text-twitch" data-icon="simple-icons:twitch"></span>
           <span>Twitch</span>
         </a>
-        <a href="https://youtube.com/@elXpaolo" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-full border border-white/[0.09] bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:-translate-y-0.5 hover:border-yt/50 hover:bg-yt/15 hover:text-white">
+        <a href="https://youtube.com/@elXpaolo" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-md border border-white/12 bg-slatebrand/70 px-3 py-1.5 font-display text-xs font-semibold uppercase tracking-wider text-slate-200 transition hover:-translate-y-0.5 hover:border-yt/60 hover:bg-yt/15 hover:text-white">
           <span class="iconify ico ico-sm text-yt" data-icon="simple-icons:youtube"></span>
           <span>YouTube</span>
         </a>
@@ -251,68 +312,83 @@
   <!-- MAIN CONTENT -->
   <div id="top" class="mx-auto max-w-7xl px-4 pb-20 pt-6 sm:px-6 sm:pt-8">
 
-    <!-- CINEMATIC EDITORIAL HERO CARD -->
-    <section class="relative mb-7 overflow-hidden rounded-2xl border border-white/[0.09] bg-surface/90 shadow-2xl">
-      <div id="heroAmbientBg" class="pointer-events-none absolute inset-0 scale-110 bg-cover bg-center opacity-20 blur-2xl saturate-150 transition-all duration-700"></div>
-      <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/85 to-ink/60"></div>
+    <!-- CINEMATIC AIONIOS HERO CARD -->
+    <section class="aionios-frame mb-7 rounded-lg border border-mint/20 bg-surface/90 shadow-2xl">
+      <div class="relative overflow-hidden rounded-[7px]">
+        <div id="heroAmbientBg" class="pointer-events-none absolute inset-0 scale-110 bg-cover bg-center opacity-20 blur-2xl saturate-150 transition-all duration-700"></div>
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/96 via-ink/86 to-ink/64"></div>
+        <!-- Subtle top Aionios hairline -->
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-mint/40 via-gold/45 to-transparent"></div>
 
-      <div class="relative z-10 grid items-center gap-6 p-5 sm:p-7 lg:grid-cols-[1fr_auto]">
-        <!-- Left: Channel Title + Interactive KPI Tiles -->
-        <div>
-          <h1 class="font-display text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
-            Catálogo de <span id="heroChannel" class="bg-gradient-to-r from-mint to-mint-bright bg-clip-text text-transparent">ELXPAOLO</span>
-          </h1>
-          <p class="mt-2 max-w-xl text-sm leading-relaxed text-slate-300/90">
-            Juegos completados y probados en directo con acceso directo a sus series en YouTube, junto al backlog elegido por la comunidad de Twitch.
-          </p>
+        <div class="relative z-10 grid items-center gap-6 p-5 sm:p-7 lg:grid-cols-[1fr_auto]">
+          <!-- Left: Channel Title + Interactive KPI Tiles -->
+          <div>
+            <!-- Minimal Aionios Diamond Ornament (matches EXP chevrons) -->
+            <div class="mb-2.5 flex items-center gap-2" aria-hidden="true">
+              <span class="h-px w-5 bg-gold/60"></span>
+              <span class="h-1.5 w-1.5 rotate-45 bg-gold"></span>
+              <span class="h-1.5 w-1.5 rotate-45 border border-mint/70"></span>
+              <span class="h-px w-10 bg-gradient-to-r from-mint/45 to-transparent"></span>
+            </div>
+            <h1 class="font-display text-2xl font-bold uppercase tracking-wide text-white sm:text-4xl">
+              Catálogo de <span id="heroChannel" class="bg-gradient-to-r from-mint via-mint-bright to-gold bg-clip-text text-transparent">ELXPAOLO</span>
+            </h1>
+            <p class="mt-2 max-w-xl text-sm leading-relaxed text-slate-300/90">
+              Juegos completados y probados en directo con acceso directo a sus series en YouTube, junto al backlog elegido por la comunidad de Twitch.
+            </p>
 
-          <!-- Interactive Clickable KPI Tiles -->
-          <div id="kpiStrip" class="mt-5 grid grid-cols-2 gap-2.5 sm:inline-flex sm:flex-wrap sm:gap-3"></div>
+            <!-- Interactive Clickable KPI Tiles -->
+            <div id="kpiStrip" class="mt-5 grid grid-cols-2 gap-2.5 sm:inline-flex sm:flex-wrap sm:gap-3"></div>
+          </div>
+
+          <!-- Right: Dynamic Spotlight Card (Playing Now OR Latest Completed) -->
+          <div id="heroSpotlightSlot" class="flex flex-col gap-2.5"></div>
         </div>
-
-        <!-- Right: Dynamic Spotlight Card (Playing Now OR Latest Completed) -->
-        <div id="heroSpotlightSlot" class="flex flex-col gap-2.5"></div>
       </div>
     </section>
 
     <!-- MAIN 2-TAB UNDERLINE NAVIGATION -->
-    <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08]">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-white/10">
       <div id="mainTabs" class="flex items-center gap-1 sm:gap-2" role="tablist">
-        <button data-tab="community" type="button" role="tab" class="main-tab-btn group relative inline-flex cursor-pointer items-center gap-2 px-3.5 pb-3.5 pt-2 font-display text-sm font-bold text-slate-400 transition hover:text-white sm:px-4 sm:text-[15px]">
+        <button data-tab="community" type="button" role="tab" class="main-tab-btn group relative inline-flex cursor-pointer items-center gap-2 px-3.5 pb-3.5 pt-2 font-display text-sm font-bold uppercase tracking-wider text-slate-400 outline-none transition hover:text-white focus-visible:ring-1 focus-visible:ring-mint/60 sm:px-4 sm:text-[15px]">
           <span class="iconify ico" data-icon="ph:bookmark-simple-duotone"></span>
           <span>Backlog Comunidad</span>
-          <span data-tab-cnt="community" class="tab-badge rounded-full bg-white/[0.07] px-2 py-0.5 font-sans text-[11px] font-bold text-slate-300">0</span>
+          <span data-tab-cnt="community" class="tab-badge rounded-[4px] bg-white/[0.07] px-2 py-0.5 font-display text-[11px] font-bold text-slate-300">0</span>
         </button>
-        <button data-tab="completed" type="button" role="tab" class="main-tab-btn group relative inline-flex cursor-pointer items-center gap-2 px-3.5 pb-3.5 pt-2 font-display text-sm font-bold text-slate-400 transition hover:text-white sm:px-4 sm:text-[15px]">
+        <button data-tab="completed" type="button" role="tab" class="main-tab-btn group relative inline-flex cursor-pointer items-center gap-2 px-3.5 pb-3.5 pt-2 font-display text-sm font-bold uppercase tracking-wider text-slate-400 outline-none transition hover:text-white focus-visible:ring-1 focus-visible:ring-mint/60 sm:px-4 sm:text-[15px]">
           <span class="iconify ico" data-icon="ph:trophy-duotone"></span>
           <span>Jugados en Stream</span>
-          <span data-tab-cnt="completed" class="tab-badge rounded-full bg-white/[0.07] px-2 py-0.5 font-sans text-[11px] font-bold text-slate-300">0</span>
+          <span data-tab-cnt="completed" class="tab-badge rounded-[4px] bg-white/[0.07] px-2 py-0.5 font-display text-[11px] font-bold text-slate-300">0</span>
         </button>
       </div>
-      <span id="resultLabel" class="pb-3 text-xs font-semibold text-slate-400">0 juegos</span>
+      <span id="resultLabel" class="pb-3 font-display text-xs font-semibold uppercase tracking-wider text-slate-400">0 juegos</span>
     </div>
 
-    <!-- INTUITIVE COMMAND BAR (Search + Quick Filter Pills + Sort) -->
+    <!-- INTUITIVE COMMAND BAR (Search + Quick Filter Chips + Sort) -->
     <div class="mb-6 space-y-3">
       <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center">
         <!-- Search Input with Clear Button -->
         <div class="relative flex-1">
-          <span class="iconify ico ico-sm pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" data-icon="ph:magnifying-glass-duotone"></span>
-          <input id="qSearch" type="search" placeholder="Buscar juego, estudio o viewer..." class="w-full rounded-xl border border-white/[0.09] bg-surface/95 py-2.5 pl-10 pr-9 text-sm text-white placeholder-slate-500 outline-none transition focus:border-mint/60 focus:bg-elevated focus:ring-2 focus:ring-mint/15">
-          <button id="btnClearSearch" type="button" hidden aria-label="Limpiar búsqueda" class="absolute right-2.5 top-1/2 grid h-6 w-6 -translate-y-1/2 cursor-pointer place-items-center rounded-full text-slate-400 transition hover:bg-white/10 hover:text-white">
+          <span class="iconify ico ico-sm pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-mint/75" data-icon="ph:magnifying-glass-duotone"></span>
+          <input id="qSearch" type="search" placeholder="Buscar juego, estudio o viewer..." class="w-full rounded-md border border-white/12 bg-surface/95 py-2.5 pl-10 pr-9 text-sm text-white placeholder-slate-500 outline-none transition focus:border-mint/70 focus:bg-elevated focus:ring-2 focus:ring-mint/15">
+          <button id="btnClearSearch" type="button" hidden aria-label="Limpiar búsqueda" class="absolute right-2.5 top-1/2 grid h-6 w-6 -translate-y-1/2 cursor-pointer place-items-center rounded-sm text-slate-400 transition hover:bg-white/10 hover:text-white">
             <span class="iconify ico ico-xs" data-icon="ph:x-bold"></span>
           </button>
         </div>
 
-        <!-- Sort Dropdown -->
-        <div class="relative sm:w-64 shrink-0">
-          <span class="iconify ico ico-sm pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" data-icon="ph:sort-descending-duotone"></span>
-          <select id="fSort" class="w-full cursor-pointer appearance-none rounded-xl border border-white/[0.09] bg-surface/95 py-2.5 pl-10 pr-9 text-sm font-medium whitespace-nowrap text-slate-200 outline-none transition focus:border-mint/60 focus:bg-elevated"></select>
-          <span class="iconify ico ico-xs pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400" data-icon="ph:caret-down-bold"></span>
+        <!-- Sort Dropdown (Bespoke Aionios Menu — zero native double-caret) -->
+        <div id="sortDropdown" class="relative sm:w-64 shrink-0">
+          <input id="fSort" type="hidden" value="recent">
+          <button id="btnSortMenu" type="button" aria-haspopup="listbox" aria-expanded="false" class="flex w-full cursor-pointer items-center gap-2.5 rounded-md border border-white/12 bg-surface/95 px-3.5 py-2.5 text-sm font-medium text-slate-200 outline-none transition hover:border-mint/50 hover:bg-elevated focus-visible:border-mint/70 focus-visible:ring-2 focus-visible:ring-mint/15">
+            <span class="iconify ico ico-sm text-gold/85" data-icon="ph:sort-descending-duotone"></span>
+            <span id="sortBtnLabel" class="flex-1 truncate text-left whitespace-nowrap">Orden: Recién finalizados</span>
+            <span id="sortCaret" class="iconify ico ico-xs text-slate-400 transition-transform duration-150" data-icon="ph:caret-down-bold"></span>
+          </button>
+          <div id="sortMenuList" role="listbox" hidden class="absolute right-0 top-[calc(100%+6px)] z-40 w-full min-w-[230px] rounded-md border border-mint/30 bg-[#101622]/98 p-1 shadow-[0_18px_40px_rgba(0,0,0,0.72)] backdrop-blur-xl"></div>
         </div>
       </div>
 
-      <!-- One-Click Visual Filter Pills -->
+      <!-- One-Click Visual Filter Chips -->
       <div id="quickFilterRail" class="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1"></div>
     </div>
 
@@ -320,27 +396,36 @@
     <main id="posterGrid" class="grid grid-cols-2 gap-x-3.5 gap-y-5 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-6 lg:grid-cols-4 xl:grid-cols-5 xl:gap-x-5 xl:gap-y-7"></main>
 
     <!-- FOOTER -->
-    <footer class="mt-14 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] pt-5 text-xs text-slate-500">
-      <span id="footerMeta" class="inline-flex items-center gap-1.5">
-        <span class="iconify ico ico-sm" data-icon="ph:clock-duotone"></span> Cargando catálogo...
-      </span>
+    <footer class="mt-14 flex flex-wrap items-center justify-between gap-3 border-t border-mint/15 pt-5 text-xs text-slate-500">
+      <div class="inline-flex items-center gap-2.5">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="h-5 w-5 shrink-0 opacity-80" aria-hidden="true">
+          <path d="M 40 23 L 60 11 L 80 23 L 60 18 Z" fill="#F2D388"/>
+          <path d="M 40 97 L 60 109 L 80 97 L 60 102 Z" fill="#F2D388"/>
+          <path d="M 14 32 L 35 32 L 39 41 L 17 41 L 17 55.5 L 38 55.5 L 42.5 60 L 38 64.5 L 17 64.5 L 17 79 L 39 79 L 35 88 L 14 88 L 8 82 L 8 38 Z" fill="#E0F8C7"/>
+          <path d="M 42 32 L 53 32 L 60 47.7 L 67 32 L 78 32 L 65.5 60 L 78 88 L 67 88 L 60 72.3 L 53 88 L 42 88 L 54.5 60 Z" fill="#B7D894"/>
+          <path fill-rule="evenodd" d="M 84 32 L 106 32 L 112 38 L 112 58.5 L 106 64.5 L 93 64.5 L 93 88 L 84 88 Z M 93 41 L 100 41 L 103 44 L 103 52.5 L 100 55.5 L 93 55.5 Z" fill="#E0F8C7"/>
+        </svg>
+        <span id="footerMeta" class="inline-flex items-center gap-1.5">
+          <span class="iconify ico ico-sm" data-icon="ph:clock-duotone"></span> Cargando catálogo...
+        </span>
+      </div>
       <span>Recarga la página (F5) para ver las últimas novedades del stream</span>
     </footer>
   </div>
 
   <!-- FLOATING BACK-TO-TOP BUTTON -->
-  <button id="btnScrollTop" type="button" aria-label="Volver arriba" class="pointer-events-none fixed bottom-6 right-6 z-40 grid h-11 w-11 translate-y-3 cursor-pointer place-items-center rounded-full border border-mint/40 bg-surface/90 text-mint-bright opacity-0 shadow-xl backdrop-blur-md transition duration-200 hover:border-mint hover:bg-elevated">
+  <button id="btnScrollTop" type="button" aria-label="Volver arriba" class="pointer-events-none fixed bottom-6 right-6 z-40 grid h-11 w-11 translate-y-3 cursor-pointer place-items-center rounded-md border border-mint/45 bg-surface/95 text-mint-bright opacity-0 shadow-xl backdrop-blur-md transition duration-200 hover:border-gold hover:bg-elevated hover:text-gold">
     <span class="iconify ico" data-icon="ph:arrow-up-bold"></span>
   </button>
 
   <!-- EDITORIAL DETAIL MODAL -->
-  <div id="detailModal" hidden class="fixed inset-0 z-[100] grid place-items-center overflow-y-auto bg-black/80 p-3 backdrop-blur-md sm:p-5">
-    <div class="anim-modal relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/15 bg-[#121824] shadow-[0_28px_80px_rgba(0,0,0,0.75)]" role="dialog" aria-modal="true">
-      <button id="btnCloseModal" type="button" aria-label="Cerrar" class="absolute right-3.5 top-3.5 z-20 grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur-md transition hover:scale-105 hover:bg-white/20">
+  <div id="detailModal" hidden class="fixed inset-0 z-[100] grid place-items-center overflow-y-auto bg-black/82 p-3 backdrop-blur-md sm:p-5">
+    <div class="anim-modal aionios-frame relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-lg border border-mint/25 bg-[#101622] shadow-[0_28px_80px_rgba(0,0,0,0.82)]" role="dialog" aria-modal="true">
+      <button id="btnCloseModal" type="button" aria-label="Cerrar" class="absolute right-3.5 top-3.5 z-20 grid h-9 w-9 cursor-pointer place-items-center rounded-md border border-white/20 bg-ink/80 text-white backdrop-blur-md transition hover:scale-105 hover:border-mint/70 hover:bg-elevated">
         <span class="iconify ico" data-icon="ph:x-bold"></span>
       </button>
       <div id="modalHero" class="relative h-40 bg-cover bg-center">
-        <div class="absolute inset-0 bg-gradient-to-b from-[#121824]/25 via-[#121824]/60 to-[#121824]"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#101622]/25 via-[#101622]/65 to-[#101622]"></div>
       </div>
       <div id="modalBody" class="relative z-10 -mt-20 px-5 pb-6 sm:px-7 sm:pb-7"></div>
     </div>
@@ -359,7 +444,7 @@
       const activeGistFile = BAKED_GIST_FILE && !BAKED_GIST_FILE.startsWith('__') ? BAKED_GIST_FILE : 'elxpaolo-backlog.json';
 
       const FALLBACK_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="320" viewBox="0 0 240 320"><rect width="240" height="320" fill="#111722"/><text x="120" y="172" fill="#b7d894" font-family="sans-serif" font-size="48" text-anchor="middle">🎮</text></svg>'
+        '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="320" viewBox="0 0 240 320"><rect width="240" height="320" fill="#111722"/><g transform="translate(66,106) scale(0.9)" opacity="0.35"><path d="M 40 23 L 60 11 L 80 23 L 60 18 Z" fill="#F2D388"/><path d="M 40 97 L 60 109 L 80 97 L 60 102 Z" fill="#F2D388"/><path d="M 14 32 L 35 32 L 39 41 L 17 41 L 17 55.5 L 38 55.5 L 42.5 60 L 38 64.5 L 17 64.5 L 17 79 L 39 79 L 35 88 L 14 88 L 8 82 L 8 38 Z" fill="#E0F8C7"/><path d="M 42 32 L 53 32 L 60 47.7 L 67 32 L 78 32 L 65.5 60 L 78 88 L 67 88 L 60 72.3 L 53 88 L 42 88 L 54.5 60 Z" fill="#B7D894"/><path fill-rule="evenodd" d="M 84 32 L 106 32 L 112 38 L 112 58.5 L 106 64.5 L 93 64.5 L 93 88 L 84 88 Z M 93 41 L 100 41 L 103 44 L 103 52.5 L 100 55.5 L 93 55.5 Z" fill="#E0F8C7"/></g></svg>'
       );
 
       const TIER_ICONS = {
@@ -404,27 +489,48 @@
         });
       }
 
+      const SORT_PRESETS = {
+        completed: [
+          { value: 'recent', label: 'Orden: Recién finalizados' },
+          { value: 'rating', label: 'Orden: Mejor nota' },
+          { value: 'short', label: 'Orden: Más cortos' },
+          { value: 'az', label: 'Orden: A → Z' }
+        ],
+        community: [
+          { value: 'votes', label: 'Orden: Más apoyados' },
+          { value: 'recent', label: 'Orden: Más recientes' },
+          { value: 'oldest', label: 'Orden: Más antiguos' },
+          { value: 'short', label: 'Orden: Más cortos' },
+          { value: 'az', label: 'Orden: A → Z' }
+        ]
+      };
+
+      function closeSortMenu() {
+        const list = $('sortMenuList');
+        const btn = $('btnSortMenu');
+        const caret = $('sortCaret');
+        if (list) list.hidden = true;
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+        if (caret) caret.style.transform = '';
+      }
+
       function syncSortOptions() {
-        const sel = $('fSort');
-        const prev = sel.value;
-        if (activeTab === 'completed') {
-          sel.innerHTML = `
-            <option value="recent">Orden: Recién finalizados</option>
-            <option value="rating">Orden: Mejor nota</option>
-            <option value="short">Orden: Más cortos</option>
-            <option value="az">Orden: A → Z</option>
+        const hiddenInput = $('fSort');
+        const opts = activeTab === 'completed' ? SORT_PRESETS.completed : SORT_PRESETS.community;
+        const prev = hiddenInput.value;
+        const current = opts.find((o) => o.value === prev) || opts[0];
+        hiddenInput.value = current.value;
+        $('sortBtnLabel').textContent = current.label;
+
+        $('sortMenuList').innerHTML = opts.map((o) => {
+          const isAct = o.value === current.value;
+          return `
+            <button type="button" role="option" aria-selected="${isAct ? 'true' : 'false'}" data-sort-val="${esc(o.value)}" class="flex w-full cursor-pointer items-center justify-between gap-2 rounded-[4px] px-3 py-2 text-left text-xs font-medium transition ${isAct ? 'bg-mint/15 font-semibold text-mint-bright' : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'}">
+              <span>${esc(o.label)}</span>
+              ${isAct ? '<span class="h-1.5 w-1.5 rotate-45 bg-gold"></span>' : ''}
+            </button>
           `;
-          if (['recent', 'rating', 'short', 'az'].includes(prev)) sel.value = prev;
-        } else {
-          sel.innerHTML = `
-            <option value="votes">Orden: Más apoyados</option>
-            <option value="recent">Orden: Más recientes</option>
-            <option value="oldest">Orden: Más antiguos</option>
-            <option value="short">Orden: Más cortos</option>
-            <option value="az">Orden: A → Z</option>
-          `;
-          if (['votes', 'recent', 'oldest', 'short', 'az'].includes(prev)) sel.value = prev;
-        }
+        }).join('');
       }
 
       async function loadData() {
@@ -472,8 +578,8 @@
           if (r.ok) { data = await r.json(); onDataReady(); return; }
         } catch {}
         $('posterGrid').innerHTML = `
-          <div class="col-span-full rounded-2xl border border-dashed border-white/15 bg-surface/60 px-6 py-14 text-center">
-            <div class="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-mint/10 text-mint">${ico('ph:cloud-warning-duotone')}</div>
+          <div class="col-span-full rounded-lg border border-dashed border-mint/25 bg-surface/65 px-6 py-14 text-center">
+            <div class="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-md border border-mint/25 bg-mint/10 text-mint">${ico('ph:cloud-warning-duotone')}</div>
             <h3 class="font-display text-base font-bold text-white">No se pudo cargar el catálogo</h3>
             <p class="mt-1 text-sm text-slate-400">Intenta recargar la página en unos segundos.</p>
           </div>
@@ -515,23 +621,23 @@
         $('modalHero').style.backgroundImage = it.coverUrl ? `url("${it.coverUrl}")` : 'none';
 
         const statusBadge = it.status === 'completed'
-          ? `<span class="inline-flex items-center gap-1.5 rounded-lg border border-mint/40 bg-mint/15 px-2.5 py-1 text-xs font-bold text-mint-bright">${ico('ph:check-circle-fill', 'ico-xs')} Finalizado${it.completedAt ? ` · ${esc(fmtDate(it.completedAt))}` : ''}</span>`
+          ? `<span class="inline-flex items-center gap-1.5 rounded-[5px] border border-mint/40 bg-mint/15 px-2.5 py-1 text-xs font-bold text-mint-bright">${ico('ph:check-circle-fill', 'ico-xs')} Finalizado${it.completedAt ? ` · ${esc(fmtDate(it.completedAt))}` : ''}</span>`
           : (it.status === 'dropped'
-            ? `<span class="inline-flex items-center gap-1.5 rounded-lg border border-rose-400/40 bg-rose-500/15 px-2.5 py-1 text-xs font-bold text-rose-300">${ico('ph:prohibit-duotone', 'ico-xs')} Abandonado</span>`
+            ? `<span class="inline-flex items-center gap-1.5 rounded-[5px] border border-rose-400/40 bg-rose-500/15 px-2.5 py-1 text-xs font-bold text-rose-300">${ico('ph:prohibit-duotone', 'ico-xs')} Abandonado</span>`
             : (it.status === 'playing'
-              ? `<span class="inline-flex items-center gap-1.5 rounded-full border border-mint/45 bg-mint/15 px-2.5 py-1 text-xs font-bold text-mint-bright"><span class="h-2 w-2 animate-pulse rounded-full bg-mint-bright"></span> Jugando ahora</span>`
-              : `<span class="inline-flex items-center gap-1.5 rounded-lg border border-twitch/40 bg-twitch/15 px-2.5 py-1 text-xs font-bold text-purple-200">${ico('ph:bookmark-simple-duotone', 'ico-xs')} En Backlog</span>`));
+              ? `<span class="inline-flex items-center gap-1.5 rounded-[5px] border border-mint/45 bg-mint/15 px-2.5 py-1 text-xs font-bold text-mint-bright"><span class="h-1.5 w-1.5 rotate-45 animate-pulse bg-mint-bright"></span> Jugando ahora</span>`
+              : `<span class="inline-flex items-center gap-1.5 rounded-[5px] border border-gold/40 bg-gold/10 px-2.5 py-1 text-xs font-bold text-gold">${ico('ph:bookmark-simple-duotone', 'ico-xs')} En Backlog</span>`));
 
         const ytCta = (it.youtubeUrl && (it.status === 'completed' || it.status === 'playing'))
-          ? `<a href="${esc(it.youtubeUrl)}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-gradient-to-r from-red-500 to-red-600 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-red-600/30 transition hover:-translate-y-0.5 hover:brightness-110">${ico('simple-icons:youtube', 'ico-sm')} ${/[?&]list=/i.test(it.youtubeUrl) ? 'Ver serie en YouTube' : 'Ver video en YouTube'} ${ico('ph:arrow-square-out-bold', 'ico-xs')}</a>`
+          ? `<a href="${esc(it.youtubeUrl)}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-md border border-white/20 bg-gradient-to-r from-red-500 to-red-600 px-4 py-2.5 font-display text-sm font-bold uppercase tracking-wide text-white shadow-lg shadow-red-600/30 transition hover:-translate-y-0.5 hover:brightness-110">${ico('simple-icons:youtube', 'ico-sm')} ${/[?&]list=/i.test(it.youtubeUrl) ? 'Ver serie en YouTube' : 'Ver video en YouTube'} ${ico('ph:arrow-square-out-bold', 'ico-xs')}</a>`
           : '';
 
         const streamerBox = hasReview
           ? `
-            <div class="mt-4 rounded-xl border border-mint/30 bg-gradient-to-br from-mint/10 to-gold/5 p-4">
+            <div class="mt-4 rounded-md border border-mint/30 bg-gradient-to-br from-mint/10 to-gold/5 p-4">
               <div class="mb-2 flex items-center justify-between gap-2">
-                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-mint">${ico('ph:sparkle-duotone', 'ico-sm')} Opinión de ${esc(data.channel || 'ELXPAOLO')}</span>
-                ${scoreVal ? `<span class="inline-flex items-center gap-1 rounded-full border border-gold/45 bg-gold/15 px-2.5 py-0.5 font-display text-sm font-extrabold text-gold">${ico('ph:star-fill', 'ico-sm')} ${esc(scoreVal)} / 10</span>` : ''}
+                <span class="inline-flex items-center gap-1.5 font-display text-[11px] font-bold uppercase tracking-wider text-mint">${ico('ph:sparkle-duotone', 'ico-sm')} Opinión de ${esc(data.channel || 'ELXPAOLO')}</span>
+                ${scoreVal ? `<span class="inline-flex items-center gap-1 rounded-[5px] border border-gold/50 bg-gold/15 px-2.5 py-0.5 font-display text-sm font-bold text-gold">${ico('ph:star-fill', 'ico-sm')} ${esc(scoreVal)} / 10</span>` : ''}
               </div>
               <p class="text-sm leading-relaxed text-mint-bright/95">“${esc(it.streamerReview)}”</p>
             </div>
@@ -540,10 +646,10 @@
 
         const dlcModalBox = dlcs.length
           ? `
-            <div class="mt-4 rounded-xl border border-twitch/30 bg-twitch/[0.08] p-4">
-              <div class="mb-2 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-purple-300">${ico('ph:sparkle-duotone', 'ico-sm')} DLCs / Expansiones completadas</div>
+            <div class="mt-4 rounded-md border border-gold/25 bg-gold/[0.06] p-4">
+              <div class="mb-2 inline-flex items-center gap-1.5 font-display text-[11px] font-bold uppercase tracking-wider text-gold">${ico('ph:sparkle-duotone', 'ico-sm')} DLCs / Expansiones completadas</div>
               <div class="flex flex-wrap gap-1.5">
-                ${dlcs.map((d) => `<span class="inline-flex items-center gap-1 rounded-md border border-twitch/40 bg-twitch/15 px-2.5 py-1 text-xs font-bold text-purple-100">${ico('ph:plus-bold', 'ico-xs')} ${esc(d)}</span>`).join('')}
+                ${dlcs.map((d) => `<span class="inline-flex items-center gap-1 rounded-[4px] border border-gold/40 bg-gold/12 px-2.5 py-1 text-xs font-bold text-amber-100">${ico('ph:plus-bold', 'ico-xs')} ${esc(d)}</span>`).join('')}
               </div>
             </div>
           `
@@ -551,32 +657,32 @@
 
         const communityBox = !personal
           ? `
-            <div class="mt-4 rounded-xl border border-white/[0.08] bg-white/[0.03] p-4">
+            <div class="mt-4 rounded-md border border-white/10 bg-white/[0.03] p-4">
               <div class="mb-2.5 flex items-center justify-between gap-2">
-                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">${ico('ph:twitch-logo-duotone', 'ico-sm')} Recomendado por la comunidad</span>
+                <span class="inline-flex items-center gap-1.5 font-display text-[11px] font-bold uppercase tracking-wider text-slate-400">${ico('ph:twitch-logo-duotone', 'ico-sm')} Recomendado por la comunidad</span>
                 <span class="text-xs text-slate-400">${ico('ph:clock-duotone', 'ico-xs')} ${esc(fmtDate(it.recommendedAt))}</span>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold tp-${esc(tier)}">${ico(TIER_ICONS[tier] || 'ph:user-circle-duotone', 'ico-xs')} ${esc(tierText)}</span>
-                ${(it.votesCount || 1) > 1 ? `<span class="inline-flex items-center gap-1 rounded-lg bg-orange-600/90 px-2.5 py-1 text-xs font-extrabold text-white">${ico('ph:fire-fill', 'ico-xs')} ×${it.votesCount} apoyos</span>` : ''}
+                <span class="inline-flex items-center gap-1.5 rounded-[5px] border px-2.5 py-1 text-xs font-bold tp-${esc(tier)}">${ico(TIER_ICONS[tier] || 'ph:user-circle-duotone', 'ico-xs')} ${esc(tierText)}</span>
+                ${(it.votesCount || 1) > 1 ? `<span class="inline-flex items-center gap-1 rounded-[5px] bg-orange-600/90 px-2.5 py-1 text-xs font-bold text-white">${ico('ph:fire-fill', 'ico-xs')} ×${it.votesCount} apoyos</span>` : ''}
               </div>
               ${it.viewerNote ? `<p class="mt-2.5 text-sm italic text-slate-300">“${esc(it.viewerNote)}”</p>` : ''}
-              ${(it.supporters || []).length ? `<div class="mt-3 flex flex-wrap items-center gap-1.5"><span class="text-xs text-slate-400">También apoyado por:</span>${it.supporters.map((s) => `<span class="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-bold tp-${esc(s.tier || 'viewer')}">${ico(TIER_ICONS[s.tier] || 'ph:user-circle-duotone', 'ico-xs')} @${esc(s.username)}</span>`).join('')}</div>` : ''}
+              ${(it.supporters || []).length ? `<div class="mt-3 flex flex-wrap items-center gap-1.5"><span class="text-xs text-slate-400">También apoyado por:</span>${it.supporters.map((s) => `<span class="inline-flex items-center gap-1 rounded-[4px] border px-2 py-0.5 text-[11px] font-bold tp-${esc(s.tier || 'viewer')}">${ico(TIER_ICONS[s.tier] || 'ph:user-circle-duotone', 'ico-xs')} @${esc(s.username)}</span>`).join('')}</div>` : ''}
             </div>
           `
           : '';
 
         $('modalBody').innerHTML = `
           <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:gap-5">
-            <img src="${esc(cover)}" alt="${esc(it.name)}" onerror="this.onerror=null;this.src='${FALLBACK_SVG}';" class="aspect-[3/4] w-28 shrink-0 rounded-xl border-2 border-white/15 bg-ink object-cover shadow-2xl sm:w-32">
+            <img src="${esc(cover)}" alt="${esc(it.name)}" onerror="this.onerror=null;this.src='${FALLBACK_SVG}';" class="aspect-[3/4] w-28 shrink-0 rounded-md border-2 border-mint/25 bg-ink object-cover shadow-2xl sm:w-32">
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-2">
                 ${statusBadge}
-                ${scoreVal && !hasReview ? `<span class="inline-flex items-center gap-1 rounded-full border border-gold/50 bg-gold/15 px-2.5 py-0.5 font-display text-xs font-extrabold text-gold">${ico('ph:star-fill', 'ico-xs')} ${esc(scoreVal)} / 10</span>` : ''}
-                ${dlcs.length ? `<span class="inline-flex items-center gap-1 rounded-lg border border-twitch/40 bg-twitch/15 px-2 py-1 text-[11px] font-bold text-purple-200">${ico('ph:sparkle-duotone', 'ico-xs')} ${dlcs.length > 1 ? `+${dlcs.length} DLCs` : '+ DLC'}</span>` : ''}
-                ${!personal && (it.status === 'completed' || it.status === 'dropped') ? `<span class="inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-bold tp-${esc(tier)}">${ico(TIER_ICONS[tier] || 'ph:user-circle-duotone', 'ico-xs')} ${esc(tierText)}</span>` : ''}
+                ${scoreVal && !hasReview ? `<span class="inline-flex items-center gap-1 rounded-[5px] border border-gold/55 bg-gold/15 px-2.5 py-0.5 font-display text-xs font-bold text-gold">${ico('ph:star-fill', 'ico-xs')} ${esc(scoreVal)} / 10</span>` : ''}
+                ${dlcs.length ? `<span class="inline-flex items-center gap-1 rounded-[5px] border border-gold/40 bg-gold/12 px-2 py-1 text-[11px] font-bold text-amber-100">${ico('ph:sparkle-duotone', 'ico-xs')} ${dlcs.length > 1 ? `+${dlcs.length} DLCs` : '+ DLC'}</span>` : ''}
+                ${!personal && (it.status === 'completed' || it.status === 'dropped') ? `<span class="inline-flex items-center gap-1 rounded-[5px] border px-2 py-1 text-[11px] font-bold tp-${esc(tier)}">${ico(TIER_ICONS[tier] || 'ph:user-circle-duotone', 'ico-xs')} ${esc(tierText)}</span>` : ''}
               </div>
-              <h2 class="mt-2 font-display text-2xl font-extrabold leading-tight text-white">${esc(it.name)}</h2>
+              <h2 class="mt-2 font-display text-2xl font-bold leading-tight text-white">${esc(it.name)}</h2>
               <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-300">
                 <span class="inline-flex items-center gap-1">${ico('ph:buildings-duotone', 'ico-xs text-slate-400')} <strong class="font-semibold text-white">${esc((it.developers || []).join(', ') || 'Estudio por confirmar')}</strong></span>
                 <span class="inline-flex items-center gap-1">${ico('ph:calendar-blank-duotone', 'ico-xs text-slate-400')} <strong class="font-semibold text-white">${esc(it.releaseHuman || 'Sin fecha')}</strong>${it.estimatedHours ? ` · ~${it.estimatedHours} h` : ''}</span>
@@ -588,7 +694,7 @@
 
           ${streamerBox}
           ${dlcModalBox}
-          ${it.summary ? `<div class="mt-4 rounded-xl border border-white/[0.08] bg-white/[0.03] p-4"><div class="mb-1.5 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">${ico('ph:article-duotone', 'ico-sm')} Sinopsis</div><p class="text-sm leading-relaxed text-slate-300">${esc(it.summary)}</p></div>` : ''}
+          ${it.summary ? `<div class="mt-4 rounded-md border border-white/10 bg-white/[0.03] p-4"><div class="mb-1.5 inline-flex items-center gap-1.5 font-display text-[11px] font-bold uppercase tracking-wider text-slate-400">${ico('ph:article-duotone', 'ico-sm')} Sinopsis</div><p class="text-sm leading-relaxed text-slate-300">${esc(it.summary)}</p></div>` : ''}
           ${communityBox}
         `;
 
@@ -639,13 +745,13 @@
         rail.innerHTML = chips.map((c) => {
           const isAct = activeSubFilter === c.id;
           const cls = isAct
-            ? 'border-mint/55 bg-mint/15 text-mint-bright shadow-sm'
-            : 'border-white/[0.08] bg-surface/80 text-slate-400 hover:border-white/20 hover:bg-elevated hover:text-slate-100';
+            ? 'border-mint/65 bg-mint/15 text-mint-bright shadow-sm'
+            : 'border-white/10 bg-surface/85 text-slate-400 hover:border-gold/45 hover:bg-elevated hover:text-slate-100';
           return `
-            <button type="button" data-subfilter="${esc(c.id)}" class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${cls}">
+            <button type="button" data-subfilter="${esc(c.id)}" class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[5px] border px-3 py-1.5 font-display text-xs font-semibold tracking-wide transition ${cls}">
               ${ico(c.icon, 'ico-xs')}
               <span>${esc(c.label)}</span>
-              <span class="rounded-full ${isAct ? 'bg-mint/25 text-mint-bright' : 'bg-white/[0.07] text-slate-400'} px-1.5 py-0.5 text-[10.5px] font-bold leading-none">${c.count}</span>
+              <span class="rounded-[3px] ${isAct ? 'bg-mint/25 text-mint-bright' : 'bg-white/[0.07] text-slate-400'} px-1.5 py-0.5 text-[10.5px] font-bold leading-none">${c.count}</span>
             </button>
           `;
         }).join('');
@@ -653,7 +759,11 @@
 
       function render() {
         const ch = data.channel || 'ELXPAOLO';
+        const isOfficial = String(ch).trim().toUpperCase() === 'ELXPAOLO';
         $('navChannel').textContent = ch;
+        $('navChannel').classList.toggle('sr-only', isOfficial);
+        const wmSvg = $('navWordmarkSvg');
+        if (wmSvg) wmSvg.hidden = !isOfficial;
         $('heroChannel').textContent = ch;
 
         const allItems = data.items || [];
@@ -671,23 +781,23 @@
 
         document.querySelectorAll('.main-tab-btn').forEach((btn) => {
           const isAct = btn.dataset.tab === activeTab;
-          btn.classList.toggle('text-white', isAct);
+          btn.classList.toggle('text-mint-bright', isAct);
           btn.classList.toggle('text-slate-400', !isAct);
           btn.classList.toggle('border-b-2', isAct);
           btn.classList.toggle('border-mint', isAct);
           const badge = btn.querySelector('.tab-badge');
           if (badge) {
             badge.className = isAct
-              ? 'tab-badge rounded-full bg-mint/20 px-2 py-0.5 font-sans text-[11px] font-bold text-mint-bright'
-              : 'tab-badge rounded-full bg-white/[0.07] px-2 py-0.5 font-sans text-[11px] font-bold text-slate-300';
+              ? 'tab-badge rounded-[4px] border border-gold/35 bg-mint/20 px-2 py-0.5 font-display text-[11px] font-bold text-mint-bright'
+              : 'tab-badge rounded-[4px] bg-white/[0.07] px-2 py-0.5 font-display text-[11px] font-bold text-slate-300';
           }
         });
 
         // Interactive KPI tiles (clicking jumps straight to that tab/filter!)
         const kpiCard = (val, lbl, colorCls, jumpTab, jumpSub) => `
-          <button type="button" data-kpi-tab="${jumpTab}" data-kpi-sub="${jumpSub}" class="group flex cursor-pointer flex-col items-start rounded-xl border border-white/[0.08] bg-ink/60 px-4 py-2.5 text-left backdrop-blur-md transition hover:-translate-y-0.5 hover:border-white/20 hover:bg-elevated/90">
-            <span class="font-display text-xl font-extrabold leading-none ${colorCls}">${val}</span>
-            <span class="mt-1 text-[10.5px] font-bold uppercase tracking-wider text-slate-400 group-hover:text-slate-200">${lbl}</span>
+          <button type="button" data-kpi-tab="${jumpTab}" data-kpi-sub="${jumpSub}" class="group flex cursor-pointer flex-col items-start rounded-md border border-white/10 bg-ink/70 px-4 py-2.5 text-left backdrop-blur-md transition hover:-translate-y-0.5 hover:border-gold/55 hover:bg-elevated/95">
+            <span class="font-display text-2xl font-bold leading-none tabular-nums ${colorCls}">${val}</span>
+            <span class="mt-1 font-display text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-400 group-hover:text-slate-200">${lbl}</span>
           </button>
         `;
         $('kpiStrip').innerHTML = [
@@ -717,16 +827,16 @@
             const tLabel = personal ? '' : (heroItem.recommenderBadge ? `${heroItem.recommenderBadge} · @${heroItem.recommendedBy}` : `@${heroItem.recommendedBy}`);
             const platInfo = heroItem.playedPlatform ? ` · ${heroItem.playedPlatform}` : '';
             return `
-              <div data-open-id="${esc(heroItem.id)}" class="group flex w-full cursor-pointer items-center gap-3.5 rounded-2xl border ${isLive ? 'border-mint/55 bg-ink/85 shadow-[0_0_24px_rgba(183,216,148,0.16)]' : 'border-white/10 bg-ink/70'} p-3.5 shadow-xl backdrop-blur-md transition hover:-translate-y-0.5 hover:border-mint/70 lg:w-80">
-                <img src="${esc(heroItem.coverUrl || FALLBACK_SVG)}" alt="${esc(heroItem.name)}" class="aspect-[3/4] w-16 shrink-0 rounded-lg border border-white/15 object-cover shadow-md transition group-hover:scale-105">
+              <div data-open-id="${esc(heroItem.id)}" class="group flex w-full cursor-pointer items-center gap-3.5 rounded-md border ${isLive ? 'border-mint/55 bg-ink/88 shadow-[0_0_24px_rgba(183,216,148,0.16)]' : 'border-gold/25 bg-ink/75'} p-3.5 shadow-xl backdrop-blur-md transition hover:-translate-y-0.5 hover:border-gold/70 lg:w-80">
+                <img src="${esc(heroItem.coverUrl || FALLBACK_SVG)}" alt="${esc(heroItem.name)}" class="aspect-[3/4] w-16 shrink-0 rounded-[5px] border border-white/15 object-cover shadow-md transition group-hover:scale-105">
                 <div class="min-w-0 flex-1">
-                  <div class="inline-flex items-center gap-1.5 rounded-full ${isLive ? 'border border-mint/45 bg-mint/15 text-mint-bright' : 'border border-white/10 bg-white/[0.06] text-slate-300'} px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
-                    ${isLive ? '<span class="h-1.5 w-1.5 animate-pulse rounded-full bg-mint-bright"></span> Jugando actualmente' : `${ico('ph:trophy-duotone', 'ico-xs text-mint')} Último completado`}
+                  <div class="inline-flex items-center gap-1.5 rounded-[4px] ${isLive ? 'border border-mint/45 bg-mint/15 text-mint-bright' : 'border border-gold/35 bg-gold/10 text-gold'} px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-wider">
+                    ${isLive ? '<span class="h-1.5 w-1.5 rotate-45 animate-pulse bg-mint-bright"></span> Jugando actualmente' : `${ico('ph:trophy-duotone', 'ico-xs text-gold')} Último completado`}
                   </div>
                   <div class="mt-1.5 truncate font-display text-sm font-bold text-white group-hover:text-mint-bright">${esc(heroItem.name)}</div>
                   <div class="mt-0.5 truncate text-xs text-slate-400">${esc((heroItem.developers || [])[0] || '')}${isLive ? esc(platInfo) : (heroItem.completedAt ? ` · ${esc(fmtDate(heroItem.completedAt))}` : '')}</div>
-                  ${heroItem.youtubeUrl ? `<a href="${esc(heroItem.youtubeUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="mt-2 inline-flex items-center gap-1 rounded-lg bg-red-600/90 px-2.5 py-1 text-[11px] font-bold text-white transition hover:bg-red-500">${ico('simple-icons:youtube', 'ico-xs')} Ver serie</a>` : ''}
-                  ${isLive && !personal ? `<div class="mt-1.5"><span class="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10.5px] font-bold tp-${esc(t)}">${ico(TIER_ICONS[t] || 'ph:user-circle-duotone', 'ico-xs')} ${esc(tLabel)}</span></div>` : ''}
+                  ${heroItem.youtubeUrl ? `<a href="${esc(heroItem.youtubeUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="mt-2 inline-flex items-center gap-1 rounded-[5px] bg-red-600/92 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wide text-white transition hover:bg-red-500">${ico('simple-icons:youtube', 'ico-xs')} Ver serie</a>` : ''}
+                  ${isLive && !personal ? `<div class="mt-1.5"><span class="inline-flex items-center gap-1 rounded-[4px] border px-2 py-0.5 text-[10.5px] font-bold tp-${esc(t)}">${ico(TIER_ICONS[t] || 'ph:user-circle-duotone', 'ico-xs')} ${esc(tLabel)}</span></div>` : ''}
                 </div>
               </div>
             `;
@@ -792,8 +902,8 @@
               ? 'A medida que se finalicen juegos en stream aparecerán en esta galería.'
               : '¡Canjea la recompensa Recomendar Juego en Twitch para proponer el próximo!');
           $('posterGrid').innerHTML = `
-            <div class="col-span-full rounded-2xl border border-dashed border-white/15 bg-surface/55 px-6 py-16 text-center">
-              <div class="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-mint/10 text-mint">${ico(activeTab === 'completed' ? 'ph:trophy-duotone' : 'ph:game-controller-duotone')}</div>
+            <div class="col-span-full rounded-lg border border-dashed border-mint/25 bg-surface/60 px-6 py-16 text-center">
+              <div class="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-md border border-mint/25 bg-mint/10 text-mint">${ico(activeTab === 'completed' ? 'ph:trophy-duotone' : 'ph:game-controller-duotone')}</div>
               <h3 class="font-display text-base font-bold text-white">${emptyTitle}</h3>
               <p class="mt-1 text-sm text-slate-400">${emptySub}</p>
             </div>
@@ -832,32 +942,32 @@
               : '';
 
             const bottomRight = (it.youtubeUrl && it.status === 'completed')
-              ? `<a href="${esc(it.youtubeUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Ver en YouTube" class="ml-auto inline-flex items-center gap-1 rounded-lg border border-white/20 bg-red-600/92 px-2 py-1 text-[11px] font-bold text-white shadow-md transition hover:scale-105 hover:bg-red-500">${ico('simple-icons:youtube', 'ico-xs')} Video</a>`
+              ? `<a href="${esc(it.youtubeUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Ver en YouTube" class="ml-auto inline-flex items-center gap-1 rounded-[5px] border border-white/20 bg-red-600/92 px-2 py-1 font-display text-[11px] font-bold uppercase tracking-wide text-white shadow-md transition hover:scale-105 hover:bg-red-500">${ico('simple-icons:youtube', 'ico-xs')} Video</a>`
               : '';
 
             const isDropped = it.status === 'dropped';
             const dlcs = Array.isArray(it.completedDlcs) ? it.completedDlcs.filter(Boolean) : [];
             const dlcBadgeHtml = dlcs.length
-              ? `<span title="Incluye DLC: ${esc(dlcs.join(', '))}" class="inline-flex items-center gap-1 rounded-md border border-twitch/40 bg-twitch/15 px-1.5 py-0.5 text-[10.5px] font-bold text-purple-200">${ico('ph:sparkle-duotone', 'ico-xs')} ${dlcs.length > 1 ? `+${dlcs.length} DLC` : '+ DLC'}</span>`
+              ? `<span title="Incluye DLC: ${esc(dlcs.join(', '))}" class="inline-flex items-center gap-1 rounded-[4px] border border-gold/40 bg-gold/12 px-1.5 py-0.5 text-[10.5px] font-bold text-gold">${ico('ph:sparkle-duotone', 'ico-xs')} ${dlcs.length > 1 ? `+${dlcs.length} DLC` : '+ DLC'}</span>`
               : '';
             const statusPillHtml = isDropped
-              ? `<span class="inline-flex items-center gap-1 rounded-md border border-rose-400/40 bg-rose-500/15 px-1.5 py-0.5 text-[10.5px] font-bold text-rose-300">${ico('ph:prohibit-duotone', 'ico-xs')} Abandonado</span>`
-              : `<span class="inline-flex items-center gap-1 rounded-md border border-mint/35 bg-mint/15 px-1.5 py-0.5 text-[10.5px] font-bold text-mint-bright">${ico('ph:check-circle-fill', 'ico-xs')} Finalizado</span>`;
+              ? `<span class="inline-flex items-center gap-1 rounded-[4px] border border-rose-400/40 bg-rose-500/15 px-1.5 py-0.5 text-[10.5px] font-bold text-rose-300">${ico('ph:prohibit-duotone', 'ico-xs')} Abandonado</span>`
+              : `<span class="inline-flex items-center gap-1 rounded-[4px] border border-mint/35 bg-mint/15 px-1.5 py-0.5 text-[10.5px] font-bold text-mint-bright">${ico('ph:check-circle-fill', 'ico-xs')} Finalizado</span>`;
 
             const tagsHtml = activeTab === 'completed'
               ? `
                 ${statusPillHtml}
                 ${dlcBadgeHtml}
-                ${!personal ? `<span title="Recomendado por @${esc(it.recommendedBy)}" class="inline-flex max-w-full items-center gap-1 truncate rounded-md border px-1.5 py-0.5 text-[10.5px] font-bold tp-${esc(tier)}">${ico(TIER_ICONS[tier] || 'ph:user-circle-duotone', 'ico-xs')} @${esc(it.recommendedBy)}</span>` : ''}
+                ${!personal ? `<span title="Recomendado por @${esc(it.recommendedBy)}" class="inline-flex max-w-full items-center gap-1 truncate rounded-[4px] border px-1.5 py-0.5 text-[10.5px] font-bold tp-${esc(tier)}">${ico(TIER_ICONS[tier] || 'ph:user-circle-duotone', 'ico-xs')} @${esc(it.recommendedBy)}</span>` : ''}
               `
               : `
-                ${!personal ? `<span class="inline-flex max-w-full items-center gap-1 truncate rounded-md border px-1.5 py-0.5 text-[10.5px] font-bold tp-${esc(tier)}">${ico(TIER_ICONS[tier] || 'ph:user-circle-duotone', 'ico-xs')} ${esc(tierShort)}</span>` : ''}
+                ${!personal ? `<span class="inline-flex max-w-full items-center gap-1 truncate rounded-[4px] border px-1.5 py-0.5 text-[10.5px] font-bold tp-${esc(tier)}">${ico(TIER_ICONS[tier] || 'ph:user-circle-duotone', 'ico-xs')} ${esc(tierShort)}</span>` : ''}
               `;
 
             const delayMs = Math.min(idx * 20, 240);
             return `
               <article class="poster-card anim-card group flex cursor-pointer flex-col outline-none ${tier ? `tier-${esc(tier)}` : ''} ${isDropped ? 'is-dropped' : ''} ${isTen ? 'is-ten' : ''}" data-open-id="${esc(it.id)}" tabindex="0" style="animation-delay:${delayMs}ms">
-                <div class="poster-frame relative aspect-[3/4] overflow-hidden rounded-xl border border-white/10 bg-surface shadow-lg">
+                <div class="poster-frame relative aspect-[3/4] overflow-hidden rounded-lg border border-white/12 bg-surface shadow-lg">
                   <img class="poster-img block h-full w-full object-cover transition duration-300 group-hover:scale-[1.035]" src="${esc(cover)}" alt="${esc(it.name)}" loading="lazy" data-fb="${esc(fb)}" onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';}else{this.onerror=null;this.src='${FALLBACK_SVG}';}">
                   <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/80"></div>
                   ${scoreOverlayHtml}
@@ -865,7 +975,7 @@
                   ${(bottomLeft || bottomRight) ? `<div class="absolute inset-x-2 bottom-2 z-10 flex items-end justify-between gap-1.5">${bottomLeft}${bottomRight}</div>` : ''}
                 </div>
                 <div class="flex flex-1 flex-col gap-1 px-0.5 pt-2.5">
-                  <h2 class="poster-title line-clamp-2 font-display text-[13.5px] font-bold leading-snug text-slate-100 transition group-hover:text-mint-bright sm:text-[14px]" title="${esc(it.name)}">${esc(it.name)}</h2>
+                  <h2 class="poster-title line-clamp-2 font-display text-[14px] font-bold leading-snug text-slate-100 transition group-hover:text-mint-bright sm:text-[14.5px]" title="${esc(it.name)}">${esc(it.name)}</h2>
                   <div class="truncate text-[11.5px] text-slate-400">${esc(devYear || it.releaseHuman || 'Videojuego')}</div>
                   <div class="mt-auto flex flex-wrap items-center gap-1.5 pt-1.5">${tagsHtml}</div>
                 </div>
@@ -913,7 +1023,30 @@
           }
         } else if (e.key === 'Escape') {
           closeModal();
+          closeSortMenu();
         }
+      });
+
+      $('btnSortMenu').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const list = $('sortMenuList');
+        const nextOpen = list.hidden;
+        list.hidden = !nextOpen;
+        $('btnSortMenu').setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        $('sortCaret').style.transform = nextOpen ? 'rotate(180deg)' : '';
+      });
+
+      $('sortMenuList').addEventListener('click', (e) => {
+        const opt = e.target.closest('[data-sort-val]');
+        if (!opt) return;
+        $('fSort').value = opt.dataset.sortVal;
+        syncSortOptions();
+        closeSortMenu();
+        render();
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#sortDropdown')) closeSortMenu();
       });
 
       $('btnSurprise').addEventListener('click', () => {
@@ -924,7 +1057,6 @@
       });
 
       $('qSearch').addEventListener('input', render);
-      $('fSort').addEventListener('change', render);
       $('btnClearSearch').addEventListener('click', () => {
         $('qSearch').value = '';
         $('qSearch').focus();

@@ -1,6 +1,6 @@
 {
   "channel": "ELXPAOLO",
-  "updatedAt": "2026-12-20T21:36:57.791Z",
+  "updatedAt": "2026-12-20T23:02:46.216Z",
   "stats": {
     "total": 72,
     "approved": 0,
@@ -9,7 +9,7 @@
     "completedCommunity": 0,
     "completedPersonal": 66,
     "dropped": 5,
-    "withYoutube": 67,
+    "withYoutube": 68,
     "retro": 10,
     "steam": 53
   },
@@ -51,7 +51,7 @@
       "viewerNote": "",
       "streamerRating": null,
       "streamerReview": "",
-      "youtubeUrl": "",
+      "youtubeUrl": "https://www.youtube.com/watch?v=r_Q5qOpDOYE&list=PLGGDcB6730lc&index=3",
       "playedPlatform": "Game Boy",
       "completedDlcs": [],
       "supporters": [],
