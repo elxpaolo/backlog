@@ -352,11 +352,6 @@
       background: var(--mint-dim);
       color: var(--mint-bright);
     }
-    .tab-hint {
-      font-size: 12.5px;
-      color: var(--muted);
-      padding-bottom: 10px;
-    }
 
     /* COMPACT FILTER BAR */
     .filter-bar {
@@ -959,7 +954,6 @@
           <span id="cntCompleted" class="tab-count">0</span>
         </button>
       </div>
-      <div id="tabHint" class="tab-hint"></div>
     </div>
 
     <!-- COMPACT FILTERS -->
@@ -1268,7 +1262,7 @@
         $('kpiStrip').innerHTML = `
           <div class="kpi-item">
             <span class="kpi-val is-mint">${completedOnly.length}</span>
-            <span class="kpi-lbl">Pasados</span>
+            <span class="kpi-lbl">Completados</span>
           </div>
           ${droppedOnly.length > 0 ? `<div class="kpi-div"></div><div class="kpi-item"><span class="kpi-val" style="color:#fda4af;">${droppedOnly.length}</span><span class="kpi-lbl">Abandonados</span></div>` : ''}
           <div class="kpi-div"></div>
@@ -1285,9 +1279,6 @@
         });
         $('wrapOriginFilter').hidden = activeTab !== 'completed';
         $('wrapTierFilter').hidden = activeTab !== 'community';
-        $('tabHint').textContent = activeTab === 'completed'
-          ? 'Historial de juegos finalizados y abandonados · clic en cualquier carátula para ver detalles'
-          : 'Juegos recomendados por viewers con Puntos del Canal en Twitch';
 
         // Playing spotlight
         const playingItem = allItems.find((x) => x.status === 'playing');
