@@ -600,6 +600,7 @@
 
     /* POSTER TEXT METADATA (Clean Backloggd hierarchy) */
     .poster-info {
+      flex: 1;
       padding: 9px 2px 0;
       display: flex;
       flex-direction: column;
@@ -633,7 +634,8 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 5px;
-      margin-top: 2px;
+      margin-top: auto;
+      padding-top: 6px;
     }
 
     .badge-done {
@@ -991,7 +993,10 @@
         <span class="iconify ico ico-sm" data-icon="ph:desktop-tower-duotone"></span>
         <select id="fPlatform" class="select">
           <option value="all">Todas las plataformas</option>
-          <option value="steam">En Steam (PC)</option>
+          <option value="pc">PC</option>
+          <option value="nintendo">Nintendo</option>
+          <option value="playstation">PlayStation</option>
+          <option value="xbox">Xbox</option>
           <option value="retro">Consolas Retro</option>
         </select>
       </div>
@@ -1061,19 +1066,22 @@
         return it.origin === 'personal' || !String(it.recommendedBy || '').trim();
       }
 
-      function getPlatformBrand(label, bestType, origConsole) {
-        if (bestType === 'steam') return { icon: 'simple-icons:steam', cls: 'p-steam', short: 'Steam' };
-        const raw = String(label || origConsole || '').trim();
-        const s = raw.toLowerCase();
-        if (/switch/.test(s)) return { icon: 'simple-icons:nintendoswitch', cls: 'p-nintendo', short: raw };
-        if (/3ds/.test(s)) return { icon: 'simple-icons:nintendo3ds', cls: 'p-nintendo', short: '3DS' };
-        if (/gamecube/.test(s)) return { icon: 'simple-icons:nintendogamecube', cls: 'p-nintendo', short: 'GameCube' };
-        if (/nes|snes|n64|nintendo|wii|game boy|gba|nds|\bds\b/.test(s)) return { icon: 'simple-icons:nintendo', cls: 'p-nintendo', short: raw };
-        if (/ps1|ps2|ps3|ps4|ps5|psp|vita|playstation/.test(s)) return { icon: 'simple-icons:playstation', cls: 'p-ps', short: raw };
-        if (/xbox/.test(s)) return { icon: 'simple-icons:xbox', cls: 'p-xbox', short: raw };
-        if (/sega|mega drive|saturn|dreamcast|master system|game gear/.test(s)) return { icon: 'simple-icons:sega', cls: 'p-ps', short: raw };
-        if (/pc|dos/.test(s)) return { icon: 'ph:desktop-duotone', cls: 'p-steam', short: raw || 'PC' };
-        return { icon: 'ph:game-controller-duotone', cls: 'p-retro', short: raw || 'Consola' };
+      function getDisplayPlatforms(it) {
+        if (it.isRetro && it.originalConsole) return it.originalConsole;
+        const list = (it.allConsoles || []).filter((p) => p && !/^switch 2$/i.test(p) || (it.releaseYear && it.releaseYear >= 2025));
+        if (list.length) return list.slice(0, 4).join(', ');
+        return it.originalConsole || '';
+      }
+
+      function matchesPlatformFilter(it, fp) {
+        if (fp === 'all') return true;
+        if (fp === 'retro') return Boolean(it.isRetro);
+        const hay = `${it.originalConsole || ''} ${(it.allConsoles || []).join(' ')}`.toLowerCase();
+        if (fp === 'pc') return /\bpc\b|\bdos\b/.test(hay) || Boolean(it.steamUrl);
+        if (fp === 'nintendo') return /nintendo|switch|nes|snes|n64|gamecube|wii|game boy|gba|3ds|\bnds\b|\bds\b/.test(hay);
+        if (fp === 'playstation') return /ps1|ps2|ps3|ps4|ps5|psp|vita|playstation/.test(hay);
+        if (fp === 'xbox') return /xbox/.test(hay);
+        return true;
       }
 
       function fmtDate(iso) {
@@ -1183,12 +1191,12 @@
         const tier = personal ? '' : (it.recommenderTier || 'viewer');
         const tierText = personal ? '' : (it.recommenderBadge ? `${it.recommenderBadge} · @${it.recommendedBy}` : `@${it.recommendedBy}`);
         const cover = it.coverUrl || it.fallbackCoverUrl || FALLBACK_SVG;
-        const plat = getPlatformBrand(it.bestVersionLabel, it.bestVersionType, it.originalConsole);
+        const platDisplay = getDisplayPlatforms(it);
 
         $('modalHero').style.backgroundImage = it.coverUrl ? `url("${it.coverUrl}")` : 'none';
 
         const statusBadge = it.status === 'completed'
-          ? `<span class="badge-done">${ico('ph:check-circle-fill', 'ico-xs')} Finalizado</span>`
+          ? `<span class="badge-done">${ico('ph:check-circle-fill', 'ico-xs')} Finalizado${it.completedAt ? ` · ${esc(fmtDate(it.completedAt))}` : ''}</span>`
           : (it.status === 'dropped'
             ? `<span class="badge-dropped">${ico('ph:prohibit-duotone', 'ico-xs')} Abandonado</span>`
             : (it.status === 'playing'
@@ -1200,7 +1208,7 @@
           ctas.push(`<a class="cta-btn cta-yt" href="${esc(it.youtubeUrl)}" target="_blank" rel="noopener">${ico('simple-icons:youtube', 'ico-sm')} Ver en YouTube ${ico('ph:arrow-square-out-bold', 'ico-xs')}</a>`);
         }
         if (it.steamUrl) {
-          ctas.push(`<a class="cta-btn cta-steam" href="${esc(it.steamUrl)}" target="_blank" rel="noopener">${ico('simple-icons:steam', 'ico-sm')} Steam${it.steamPriceClp ? ` · ${esc(it.steamPriceClp)}` : ''} ${ico('ph:arrow-square-out-bold', 'ico-xs')}</a>`);
+          ctas.push(`<a class="cta-btn cta-steam" href="${esc(it.steamUrl)}" target="_blank" rel="noopener">${ico('simple-icons:steam', 'ico-sm')} Ver en Steam ${ico('ph:arrow-square-out-bold', 'ico-xs')}</a>`);
         }
         if (it.igdbUrl) {
           ctas.push(`<a class="cta-btn cta-igdb" href="${esc(it.igdbUrl)}" target="_blank" rel="noopener">${ico('ph:database-duotone', 'ico-sm')} IGDB ${ico('ph:arrow-square-out-bold', 'ico-xs')}</a>`);
@@ -1247,7 +1255,7 @@
               <div class="modal-meta">
                 <span>${ico('ph:buildings-duotone', 'ico-xs')} <strong>${esc((it.developers || []).join(', ') || 'Estudio por confirmar')}</strong></span>
                 <span>${ico('ph:calendar-blank-duotone', 'ico-xs')} <strong>${esc(it.releaseHuman || 'Sin fecha')}</strong>${it.estimatedHours ? ` · ~${it.estimatedHours} h` : ''}</span>
-                <span>${ico(plat.icon, 'ico-xs')} <strong>${esc(it.bestVersionLabel || it.originalConsole || '—')}</strong>${it.bestVersionType === 'steam' && it.isRetro && it.originalConsole ? ` (Orig: ${esc(it.originalConsole)})` : ''}</span>
+                ${platDisplay ? `<span>${ico('ph:game-controller-duotone', 'ico-xs')} <strong>${esc(platDisplay)}</strong></span>` : ''}
               </div>
               <div class="cta-row">${ctas.join('')}</div>
             </div>
@@ -1318,7 +1326,7 @@
                 <div style="flex:1;min-width:200px;">
                   <span class="live-pill"><span class="live-dot"></span> Jugando ahora en stream</span>
                   <h2 style="margin:6px 0 3px;font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;color:#fff;">${esc(playingItem.name)}</h2>
-                  <div style="font-size:12.5px;color:var(--text-2);">${esc((playingItem.developers || []).join(', '))}${playingItem.bestVersionLabel ? ` · ${esc(playingItem.bestVersionLabel)}` : ''}</div>
+                  <div style="font-size:12.5px;color:var(--text-2);">${esc((playingItem.developers || []).join(', '))}${playingItem.releaseYear ? ` · ${esc(playingItem.releaseYear)}` : ''}</div>
                 </div>
                 ${!personal ? `<span class="tier-pill tp-${esc(t)}" style="font-size:12px;padding:5px 11px;">${ico(TIER_ICONS[t] || 'ph:user-circle-duotone', 'ico-xs')} Pedido por ${esc(tLabel)}</span>` : ''}
               </div>
@@ -1338,8 +1346,7 @@
 
         let list = (activeTab === 'completed' ? playedHistoryItems : communityItems).filter((it) => {
           const personal = isPersonalItem(it);
-          if (fp === 'steam' && it.bestVersionType !== 'steam') return false;
-          if (fp === 'retro' && !it.isRetro) return false;
+          if (!matchesPlatformFilter(it, fp)) return false;
           if (activeTab === 'completed') {
             if (fo === 'only_completed' && it.status !== 'completed') return false;
             if (fo === 'only_dropped' && it.status !== 'dropped') return false;
@@ -1352,7 +1359,7 @@
             if (ft === 'follower' && it.recommenderTier !== 'follower') return false;
           }
           if (q) {
-            const hay = `${it.name} ${(it.developers || []).join(' ')} ${it.originalConsole} ${it.bestVersionLabel} ${it.recommendedBy || ''} ${(it.supporters || []).map((s) => s.username).join(' ')}`.toLowerCase();
+            const hay = `${it.name} ${(it.developers || []).join(' ')} ${it.originalConsole} ${(it.allConsoles || []).join(' ')} ${it.recommendedBy || ''} ${(it.supporters || []).map((s) => s.username).join(' ')}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -1368,10 +1375,10 @@
             if (fs === 'az') return String(a.name).localeCompare(String(b.name));
             return (b.votesCount || 1) - (a.votesCount || 1) || Date.parse(b.recommendedAt || 0) - Date.parse(a.recommendedAt || 0);
           } else {
-            if (fs === 'rating') return (b.streamerRating || 0) - (a.streamerRating || 0) || Date.parse(b.completedAt || b.recommendedAt || 0) - Date.parse(a.completedAt || a.recommendedAt || 0);
+            if (fs === 'rating') return (b.streamerRating || 0) - (a.streamerRating || 0) || Date.parse(b.completedAt || 0) - Date.parse(a.completedAt || 0);
             if (fs === 'short') return (a.estimatedHours || 999) - (b.estimatedHours || 999);
             if (fs === 'az') return String(a.name).localeCompare(String(b.name));
-            return Date.parse(b.completedAt || b.recommendedAt || 0) - Date.parse(a.completedAt || a.recommendedAt || 0);
+            return Date.parse(b.completedAt || 0) - Date.parse(a.completedAt || 0) || String(a.name).localeCompare(String(b.name));
           }
         });
 
@@ -1389,7 +1396,6 @@
             const tierShort = personal ? '' : (it.recommenderBadge ? `${it.recommenderBadge} · @${it.recommendedBy}` : `@${it.recommendedBy}`);
             const cover = it.coverUrl || it.fallbackCoverUrl || FALLBACK_SVG;
             const fb = it.fallbackCoverUrl && it.fallbackCoverUrl !== cover ? it.fallbackCoverUrl : FALLBACK_SVG;
-            const plat = getPlatformBrand(it.bestVersionLabel, it.bestVersionType, it.originalConsole);
             const devYear = [
               (it.developers || [])[0] || '',
               it.releaseYear ? String(it.releaseYear) : '',
@@ -1429,10 +1435,7 @@
                 <div class="poster-frame">
                   <img class="poster-img" src="${esc(cover)}" alt="${esc(it.name)}" loading="lazy" data-fb="${esc(fb)}" onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';}else{this.onerror=null;this.src='${FALLBACK_SVG}';}">
                   <div class="poster-vignette"></div>
-                  <div class="poster-top">
-                    <span class="plat-chip ${plat.cls}">${ico(plat.icon, 'ico-xs')} ${esc(plat.short)}</span>
-                    ${topRightBadge}
-                  </div>
+                  ${topRightBadge ? `<div class="poster-top" style="justify-content:flex-end;">${topRightBadge}</div>` : ''}
                   ${(bottomLeft || bottomRight) ? `<div class="poster-bottom">${bottomLeft}${bottomRight}</div>` : ''}
                 </div>
                 <div class="poster-info">
