@@ -29,6 +29,27 @@
 
   <!-- Pure CSS overrides (outside Tailwind Play compiler for guaranteed specificity) -->
   <style>
+    html {
+      color-scheme: dark;
+    }
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(183, 216, 148, 0.28) transparent;
+    }
+    *::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    *::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    *::-webkit-scrollbar-thumb {
+      background-color: rgba(183, 216, 148, 0.24);
+      border-radius: 4px;
+    }
+    *::-webkit-scrollbar-thumb:hover {
+      background-color: rgba(242, 211, 136, 0.45);
+    }
     select#fSort {
       -webkit-appearance: none !important;
       -moz-appearance: none !important;
@@ -291,19 +312,23 @@
         <span class="hidden font-display text-xs font-semibold uppercase tracking-[0.14em] text-slate-400 sm:inline">Catálogo &amp; Backlog</span>
       </a>
 
-      <!-- Right Social + Surprise Actions -->
-      <div class="flex items-center gap-2">
-        <button id="btnSurprise" type="button" hidden class="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-gold/45 bg-gold/10 px-3 py-1.5 font-display text-xs font-bold uppercase tracking-wider text-gold transition hover:-translate-y-0.5 hover:border-gold hover:bg-gold/20">
+      <!-- Right Social + Stats + Surprise Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="btnOpenStats" type="button" title="Estadísticas EXP del canal" aria-label="Estadísticas EXP" class="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-mint/35 bg-mint/10 px-2.5 py-1.5 font-display text-xs font-bold uppercase tracking-wider text-mint-bright transition hover:-translate-y-0.5 hover:border-gold/70 hover:bg-mint/20 sm:px-3">
+          <span class="iconify ico ico-sm text-gold" data-icon="ph:chart-bar-duotone"></span>
+          <span class="hidden sm:inline">Stats EXP</span>
+        </button>
+        <button id="btnSurprise" type="button" hidden title="Elegir un juego al azar del backlog" aria-label="Juego al azar" class="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-gold/45 bg-gold/10 px-2.5 py-1.5 font-display text-xs font-bold uppercase tracking-wider text-gold transition hover:-translate-y-0.5 hover:border-gold hover:bg-gold/20 sm:px-3">
           <span class="iconify ico ico-sm" data-icon="ph:dice-five-duotone"></span>
           <span class="hidden sm:inline">Al azar</span>
         </button>
-        <a href="https://twitch.tv/elXpaolo" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-md border border-white/12 bg-slatebrand/70 px-3 py-1.5 font-display text-xs font-semibold uppercase tracking-wider text-slate-200 transition hover:-translate-y-0.5 hover:border-twitch/60 hover:bg-twitch/15 hover:text-white">
+        <a href="https://twitch.tv/elXpaolo" target="_blank" rel="noopener" title="Twitch de ELXPAOLO" aria-label="Twitch" class="inline-flex items-center gap-1.5 rounded-md border border-white/12 bg-slatebrand/70 px-2.5 py-1.5 font-display text-xs font-semibold uppercase tracking-wider text-slate-200 transition hover:-translate-y-0.5 hover:border-twitch/60 hover:bg-twitch/15 hover:text-white sm:px-3">
           <span class="iconify ico ico-sm text-twitch" data-icon="simple-icons:twitch"></span>
-          <span>Twitch</span>
+          <span class="hidden sm:inline">Twitch</span>
         </a>
-        <a href="https://youtube.com/@elXpaolo" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-md border border-white/12 bg-slatebrand/70 px-3 py-1.5 font-display text-xs font-semibold uppercase tracking-wider text-slate-200 transition hover:-translate-y-0.5 hover:border-yt/60 hover:bg-yt/15 hover:text-white">
+        <a href="https://youtube.com/@elXpaolo" target="_blank" rel="noopener" title="YouTube de ELXPAOLO" aria-label="YouTube" class="inline-flex items-center gap-1.5 rounded-md border border-white/12 bg-slatebrand/70 px-2.5 py-1.5 font-display text-xs font-semibold uppercase tracking-wider text-slate-200 transition hover:-translate-y-0.5 hover:border-yt/60 hover:bg-yt/15 hover:text-white sm:px-3">
           <span class="iconify ico ico-sm text-yt" data-icon="simple-icons:youtube"></span>
-          <span>YouTube</span>
+          <span class="hidden sm:inline">YouTube</span>
         </a>
       </div>
     </div>
@@ -361,16 +386,34 @@
           <span data-tab-cnt="completed" class="tab-badge rounded-[4px] bg-white/[0.07] px-2 py-0.5 font-display text-[11px] font-bold text-slate-300">0</span>
         </button>
       </div>
-      <span id="resultLabel" class="pb-3 font-display text-xs font-semibold uppercase tracking-wider text-slate-400">0 juegos</span>
+      <div class="flex items-center gap-3 pb-2.5">
+        <span id="resultLabel" class="font-display text-xs font-semibold uppercase tracking-wider text-slate-400">0 juegos</span>
+        <!-- View Mode Toggle (only in Jugados en Stream) -->
+        <div id="viewModeSwitch" hidden class="inline-flex items-center rounded-[5px] border border-white/12 bg-surface/90 p-0.5" role="group" aria-label="Modo de vista">
+          <button type="button" data-view-mode="grid" class="view-mode-btn inline-flex cursor-pointer items-center gap-1 rounded-[4px] px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider transition">
+            <span class="iconify ico ico-xs" data-icon="ph:squares-four-duotone"></span>
+            <span>Grilla</span>
+          </button>
+          <button type="button" data-view-mode="timeline" class="view-mode-btn inline-flex cursor-pointer items-center gap-1 rounded-[4px] px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider transition">
+            <span class="iconify ico ico-xs" data-icon="ph:calendar-blank-duotone"></span>
+            <span>Por año</span>
+          </button>
+        </div>
+        <button id="btnShareView" type="button" title="Copiar enlace directo a esta vista" class="inline-flex cursor-pointer items-center gap-1 rounded-[5px] border border-white/10 bg-white/[0.03] px-2 py-1 text-[11px] font-medium text-slate-400 transition hover:border-mint/50 hover:text-mint-bright">
+          <span class="iconify ico ico-xs" data-icon="ph:link-simple-bold"></span>
+          <span class="hidden sm:inline">Compartir</span>
+        </button>
+      </div>
     </div>
 
     <!-- INTUITIVE COMMAND BAR (Search + Quick Filter Chips + Sort) -->
-    <div class="mb-6 space-y-3">
+    <div class="mb-5 space-y-3">
       <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-        <!-- Search Input with Clear Button -->
+        <!-- Search Input with Clear Button & / Hotkey Hint -->
         <div class="relative flex-1">
           <span class="iconify ico ico-sm pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-mint/75" data-icon="ph:magnifying-glass-duotone"></span>
-          <input id="qSearch" type="search" placeholder="Buscar juego, estudio o viewer..." class="w-full rounded-md border border-white/12 bg-surface/95 py-2.5 pl-10 pr-9 text-sm text-white placeholder-slate-500 outline-none transition focus:border-mint/70 focus:bg-elevated focus:ring-2 focus:ring-mint/15">
+          <input id="qSearch" type="text" inputmode="search" autocomplete="off" placeholder="Buscar juego, estudio o viewer..." class="w-full rounded-md border border-white/12 bg-surface/95 py-2.5 pl-10 pr-12 text-sm text-white placeholder-slate-500 outline-none transition focus:border-mint/70 focus:bg-elevated focus:ring-2 focus:ring-mint/15">
+          <kbd id="searchKbdHint" class="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-[4px] border border-white/15 bg-white/[0.05] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-400 sm:inline-block">/</kbd>
           <button id="btnClearSearch" type="button" hidden aria-label="Limpiar búsqueda" class="absolute right-2.5 top-1/2 grid h-6 w-6 -translate-y-1/2 cursor-pointer place-items-center rounded-sm text-slate-400 transition hover:bg-white/10 hover:text-white">
             <span class="iconify ico ico-xs" data-icon="ph:x-bold"></span>
           </button>
@@ -391,6 +434,49 @@
       <!-- One-Click Visual Filter Chips -->
       <div id="quickFilterRail" class="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1"></div>
     </div>
+
+    <!-- COMMUNITY HOW-TO-RECOMMEND STRIP (only in Backlog Comunidad tab) -->
+    <section id="howToRecommendBox" hidden class="mb-5 rounded-md border border-mint/20 bg-surface/85 backdrop-blur-md">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 px-4 py-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="h-2 w-2 shrink-0 rotate-45 bg-gold"></span>
+          <p class="text-xs text-slate-300">
+            <strong class="font-display font-bold uppercase tracking-wide text-mint-bright">¿Quieres sumar un juego?</strong>
+            <span class="ml-1 text-slate-400">Canjea tus puntos del canal en Twitch y aparecerá aquí automáticamente.</span>
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btnToggleGuide" type="button" aria-expanded="false" class="inline-flex cursor-pointer items-center gap-1 rounded-[4px] border border-white/12 bg-white/[0.04] px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider text-slate-200 transition hover:border-mint/50 hover:text-mint-bright">
+            <span>Cómo funciona</span>
+            <span id="guideCaret" class="iconify ico ico-xs transition-transform duration-150" data-icon="ph:caret-down-bold"></span>
+          </button>
+          <a href="https://twitch.tv/elXpaolo" target="_blank" rel="noopener" class="inline-flex items-center gap-1 rounded-[4px] border border-twitch/50 bg-twitch/15 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider text-purple-200 transition hover:bg-twitch/25 hover:text-white">
+            <span class="iconify ico ico-xs text-twitch" data-icon="simple-icons:twitch"></span>
+            <span>Ir a Twitch</span>
+          </a>
+        </div>
+      </div>
+      <div id="howToRecommendSteps" hidden class="grid grid-cols-1 gap-2.5 border-t border-white/[0.08] px-4 py-3.5 sm:grid-cols-3">
+        <div class="rounded-[5px] border border-white/[0.07] bg-ink/60 p-3">
+          <div class="font-display text-[11px] font-bold uppercase tracking-widest text-gold">Paso 01</div>
+          <div class="mt-0.5 font-display text-xs font-bold text-white">Entra al directo en Twitch</div>
+          <p class="mt-1 text-xs leading-relaxed text-slate-400">Acumula puntos del canal simplemente mirando y participando en el chat de <strong class="text-slate-200">elXpaolo</strong>.</p>
+        </div>
+        <div class="rounded-[5px] border border-white/[0.07] bg-ink/60 p-3">
+          <div class="font-display text-[11px] font-bold uppercase tracking-widest text-mint">Paso 02</div>
+          <div class="mt-0.5 font-display text-xs font-bold text-white">Canjea "Recomendar Juego"</div>
+          <p class="mt-1 text-xs leading-relaxed text-slate-400">Escribe el nombre del juego (o link de Steam). El bot lo busca y corrige automáticamente.</p>
+        </div>
+        <div class="rounded-[5px] border border-white/[0.07] bg-ink/60 p-3">
+          <div class="font-display text-[11px] font-bold uppercase tracking-widest text-mint-bright">Paso 03</div>
+          <div class="mt-0.5 font-display text-xs font-bold text-white">Aparece aquí con tu tag</div>
+          <p class="mt-1 text-xs leading-relaxed text-slate-400">Si ya estaba en el backlog, suma <strong class="text-gold">+1 apoyo</strong>; si ya se pasó en stream, el bot te responde con la serie en YouTube.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CROSS-TAB SEARCH HINT BANNER -->
+    <div id="crossTabNotice" hidden class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-md border border-gold/35 bg-gold/[0.08] px-4 py-2.5 text-xs text-slate-200"></div>
 
     <!-- POSTER GRID (Responsive 2 → 3 → 4 → 5 columns) -->
     <main id="posterGrid" class="grid grid-cols-2 gap-x-3.5 gap-y-5 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-6 lg:grid-cols-4 xl:grid-cols-5 xl:gap-x-5 xl:gap-y-7"></main>
@@ -420,16 +506,48 @@
 
   <!-- EDITORIAL DETAIL MODAL -->
   <div id="detailModal" hidden class="fixed inset-0 z-[100] grid place-items-center overflow-y-auto bg-black/82 p-3 backdrop-blur-md sm:p-5">
-    <div class="anim-modal aionios-frame relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-lg border border-mint/25 bg-[#101622] shadow-[0_28px_80px_rgba(0,0,0,0.82)]" role="dialog" aria-modal="true">
-      <button id="btnCloseModal" type="button" aria-label="Cerrar" class="absolute right-3.5 top-3.5 z-20 grid h-9 w-9 cursor-pointer place-items-center rounded-md border border-white/20 bg-ink/80 text-white backdrop-blur-md transition hover:scale-105 hover:border-mint/70 hover:bg-elevated">
+    <div class="anim-modal aionios-frame relative w-full max-w-2xl rounded-lg border border-mint/25 bg-[#101622] shadow-[0_28px_80px_rgba(0,0,0,0.82)]" role="dialog" aria-modal="true">
+      <button id="btnCloseModal" type="button" aria-label="Cerrar" class="absolute right-3.5 top-3.5 z-30 grid h-9 w-9 cursor-pointer place-items-center rounded-md border border-white/20 bg-ink/80 text-white backdrop-blur-md transition hover:scale-105 hover:border-mint/70 hover:bg-elevated">
         <span class="iconify ico" data-icon="ph:x-bold"></span>
       </button>
-      <div id="modalHero" class="relative h-40 bg-cover bg-center">
-        <div class="absolute inset-0 bg-gradient-to-b from-[#101622]/25 via-[#101622]/65 to-[#101622]"></div>
+      <div id="detailModalScroll" class="max-h-[90vh] overflow-x-hidden overflow-y-auto rounded-[7px]">
+        <div id="modalHero" class="relative h-40 bg-cover bg-center">
+          <div class="absolute inset-0 bg-gradient-to-b from-[#101622]/25 via-[#101622]/65 to-[#101622]"></div>
+        </div>
+        <div id="modalBody" class="relative z-10 -mt-20 px-5 pb-6 sm:px-7 sm:pb-7"></div>
       </div>
-      <div id="modalBody" class="relative z-10 -mt-20 px-5 pb-6 sm:px-7 sm:pb-7"></div>
     </div>
   </div>
+
+  <!-- STATS EXP MODAL -->
+  <div id="statsModal" hidden class="fixed inset-0 z-[100] grid place-items-center overflow-y-auto bg-black/82 p-3 backdrop-blur-md sm:p-5">
+    <div class="anim-modal aionios-frame relative w-full max-w-3xl rounded-lg border border-mint/30 bg-[#101622] shadow-[0_28px_80px_rgba(0,0,0,0.85)]" role="dialog" aria-modal="true" aria-label="Estadísticas EXP">
+      <div id="statsModalScroll" class="max-h-[90vh] overflow-x-hidden overflow-y-auto rounded-[7px]">
+        <div class="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-mint/15 bg-[#101622]/95 px-5 py-4 backdrop-blur-md sm:px-6">
+          <div class="flex items-center gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="h-7 w-7 shrink-0" aria-hidden="true">
+              <path d="M 40 23 L 60 11 L 80 23 L 60 18 Z" fill="#F2D388"/>
+              <path d="M 40 97 L 60 109 L 80 97 L 60 102 Z" fill="#F2D388"/>
+              <path d="M 14 32 L 35 32 L 39 41 L 17 41 L 17 55.5 L 38 55.5 L 42.5 60 L 38 64.5 L 17 64.5 L 17 79 L 39 79 L 35 88 L 14 88 L 8 82 L 8 38 Z" fill="#E0F8C7"/>
+              <path d="M 42 32 L 53 32 L 60 47.7 L 67 32 L 78 32 L 65.5 60 L 78 88 L 67 88 L 60 72.3 L 53 88 L 42 88 L 54.5 60 Z" fill="#B7D894"/>
+              <path fill-rule="evenodd" d="M 84 32 L 106 32 L 112 38 L 112 58.5 L 106 64.5 L 93 64.5 L 93 88 L 84 88 Z M 93 41 L 100 41 L 103 44 L 103 52.5 L 100 55.5 L 93 55.5 Z" fill="#E0F8C7"/>
+            </svg>
+            <div>
+              <h2 class="font-display text-lg font-bold uppercase tracking-wider text-white">Estadísticas EXP</h2>
+              <p class="text-xs text-slate-400">Resumen automático del historial y la comunidad en stream</p>
+            </div>
+          </div>
+          <button id="btnCloseStats" type="button" aria-label="Cerrar estadísticas" class="grid h-9 w-9 cursor-pointer place-items-center rounded-md border border-white/20 bg-ink/80 text-white transition hover:border-mint/70 hover:bg-elevated">
+            <span class="iconify ico" data-icon="ph:x-bold"></span>
+          </button>
+        </div>
+        <div id="statsModalBody" class="space-y-5 p-5 sm:p-6"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="siteToast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 left-1/2 z-[120] -translate-x-1/2 translate-y-4 rounded-md border border-mint/45 bg-[#101622]/96 px-4 py-2.5 font-display text-xs font-bold tracking-wide text-mint-bright opacity-0 shadow-2xl backdrop-blur-md transition duration-200"></div>
 
   <script>
     (() => {
@@ -459,10 +577,75 @@
       let data = { channel: 'ELXPAOLO', items: [], stats: {} };
       let activeTab = null;       // 'community' | 'completed'
       let activeSubFilter = 'all'; // contextual chip filter
+      let viewMode = 'grid';      // 'grid' | 'timeline' (only on completed tab)
+      let activeModalItemId = null;
+      let toastTimer = null;
 
       const $ = (id) => document.getElementById(id);
       const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       const ico = (name, cls = '') => `<span class="iconify ico ${cls}" data-icon="${esc(name)}"></span>`;
+
+      function showToast(msg) {
+        const el = $('siteToast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('opacity-0', 'translate-y-4');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-4');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 2300);
+      }
+
+      function buildShareUrl({ gameId = '', tab = activeTab, filtro = activeSubFilter } = {}) {
+        const u = new URL(window.location.href);
+        const keepGist = u.searchParams.get('gist');
+        const keepOwner = u.searchParams.get('owner');
+        u.search = '';
+        u.hash = '';
+        if (keepGist) u.searchParams.set('gist', keepGist);
+        if (keepOwner) u.searchParams.set('owner', keepOwner);
+        if (gameId) {
+          u.searchParams.set('juego', gameId);
+        } else {
+          if (tab === 'completed') u.searchParams.set('tab', 'jugados');
+          else if (tab === 'community') u.searchParams.set('tab', 'backlog');
+          if (filtro && filtro !== 'all') u.searchParams.set('filtro', filtro);
+          if (tab === 'completed' && viewMode === 'timeline') u.searchParams.set('vista', 'anual');
+        }
+        return u.toString();
+      }
+
+      function syncBrowserUrl() {
+        try {
+          const nextUrl = buildShareUrl({ gameId: activeModalItemId || '' });
+          window.history.replaceState(null, '', nextUrl);
+        } catch {}
+      }
+
+      async function copyText(str, okMsg) {
+        try {
+          await navigator.clipboard.writeText(str);
+          showToast(okMsg || '✓ Link copiado');
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = str;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch {}
+          document.body.removeChild(ta);
+          showToast(okMsg || '✓ Link copiado');
+        }
+      }
+
+      function matchesSearchQuery(it, q) {
+        if (!q) return true;
+        const hay = `${it.name} ${(it.developers || []).join(' ')} ${it.playedPlatform || ''} ${it.recommendedBy || ''} ${(it.completedDlcs || []).join(' ')} ${(it.supporters || []).map((s) => s.username).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      }
 
       function isPersonalItem(it) {
         return it.origin === 'personal' || !String(it.recommendedBy || '').trim();
@@ -590,14 +773,32 @@
         const items = data.items || [];
         const hasPending = items.some((x) => x.status === 'approved' || x.status === 'playing');
         const hasPlayed = items.some((x) => x.status === 'completed' || x.status === 'dropped');
+
+        const deepGameId = (params.get('juego') || params.get('game') || '').trim();
+        const deepGame = deepGameId ? items.find((x) => x.id === deepGameId) : null;
+        const qTab = (params.get('tab') || '').trim().toLowerCase();
+        const qFiltro = (params.get('filtro') || params.get('filter') || '').trim().toLowerCase();
+        const qVista = (params.get('vista') || '').trim().toLowerCase();
+        if (qVista === 'anual' || qVista === 'timeline') viewMode = 'timeline';
+
         if (!activeTab) {
-          const hashTab = location.hash.replace('#', '');
-          if (hashTab === 'pasados' || hashTab === 'jugados' || hashTab === 'completed') activeTab = 'completed';
-          else if (hashTab === 'backlog' || hashTab === 'community') activeTab = 'community';
-          else activeTab = (!hasPending && hasPlayed) ? 'completed' : 'community';
+          const hashTab = location.hash.replace('#', '').toLowerCase();
+          if (deepGame) {
+            activeTab = (deepGame.status === 'completed' || deepGame.status === 'dropped') ? 'completed' : 'community';
+          } else if (['pasados', 'jugados', 'completed'].includes(qTab) || ['pasados', 'jugados', 'completed'].includes(hashTab)) {
+            activeTab = 'completed';
+          } else if (['backlog', 'community'].includes(qTab) || ['backlog', 'community'].includes(hashTab)) {
+            activeTab = 'community';
+          } else {
+            activeTab = (!hasPending && hasPlayed) ? 'completed' : 'community';
+          }
         }
+        if (qFiltro) activeSubFilter = qFiltro;
         syncSortOptions();
         render();
+        if (deepGame) {
+          openDetailModal(deepGame, false);
+        }
       }
 
       function setTab(nextTab, nextSubFilter = 'all') {
@@ -605,6 +806,7 @@
         activeSubFilter = nextSubFilter;
         syncSortOptions();
         render();
+        syncBrowserUrl();
       }
 
       function openDetailModal(it, celebrate = false) {
@@ -688,7 +890,13 @@
                 <span class="inline-flex items-center gap-1">${ico('ph:calendar-blank-duotone', 'ico-xs text-slate-400')} <strong class="font-semibold text-white">${esc(it.releaseHuman || 'Sin fecha')}</strong>${it.estimatedHours ? ` · ~${it.estimatedHours} h` : ''}</span>
                 ${platDisplay ? `<span class="inline-flex items-center gap-1">${ico('ph:game-controller-duotone', 'ico-xs text-mint')} <strong class="font-semibold text-white">${esc(platDisplay)}</strong></span>` : ''}
               </div>
-              ${ytCta ? `<div class="mt-3.5">${ytCta}</div>` : ''}
+              <div class="mt-3.5 flex flex-wrap items-center gap-2">
+                ${ytCta}
+                <button type="button" data-copy-game="${esc(it.id)}" class="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-white/15 bg-white/[0.04] px-3 py-2 font-display text-xs font-bold uppercase tracking-wider text-slate-200 transition hover:border-mint/60 hover:bg-mint/10 hover:text-mint-bright">
+                  ${ico('ph:link-simple-bold', 'ico-xs')}
+                  <span>Copiar link</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -698,14 +906,207 @@
           ${communityBox}
         `;
 
+        activeModalItemId = it.id;
         $('detailModal').hidden = false;
         document.body.style.overflow = 'hidden';
+        syncBrowserUrl();
         if (celebrate) fireConfetti();
       }
 
       function closeModal() {
+        if ($('detailModal').hidden) return;
         $('detailModal').hidden = true;
-        document.body.style.overflow = '';
+        activeModalItemId = null;
+        if ($('statsModal').hidden) document.body.style.overflow = '';
+        syncBrowserUrl();
+      }
+
+      function openStatsModal() {
+        const allItems = data.items || [];
+        const completed = allItems.filter((x) => x.status === 'completed');
+        const dropped = allItems.filter((x) => x.status === 'dropped');
+        const ytCount = completed.filter((x) => Boolean(x.youtubeUrl)).length;
+        const totalHours = completed.reduce((acc, x) => acc + (Number(x.estimatedHours) || 0), 0);
+        const totalDlcs = completed.reduce((acc, x) => acc + (Array.isArray(x.completedDlcs) ? x.completedDlcs.filter(Boolean).length : 0), 0);
+
+        const rated = [...completed, ...dropped].filter((x) => Number(x.streamerRating) > 0);
+        const avgRating = rated.length ? (rated.reduce((acc, x) => acc + Number(x.streamerRating), 0) / rated.length).toFixed(1) : '—';
+        const tensCount = rated.filter((x) => Number(x.streamerRating) === 10).length;
+
+        // Rating buckets
+        const buckets = [
+          { label: '10 · Obras Maestras', count: rated.filter((x) => Number(x.streamerRating) === 10).length, barCls: 'bg-gradient-to-r from-amber-500 to-gold', textCls: 'text-gold', jumpTens: true },
+          { label: '9 – 9.5 · Excelentes', count: rated.filter((x) => Number(x.streamerRating) >= 9 && Number(x.streamerRating) < 10).length, barCls: 'bg-mint-bright', textCls: 'text-mint-bright' },
+          { label: '8 – 8.5 · Muy buenos', count: rated.filter((x) => Number(x.streamerRating) >= 8 && Number(x.streamerRating) < 9).length, barCls: 'bg-mint', textCls: 'text-mint' },
+          { label: '7 – 7.5 · Buenos', count: rated.filter((x) => Number(x.streamerRating) >= 7 && Number(x.streamerRating) < 8).length, barCls: 'bg-sky-400/80', textCls: 'text-sky-300' },
+          { label: 'Menos de 7', count: rated.filter((x) => Number(x.streamerRating) < 7).length, barCls: 'bg-slate-500', textCls: 'text-slate-400' }
+        ];
+        const maxBucket = Math.max(1, ...buckets.map((b) => b.count));
+
+        // Top developers
+        const devMap = new Map();
+        completed.forEach((it) => {
+          const d = (it.developers || [])[0];
+          if (!d) return;
+          devMap.set(d, (devMap.get(d) || 0) + 1);
+        });
+        const topDevs = [...devMap.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 6);
+
+        // Completions per year
+        const yearMap = new Map();
+        completed.forEach((it) => {
+          if (!it.completedAt) return;
+          const yr = String(new Date(it.completedAt).getFullYear());
+          if (!/^\d{4}$/.test(yr)) return;
+          yearMap.set(yr, (yearMap.get(yr) || 0) + 1);
+        });
+        const years = [...yearMap.entries()].sort((a, b) => Number(b[0]) - Number(a[0]));
+        const maxYear = Math.max(1, ...years.map((y) => y[1]));
+
+        // Community podium (recommenders + supporters)
+        const commMap = new Map();
+        const addContributor = (name, tier, badge) => {
+          const clean = String(name || '').trim().replace(/^@/, '');
+          if (!clean) return;
+          const k = clean.toLowerCase();
+          if (k === String(data.channel || 'elxpaolo').trim().toLowerCase()) return;
+          const cur = commMap.get(k) || { username: clean, tier: tier || 'viewer', badge: badge || '', count: 0 };
+          cur.count += 1;
+          if (tier && cur.tier === 'viewer') cur.tier = tier;
+          if (badge && !cur.badge) cur.badge = badge;
+          commMap.set(k, cur);
+        };
+        allItems.forEach((it) => {
+          if (!isPersonalItem(it)) addContributor(it.recommendedBy, it.recommenderTier, it.recommenderBadge);
+          (it.supporters || []).forEach((s) => addContributor(s.username, s.tier, s.badge));
+        });
+        const topViewers = [...commMap.values()].sort((a, b) => b.count - a.count || a.username.localeCompare(b.username)).slice(0, 5);
+
+        $('statsModalBody').innerHTML = `
+          <!-- Top 4 EXP KPI Cards -->
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div class="rounded-md border border-mint/25 bg-ink/70 p-3.5">
+              <div class="font-display text-2xl font-bold text-mint-bright tabular-nums">${completed.length}</div>
+              <div class="mt-0.5 font-display text-[10.5px] font-bold uppercase tracking-wider text-slate-400">Completados</div>
+              ${dropped.length ? `<div class="mt-1 text-[11px] text-rose-300/90">+ ${dropped.length} abandonados</div>` : ''}
+            </div>
+            <div class="rounded-md border border-white/10 bg-ink/70 p-3.5">
+              <div class="font-display text-2xl font-bold text-white tabular-nums">~${totalHours.toLocaleString('es-CL')} h</div>
+              <div class="mt-0.5 font-display text-[10.5px] font-bold uppercase tracking-wider text-slate-400">Horas estimadas</div>
+              <div class="mt-1 text-[11px] text-slate-500">en títulos terminados</div>
+            </div>
+            <div class="rounded-md border border-gold/30 bg-ink/70 p-3.5">
+              <div class="font-display text-2xl font-bold text-gold tabular-nums">${avgRating} <span class="text-sm text-gold/70">/ 10</span></div>
+              <div class="mt-0.5 font-display text-[10.5px] font-bold uppercase tracking-wider text-slate-400">Nota promedio</div>
+              <div class="mt-1 text-[11px] text-gold/90">${tensCount} Obras Maestras (10)</div>
+            </div>
+            <div class="rounded-md border border-white/10 bg-ink/70 p-3.5">
+              <div class="font-display text-2xl font-bold text-red-400 tabular-nums">${ytCount}</div>
+              <div class="mt-0.5 font-display text-[10.5px] font-bold uppercase tracking-wider text-slate-400">Series en YouTube</div>
+              ${totalDlcs ? `<div class="mt-1 text-[11px] text-gold">+ ${totalDlcs} DLCs completados</div>` : ''}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <!-- Rating Distribution -->
+            <div class="rounded-md border border-white/10 bg-ink/55 p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-xs font-bold uppercase tracking-wider text-slate-200">${ico('ph:star-duotone', 'ico-sm text-gold')} Distribución de notas</h3>
+                <span class="text-[11px] text-slate-500">${rated.length} calificados</span>
+              </div>
+              ${rated.length ? `
+                <div class="space-y-2.5">
+                  ${buckets.map((b) => `
+                    <div ${b.jumpTens && b.count > 0 ? 'data-stats-tens="1" class="cursor-pointer group"' : ''}>
+                      <div class="mb-1 flex items-center justify-between text-xs">
+                        <span class="font-medium ${b.textCls} ${b.jumpTens && b.count > 0 ? 'group-hover:underline' : ''}">${b.label}</span>
+                        <span class="font-display font-bold tabular-nums text-slate-300">${b.count}</span>
+                      </div>
+                      <div class="h-2 w-full overflow-hidden rounded-[3px] bg-white/[0.06]">
+                        <div class="h-full rounded-[3px] ${b.barCls}" style="width:${Math.round((b.count / maxBucket) * 100)}%"></div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : '<p class="text-xs text-slate-500">Aún no hay juegos con nota registrada.</p>'}
+            </div>
+
+            <!-- Yearly Pace -->
+            <div class="rounded-md border border-white/10 bg-ink/55 p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-xs font-bold uppercase tracking-wider text-slate-200">${ico('ph:calendar-blank-duotone', 'ico-sm text-mint')} Ritmo por año</h3>
+                <button type="button" data-stats-timeline="1" class="cursor-pointer font-display text-[11px] font-bold uppercase tracking-wider text-mint hover:text-gold">Ver por año →</button>
+              </div>
+              ${years.length ? `
+                <div class="space-y-2.5">
+                  ${years.map(([yr, cnt]) => `
+                    <div>
+                      <div class="mb-1 flex items-center justify-between text-xs">
+                        <span class="font-display font-bold text-slate-200">${esc(yr)}</span>
+                        <span class="font-display font-bold tabular-nums text-mint-bright">${cnt} ${cnt === 1 ? 'juego' : 'juegos'}</span>
+                      </div>
+                      <div class="h-2 w-full overflow-hidden rounded-[3px] bg-white/[0.06]">
+                        <div class="h-full rounded-[3px] bg-gradient-to-r from-mint to-gold" style="width:${Math.round((cnt / maxYear) * 100)}%"></div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : '<p class="text-xs text-slate-500">Sin fechas de finalización registradas.</p>'}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <!-- Top Studios -->
+            <div class="rounded-md border border-white/10 bg-ink/55 p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-xs font-bold uppercase tracking-wider text-slate-200">${ico('ph:buildings-duotone', 'ico-sm text-mint')} Estudios más completados</h3>
+                <span class="text-[11px] text-slate-500">clic para filtrar</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${topDevs.map(([dev, cnt]) => `
+                  <button type="button" data-stats-studio="${esc(dev)}" title="${esc(dev)}" class="inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-[5px] border border-white/12 bg-surface/90 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-mint/60 hover:bg-mint/10 hover:text-mint-bright">
+                    <span class="truncate">${esc(dev)}</span>
+                    <span class="shrink-0 rounded-[3px] bg-mint/20 px-1.5 py-0.5 font-display text-[10.5px] font-bold text-mint-bright">${cnt}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Community Podium -->
+            <div class="rounded-md border border-white/10 bg-ink/55 p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-display text-xs font-bold uppercase tracking-wider text-slate-200 whitespace-nowrap">${ico('ph:trophy-duotone', 'ico-sm text-gold')} Podio Comunidad</h3>
+                <span class="shrink-0 text-[11px] text-slate-500 whitespace-nowrap">aportes en Twitch</span>
+              </div>
+              ${topViewers.length ? `
+                <div class="space-y-2">
+                  ${topViewers.map((v, i) => `
+                    <div class="flex items-center justify-between gap-2 rounded-[5px] border border-white/[0.07] bg-surface/75 px-3 py-2">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <span class="font-display text-xs font-bold ${i === 0 ? 'text-gold' : 'text-slate-400'}">#${i + 1}</span>
+                        <span class="inline-flex items-center gap-1 truncate rounded-[4px] border px-2 py-0.5 text-[11px] font-bold tp-${esc(v.tier)}">${ico(TIER_ICONS[v.tier] || 'ph:user-circle-duotone', 'ico-xs')} @${esc(v.username)}</span>
+                      </div>
+                      <span class="shrink-0 font-display text-xs font-bold text-mint-bright">${v.count} ${v.count === 1 ? 'aporte' : 'aportes'}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : `
+                <div class="rounded-[5px] border border-dashed border-mint/25 bg-surface/50 p-3.5 text-xs leading-relaxed text-slate-400">
+                  Todavía no hay aportes de viewers en el podio. ¡Canjea <strong class="text-mint-bright">Recomendar Juego</strong> en Twitch para inaugurar el ranking de la comunidad!
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+
+        $('statsModal').hidden = false;
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeStatsModal() {
+        if ($('statsModal').hidden) return;
+        $('statsModal').hidden = true;
+        if ($('detailModal').hidden) document.body.style.overflow = '';
       }
 
       function renderQuickFilters(playedHistoryItems, communityItems) {
@@ -846,15 +1247,36 @@
           spotSlot.innerHTML = '';
         }
 
+        // Toggle community guide strip & completed timeline switcher
+        const howBox = $('howToRecommendBox');
+        if (howBox) howBox.hidden = activeTab !== 'community';
+        const viewSwitch = $('viewModeSwitch');
+        if (viewSwitch) {
+          viewSwitch.hidden = activeTab !== 'completed';
+          viewSwitch.querySelectorAll('.view-mode-btn').forEach((b) => {
+            const isAct = b.dataset.viewMode === viewMode;
+            b.className = isAct
+              ? 'view-mode-btn inline-flex cursor-pointer items-center gap-1 rounded-[4px] bg-mint/20 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider text-mint-bright transition'
+              : 'view-mode-btn inline-flex cursor-pointer items-center gap-1 rounded-[4px] px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider text-slate-400 transition hover:text-white';
+          });
+        }
+
         // Render contextual quick filter pills
         renderQuickFilters(playedHistoryItems, communityItems);
 
         // Apply Search + Subfilter + Sort
         const q = ($('qSearch').value || '').trim().toLowerCase();
         $('btnClearSearch').hidden = !q;
+        if ($('searchKbdHint')) $('searchKbdHint').classList.toggle('sm:inline-block', !q);
         const fs = $('fSort').value;
 
-        let list = (activeTab === 'completed' ? playedHistoryItems : communityItems).filter((it) => {
+        const currentPool = activeTab === 'completed' ? playedHistoryItems : communityItems;
+        const otherPool = activeTab === 'completed' ? communityItems : playedHistoryItems;
+        const otherTabKey = activeTab === 'completed' ? 'community' : 'completed';
+        const otherTabLabel = activeTab === 'completed' ? 'Backlog Comunidad' : 'Jugados en Stream';
+        const otherMatches = q.length >= 2 ? otherPool.filter((it) => matchesSearchQuery(it, q)) : [];
+
+        let list = currentPool.filter((it) => {
           const personal = isPersonalItem(it);
           if (activeTab === 'completed') {
             if (activeSubFilter === 'only_completed' && it.status !== 'completed') return false;
@@ -868,10 +1290,7 @@
             if (activeSubFilter === 'vip' && it.recommenderTier !== 'vip') return false;
             if (activeSubFilter === 'follower' && it.recommenderTier !== 'follower') return false;
           }
-          if (q) {
-            const hay = `${it.name} ${(it.developers || []).join(' ')} ${it.playedPlatform || ''} ${it.recommendedBy || ''} ${(it.completedDlcs || []).join(' ')} ${(it.supporters || []).map((s) => s.username).join(' ')}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
+          if (q && !matchesSearchQuery(it, q)) return false;
           return true;
         });
 
@@ -894,94 +1313,190 @@
 
         $('resultLabel').textContent = `${list.length} ${list.length === 1 ? 'juego' : 'juegos'}`;
 
-        if (!list.length) {
-          const emptyTitle = q ? 'Sin resultados para tu búsqueda' : (activeTab === 'completed' ? 'Todavía no hay juegos aquí' : 'No hay juegos pendientes en el backlog');
-          const emptySub = q
-            ? 'Prueba con otro nombre o limpia el buscador para ver todo el catálogo.'
-            : (activeTab === 'completed'
-              ? 'A medida que se finalicen juegos en stream aparecerán en esta galería.'
-              : '¡Canjea la recompensa Recomendar Juego en Twitch para proponer el próximo!');
-          $('posterGrid').innerHTML = `
-            <div class="col-span-full rounded-lg border border-dashed border-mint/25 bg-surface/60 px-6 py-16 text-center">
-              <div class="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-md border border-mint/25 bg-mint/10 text-mint">${ico(activeTab === 'completed' ? 'ph:trophy-duotone' : 'ph:game-controller-duotone')}</div>
-              <h3 class="font-display text-base font-bold text-white">${emptyTitle}</h3>
-              <p class="mt-1 text-sm text-slate-400">${emptySub}</p>
-            </div>
+        // Cross-tab hint strip when current tab has results AND the other tab also matches
+        const crossBanner = $('crossTabNotice');
+        if (list.length > 0 && otherMatches.length > 0) {
+          crossBanner.hidden = false;
+          crossBanner.innerHTML = `
+            <span class="inline-flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rotate-45 bg-gold"></span>
+              <span>También ${otherMatches.length === 1 ? 'hay <strong>1 resultado</strong>' : `hay <strong>${otherMatches.length} resultados</strong>`} para "${esc(q)}" en <strong class="text-gold">${otherTabLabel}</strong>.</span>
+            </span>
+            <button type="button" data-jump-other-tab="${otherTabKey}" class="cursor-pointer rounded-[4px] border border-gold/45 bg-gold/15 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider text-gold transition hover:bg-gold/25">
+              Ver en ${otherTabLabel} →
+            </button>
           `;
         } else {
-          $('posterGrid').innerHTML = list.map((it, idx) => {
-            const personal = isPersonalItem(it);
-            const tier = personal ? '' : (it.recommenderTier || 'viewer');
-            const tierShort = personal ? '' : (it.recommenderBadge ? `${it.recommenderBadge} · @${it.recommendedBy}` : `@${it.recommendedBy}`);
-            const cover = it.coverUrl || it.fallbackCoverUrl || FALLBACK_SVG;
-            const fb = it.fallbackCoverUrl && it.fallbackCoverUrl !== cover ? it.fallbackCoverUrl : FALLBACK_SVG;
-            const devYear = [
-              (it.developers || [])[0] || '',
-              it.releaseYear ? String(it.releaseYear) : '',
-              it.estimatedHours ? `~${it.estimatedHours}h` : ''
-            ].filter(Boolean).join(' · ');
+          crossBanner.hidden = true;
+          crossBanner.innerHTML = '';
+        }
 
-            const scoreVal = it.streamerRating ? Math.round(Number(it.streamerRating) * 10) / 10 : null;
-            const isTen = scoreVal === 10;
-            let scoreOverlayHtml = '';
-            if (scoreVal) {
-              const [intPart, decPart] = String(scoreVal).split('.');
-              const numCls = [
-                Number(intPart) >= 10 ? 'is-double' : '',
-                decPart ? 'has-dec' : ''
-              ].filter(Boolean).join(' ');
-              scoreOverlayHtml = `<div class="poster-score-overlay" aria-hidden="true"><span class="poster-score-num ${numCls}"><span class="score-int">${esc(intPart)}</span>${decPart ? `<span class="score-dec">.${esc(decPart)}</span>` : ''}</span></div>`;
-            }
+        const renderPosterCard = (it, idx) => {
+          const personal = isPersonalItem(it);
+          const tier = personal ? '' : (it.recommenderTier || 'viewer');
+          const tierShort = personal ? '' : (it.recommenderBadge ? `${it.recommenderBadge} · @${it.recommendedBy}` : `@${it.recommendedBy}`);
+          const cover = it.coverUrl || it.fallbackCoverUrl || FALLBACK_SVG;
+          const fb = it.fallbackCoverUrl && it.fallbackCoverUrl !== cover ? it.fallbackCoverUrl : FALLBACK_SVG;
+          const devYear = [
+            (it.developers || [])[0] || '',
+            it.releaseYear ? String(it.releaseYear) : '',
+            it.estimatedHours ? `~${it.estimatedHours}h` : ''
+          ].filter(Boolean).join(' · ');
 
-            const topRightBadge = activeTab === 'community' && (it.votesCount || 1) > 1
-              ? `<span class="inline-flex items-center gap-1 rounded-md bg-orange-600/95 px-2 py-1 text-[11px] font-extrabold text-white shadow-md">${ico('ph:fire-fill', 'ico-xs')} ×${it.votesCount}</span>`
-              : '';
+          const scoreVal = it.streamerRating ? Math.round(Number(it.streamerRating) * 10) / 10 : null;
+          const isTen = scoreVal === 10;
+          let scoreOverlayHtml = '';
+          if (scoreVal) {
+            const [intPart, decPart] = String(scoreVal).split('.');
+            const numCls = [
+              Number(intPart) >= 10 ? 'is-double' : '',
+              decPart ? 'has-dec' : ''
+            ].filter(Boolean).join(' ');
+            scoreOverlayHtml = `<div class="poster-score-overlay" aria-hidden="true"><span class="poster-score-num ${numCls}"><span class="score-int">${esc(intPart)}</span>${decPart ? `<span class="score-dec">.${esc(decPart)}</span>` : ''}</span></div>`;
+          }
 
-            const bottomLeft = it.status === 'playing'
-              ? `<span class="inline-flex items-center gap-1 rounded-md bg-emerald-600/95 px-2 py-1 text-[10.5px] font-extrabold tracking-wide text-white shadow-md">${ico('ph:game-controller-duotone', 'ico-xs')} Jugando</span>`
-              : '';
+          const topRightBadge = activeTab === 'community' && (it.votesCount || 1) > 1
+            ? `<span class="inline-flex items-center gap-1 rounded-md bg-orange-600/95 px-2 py-1 text-[11px] font-extrabold text-white shadow-md">${ico('ph:fire-fill', 'ico-xs')} ×${it.votesCount}</span>`
+            : '';
 
-            const bottomRight = (it.youtubeUrl && it.status === 'completed')
-              ? `<a href="${esc(it.youtubeUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Ver en YouTube" class="ml-auto inline-flex items-center gap-1 rounded-[5px] border border-white/20 bg-red-600/92 px-2 py-1 font-display text-[11px] font-bold uppercase tracking-wide text-white shadow-md transition hover:scale-105 hover:bg-red-500">${ico('simple-icons:youtube', 'ico-xs')} Video</a>`
-              : '';
+          const bottomLeft = it.status === 'playing'
+            ? `<span class="inline-flex items-center gap-1 rounded-md bg-emerald-600/95 px-2 py-1 text-[10.5px] font-extrabold tracking-wide text-white shadow-md">${ico('ph:game-controller-duotone', 'ico-xs')} Jugando</span>`
+            : '';
 
-            const isDropped = it.status === 'dropped';
-            const dlcs = Array.isArray(it.completedDlcs) ? it.completedDlcs.filter(Boolean) : [];
-            const dlcBadgeHtml = dlcs.length
-              ? `<span title="Incluye DLC: ${esc(dlcs.join(', '))}" class="inline-flex items-center gap-1 rounded-[4px] border border-gold/40 bg-gold/12 px-1.5 py-0.5 text-[10.5px] font-bold text-gold">${ico('ph:sparkle-duotone', 'ico-xs')} ${dlcs.length > 1 ? `+${dlcs.length} DLC` : '+ DLC'}</span>`
-              : '';
-            const statusPillHtml = isDropped
-              ? `<span class="inline-flex items-center gap-1 rounded-[4px] border border-rose-400/40 bg-rose-500/15 px-1.5 py-0.5 text-[10.5px] font-bold text-rose-300">${ico('ph:prohibit-duotone', 'ico-xs')} Abandonado</span>`
-              : `<span class="inline-flex items-center gap-1 rounded-[4px] border border-mint/35 bg-mint/15 px-1.5 py-0.5 text-[10.5px] font-bold text-mint-bright">${ico('ph:check-circle-fill', 'ico-xs')} Finalizado</span>`;
+          const bottomRight = (it.youtubeUrl && it.status === 'completed')
+            ? `<a href="${esc(it.youtubeUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Ver en YouTube" class="ml-auto inline-flex items-center gap-1 rounded-[5px] border border-white/20 bg-red-600/92 px-2 py-1 font-display text-[11px] font-bold uppercase tracking-wide text-white shadow-md transition hover:scale-105 hover:bg-red-500">${ico('simple-icons:youtube', 'ico-xs')} Video</a>`
+            : '';
 
-            const tagsHtml = activeTab === 'completed'
-              ? `
-                ${statusPillHtml}
-                ${dlcBadgeHtml}
-                ${!personal ? `<span title="Recomendado por @${esc(it.recommendedBy)}" class="inline-flex max-w-full items-center gap-1 truncate rounded-[4px] border px-1.5 py-0.5 text-[10.5px] font-bold tp-${esc(tier)}">${ico(TIER_ICONS[tier] || 'ph:user-circle-duotone', 'ico-xs')} @${esc(it.recommendedBy)}</span>` : ''}
-              `
-              : `
-                ${!personal ? `<span class="inline-flex max-w-full items-center gap-1 truncate rounded-[4px] border px-1.5 py-0.5 text-[10.5px] font-bold tp-${esc(tier)}">${ico(TIER_ICONS[tier] || 'ph:user-circle-duotone', 'ico-xs')} ${esc(tierShort)}</span>` : ''}
-              `;
+          const isDropped = it.status === 'dropped';
+          const dlcs = Array.isArray(it.completedDlcs) ? it.completedDlcs.filter(Boolean) : [];
+          const dlcBadgeHtml = dlcs.length
+            ? `<span title="Incluye DLC: ${esc(dlcs.join(', '))}" class="inline-flex items-center gap-1 rounded-[4px] border border-gold/40 bg-gold/12 px-1.5 py-0.5 text-[10.5px] font-bold text-gold">${ico('ph:sparkle-duotone', 'ico-xs')} ${dlcs.length > 1 ? `+${dlcs.length} DLC` : '+ DLC'}</span>`
+            : '';
+          const statusPillHtml = isDropped
+            ? `<span class="inline-flex items-center gap-1 rounded-[4px] border border-rose-400/40 bg-rose-500/15 px-1.5 py-0.5 text-[10.5px] font-bold text-rose-300">${ico('ph:prohibit-duotone', 'ico-xs')} Abandonado</span>`
+            : `<span class="inline-flex items-center gap-1 rounded-[4px] border border-mint/35 bg-mint/15 px-1.5 py-0.5 text-[10.5px] font-bold text-mint-bright">${ico('ph:check-circle-fill', 'ico-xs')} Finalizado</span>`;
 
-            const delayMs = Math.min(idx * 20, 240);
+          const tagsHtml = activeTab === 'completed'
+            ? `
+              ${statusPillHtml}
+              ${dlcBadgeHtml}
+              ${!personal ? `<span title="Recomendado por @${esc(it.recommendedBy)}" class="inline-flex max-w-full items-center gap-1 truncate rounded-[4px] border px-1.5 py-0.5 text-[10.5px] font-bold tp-${esc(tier)}">${ico(TIER_ICONS[tier] || 'ph:user-circle-duotone', 'ico-xs')} @${esc(it.recommendedBy)}</span>` : ''}
+            `
+            : `
+              ${!personal ? `<span class="inline-flex max-w-full items-center gap-1 truncate rounded-[4px] border px-1.5 py-0.5 text-[10.5px] font-bold tp-${esc(tier)}">${ico(TIER_ICONS[tier] || 'ph:user-circle-duotone', 'ico-xs')} ${esc(tierShort)}</span>` : ''}
+            `;
+
+          const delayMs = Math.min(idx * 20, 240);
+          return `
+            <article class="poster-card anim-card group flex cursor-pointer flex-col outline-none ${tier ? `tier-${esc(tier)}` : ''} ${isDropped ? 'is-dropped' : ''} ${isTen ? 'is-ten' : ''}" data-open-id="${esc(it.id)}" tabindex="0" style="animation-delay:${delayMs}ms">
+              <div class="poster-frame relative aspect-[3/4] overflow-hidden rounded-lg border border-white/12 bg-surface shadow-lg">
+                <img class="poster-img block h-full w-full object-cover transition duration-300 group-hover:scale-[1.035]" src="${esc(cover)}" alt="${esc(it.name)}" loading="lazy" data-fb="${esc(fb)}" onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';}else{this.onerror=null;this.src='${FALLBACK_SVG}';}">
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/80"></div>
+                ${scoreOverlayHtml}
+                ${topRightBadge ? `<div class="pointer-events-none absolute inset-x-2 top-2 z-10 flex justify-end">${topRightBadge}</div>` : ''}
+                ${(bottomLeft || bottomRight) ? `<div class="absolute inset-x-2 bottom-2 z-10 flex items-end justify-between gap-1.5">${bottomLeft}${bottomRight}</div>` : ''}
+              </div>
+              <div class="flex flex-1 flex-col gap-1 px-0.5 pt-2.5">
+                <h2 class="poster-title line-clamp-2 font-display text-[14px] font-bold leading-snug text-slate-100 transition group-hover:text-mint-bright sm:text-[14.5px]" title="${esc(it.name)}">${esc(it.name)}</h2>
+                <div class="truncate text-[11.5px] text-slate-400">${esc(devYear || it.releaseHuman || 'Videojuego')}</div>
+                <div class="mt-auto flex flex-wrap items-center gap-1.5 pt-1.5">${tagsHtml}</div>
+              </div>
+            </article>
+          `;
+        };
+
+        const gridEl = $('posterGrid');
+        const isTimeline = activeTab === 'completed' && viewMode === 'timeline';
+        gridEl.className = isTimeline
+          ? 'space-y-9'
+          : 'grid grid-cols-2 gap-x-3.5 gap-y-5 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-6 lg:grid-cols-4 xl:grid-cols-5 xl:gap-x-5 xl:gap-y-7';
+
+        if (!list.length) {
+          if (otherMatches.length > 0) {
+            gridEl.innerHTML = `
+              <div class="col-span-full aionios-frame rounded-lg border border-gold/35 bg-surface/85 p-6">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="space-y-1">
+                    <div class="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-wider text-gold">
+                      ${ico('ph:sparkle-duotone', 'ico-sm')} Encontrado en ${otherTabLabel}
+                    </div>
+                    <h3 class="font-display text-base font-bold text-white">No está en esta pestaña, pero sí existe en ${otherTabLabel}</h3>
+                    <p class="text-xs text-slate-400">Haz clic en cualquier juego para abrir su ficha${otherTabKey === 'completed' ? ' y serie de YouTube' : ''}, o cambia directamente de pestaña.</p>
+                  </div>
+                  <button type="button" data-jump-other-tab="${otherTabKey}" class="cursor-pointer rounded-md border border-gold/50 bg-gold/15 px-3.5 py-2 font-display text-xs font-bold uppercase tracking-wider text-gold transition hover:bg-gold/25">
+                    Ir a ${otherTabLabel} (${otherMatches.length}) →
+                  </button>
+                </div>
+                <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  ${otherMatches.slice(0, 6).map((m) => `
+                    <div data-open-id="${esc(m.id)}" class="group flex cursor-pointer items-center gap-3 rounded-md border border-white/10 bg-ink/70 p-2.5 transition hover:border-mint/60 hover:bg-elevated">
+                      <img src="${esc(m.coverUrl || FALLBACK_SVG)}" alt="${esc(m.name)}" class="aspect-[3/4] w-12 shrink-0 rounded-[4px] border border-white/10 object-cover">
+                      <div class="min-w-0 flex-1">
+                        <div class="truncate font-display text-sm font-bold text-white group-hover:text-mint-bright">${esc(m.name)}</div>
+                        <div class="mt-1 flex flex-wrap items-center gap-1.5">
+                          <span class="rounded-[3px] border px-1.5 py-0.5 text-[10.5px] font-bold ${m.status === 'completed' ? 'border-mint/35 bg-mint/15 text-mint-bright' : (m.status === 'dropped' ? 'border-rose-400/40 bg-rose-500/15 text-rose-300' : 'border-gold/35 bg-gold/10 text-gold')}">
+                            ${m.status === 'completed' ? 'Finalizado' : (m.status === 'dropped' ? 'Abandonado' : (m.status === 'playing' ? 'Jugando' : 'En Backlog'))}
+                          </span>
+                          ${m.youtubeUrl && m.status === 'completed' ? '<span class="rounded-[3px] bg-red-600/90 px-1.5 py-0.5 text-[10px] font-bold text-white">YouTube</span>' : ''}
+                        </div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          } else {
+            const emptyTitle = q ? 'Sin resultados para tu búsqueda' : (activeTab === 'completed' ? 'Todavía no hay juegos aquí' : 'No hay juegos pendientes en el backlog');
+            const emptySub = q
+              ? 'Prueba con otro nombre o limpia el buscador para ver todo el catálogo.'
+              : (activeTab === 'completed'
+                ? 'A medida que se finalicen juegos en stream aparecerán en esta galería.'
+                : '¡Canjea la recompensa Recomendar Juego en Twitch para proponer el próximo!');
+            gridEl.innerHTML = `
+              <div class="col-span-full rounded-lg border border-dashed border-mint/25 bg-surface/60 px-6 py-16 text-center">
+                <div class="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-md border border-mint/25 bg-mint/10 text-mint">${ico(activeTab === 'completed' ? 'ph:trophy-duotone' : 'ph:game-controller-duotone')}</div>
+                <h3 class="font-display text-base font-bold text-white">${emptyTitle}</h3>
+                <p class="mt-1 text-sm text-slate-400">${emptySub}</p>
+              </div>
+            `;
+          }
+        } else if (isTimeline) {
+          const groups = new Map();
+          list.forEach((it) => {
+            const yr = it.completedAt && /^\d{4}/.test(String(new Date(it.completedAt).getFullYear()))
+              ? String(new Date(it.completedAt).getFullYear())
+              : 'Sin fecha';
+            if (!groups.has(yr)) groups.set(yr, []);
+            groups.get(yr).push(it);
+          });
+          const sortedYears = [...groups.keys()].sort((a, b) => {
+            if (a === 'Sin fecha') return 1;
+            if (b === 'Sin fecha') return -1;
+            return Number(b) - Number(a);
+          });
+          gridEl.innerHTML = sortedYears.map((yr) => {
+            const gItems = groups.get(yr);
+            const gHours = gItems.reduce((acc, x) => acc + (Number(x.estimatedHours) || 0), 0);
             return `
-              <article class="poster-card anim-card group flex cursor-pointer flex-col outline-none ${tier ? `tier-${esc(tier)}` : ''} ${isDropped ? 'is-dropped' : ''} ${isTen ? 'is-ten' : ''}" data-open-id="${esc(it.id)}" tabindex="0" style="animation-delay:${delayMs}ms">
-                <div class="poster-frame relative aspect-[3/4] overflow-hidden rounded-lg border border-white/12 bg-surface shadow-lg">
-                  <img class="poster-img block h-full w-full object-cover transition duration-300 group-hover:scale-[1.035]" src="${esc(cover)}" alt="${esc(it.name)}" loading="lazy" data-fb="${esc(fb)}" onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';}else{this.onerror=null;this.src='${FALLBACK_SVG}';}">
-                  <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/80"></div>
-                  ${scoreOverlayHtml}
-                  ${topRightBadge ? `<div class="pointer-events-none absolute inset-x-2 top-2 z-10 flex justify-end">${topRightBadge}</div>` : ''}
-                  ${(bottomLeft || bottomRight) ? `<div class="absolute inset-x-2 bottom-2 z-10 flex items-end justify-between gap-1.5">${bottomLeft}${bottomRight}</div>` : ''}
+              <section class="space-y-4">
+                <div class="flex items-center gap-3">
+                  <div class="inline-flex items-center gap-2 rounded-[5px] border border-gold/40 bg-gold/10 px-3 py-1 font-display text-sm font-bold uppercase tracking-wider text-gold">
+                    <span class="h-1.5 w-1.5 rotate-45 bg-gold"></span>
+                    <span>${esc(yr)}</span>
+                  </div>
+                  <span class="font-display text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    ${gItems.length} ${gItems.length === 1 ? 'juego' : 'juegos'}${gHours > 0 ? ` · ~${gHours.toLocaleString('es-CL')} h` : ''}
+                  </span>
+                  <div class="h-px flex-1 bg-gradient-to-r from-mint/30 via-white/10 to-transparent"></div>
                 </div>
-                <div class="flex flex-1 flex-col gap-1 px-0.5 pt-2.5">
-                  <h2 class="poster-title line-clamp-2 font-display text-[14px] font-bold leading-snug text-slate-100 transition group-hover:text-mint-bright sm:text-[14.5px]" title="${esc(it.name)}">${esc(it.name)}</h2>
-                  <div class="truncate text-[11.5px] text-slate-400">${esc(devYear || it.releaseHuman || 'Videojuego')}</div>
-                  <div class="mt-auto flex flex-wrap items-center gap-1.5 pt-1.5">${tagsHtml}</div>
+                <div class="grid grid-cols-2 gap-x-3.5 gap-y-5 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-6 lg:grid-cols-4 xl:grid-cols-5 xl:gap-x-5 xl:gap-y-7">
+                  ${gItems.map((it, idx) => renderPosterCard(it, idx)).join('')}
                 </div>
-              </article>
+              </section>
             `;
           }).join('');
+        } else {
+          gridEl.innerHTML = list.map((it, idx) => renderPosterCard(it, idx)).join('');
         }
 
         $('footerMeta').innerHTML = data.updatedAt
@@ -989,8 +1504,50 @@
           : `${ico('ph:game-controller-duotone', 'ico-sm')} Catálogo interactivo de ${esc(ch)}`;
       }
 
-      // Event delegation: open modal, switch tabs, KPI quick jump, subfilter pills
+      // Event delegation: open modal, switch tabs, KPI quick jump, subfilter pills, share, stats actions
       document.body.addEventListener('click', (e) => {
+        const copyBtn = e.target.closest('[data-copy-game]');
+        if (copyBtn) {
+          const url = buildShareUrl({ gameId: copyBtn.dataset.copyGame });
+          copyText(url, '✓ Enlace directo del juego copiado');
+          return;
+        }
+        const jumpOther = e.target.closest('[data-jump-other-tab]');
+        if (jumpOther) {
+          setTab(jumpOther.dataset.jumpOtherTab, 'all');
+          return;
+        }
+        const viewBtn = e.target.closest('[data-view-mode]');
+        if (viewBtn) {
+          viewMode = viewBtn.dataset.viewMode === 'timeline' ? 'timeline' : 'grid';
+          render();
+          syncBrowserUrl();
+          return;
+        }
+        const stTens = e.target.closest('[data-stats-tens]');
+        if (stTens) {
+          closeStatsModal();
+          $('qSearch').value = '';
+          setTab('completed', 'tens');
+          $('mainTabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        const stTime = e.target.closest('[data-stats-timeline]');
+        if (stTime) {
+          closeStatsModal();
+          viewMode = 'timeline';
+          setTab('completed', 'all');
+          $('mainTabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        const stStudio = e.target.closest('[data-stats-studio]');
+        if (stStudio) {
+          closeStatsModal();
+          $('qSearch').value = stStudio.dataset.statsStudio || '';
+          setTab('completed', 'all');
+          $('mainTabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
         const tabBtn = e.target.closest('[data-tab]');
         if (tabBtn) {
           if (tabBtn.dataset.tab !== activeTab) setTab(tabBtn.dataset.tab, 'all');
@@ -1006,6 +1563,7 @@
         if (subBtn) {
           activeSubFilter = subBtn.dataset.subfilter;
           render();
+          syncBrowserUrl();
           return;
         }
         const card = e.target.closest('[data-open-id]');
@@ -1014,7 +1572,27 @@
         if (found) openDetailModal(found, false);
       });
 
-      document.body.addEventListener('keydown', (e) => {
+      let suppressSlashUntil = 0;
+      $('qSearch').addEventListener('beforeinput', (e) => {
+        if (Date.now() < suppressSlashUntil && e.data === '/') {
+          e.preventDefault();
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        const tag = (document.activeElement?.tagName || '').toLowerCase();
+        const typing = tag === 'input' || tag === 'textarea' || document.activeElement?.isContentEditable;
+        if ((e.key === '/' || (e.code === 'Slash' && !e.shiftKey)) && !e.ctrlKey && !e.metaKey && !e.altKey && !typing && $('detailModal').hidden && $('statsModal').hidden) {
+          e.preventDefault();
+          e.stopPropagation();
+          suppressSlashUntil = Date.now() + 250;
+          const inp = $('qSearch');
+          if (inp) {
+            inp.focus();
+            inp.select();
+          }
+          return;
+        }
         if (e.key === 'Enter') {
           const card = document.activeElement?.closest?.('[data-open-id]');
           if (card) {
@@ -1023,9 +1601,28 @@
           }
         } else if (e.key === 'Escape') {
           closeModal();
+          closeStatsModal();
           closeSortMenu();
         }
+      }, true);
+
+      $('btnToggleGuide')?.addEventListener('click', () => {
+        const steps = $('howToRecommendSteps');
+        const btn = $('btnToggleGuide');
+        const caret = $('guideCaret');
+        const nextOpen = steps.hidden;
+        steps.hidden = !nextOpen;
+        btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        if (caret) caret.style.transform = nextOpen ? 'rotate(180deg)' : '';
       });
+
+      $('btnShareView')?.addEventListener('click', () => {
+        copyText(buildShareUrl(), '✓ Enlace de esta vista copiado');
+      });
+
+      $('btnOpenStats')?.addEventListener('click', openStatsModal);
+      $('btnCloseStats')?.addEventListener('click', closeStatsModal);
+      $('statsModal')?.addEventListener('click', (e) => { if (e.target === $('statsModal')) closeStatsModal(); });
 
       $('btnSortMenu').addEventListener('click', (e) => {
         e.stopPropagation();
