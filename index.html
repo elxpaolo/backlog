@@ -314,8 +314,12 @@
         <span class="hidden font-display text-xs font-semibold uppercase tracking-[0.14em] text-slate-400 sm:inline">Catálogo &amp; Backlog</span>
       </a>
 
-      <!-- Right Social + Stats Actions -->
+      <!-- Right Ecosystem + Social + Stats Actions -->
       <div class="flex items-center gap-1.5 sm:gap-2">
+        <a href="https://blog.elxpaolo.cl/" target="_blank" rel="noopener" title="Blog y Video-Reseñas de ELXPAOLO" aria-label="Blog" class="inline-flex items-center gap-1.5 rounded-md border border-white/12 bg-slatebrand/60 px-2.5 py-1.5 font-display text-xs font-semibold uppercase tracking-wider text-slate-200 transition hover:-translate-y-0.5 hover:border-mint/55 hover:text-mint-bright sm:px-3">
+          <span class="iconify ico ico-sm text-mint" data-icon="ph:article-duotone"></span>
+          <span class="hidden sm:inline">Blog</span>
+        </a>
         <button id="btnOpenStats" type="button" title="Estadísticas EXP del canal" aria-label="Estadísticas EXP" class="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-mint/35 bg-mint/10 px-2.5 py-1.5 font-display text-xs font-bold uppercase tracking-wider text-mint-bright transition hover:-translate-y-0.5 hover:border-gold/70 hover:bg-mint/20 sm:px-3">
           <span class="iconify ico ico-sm text-gold" data-icon="ph:chart-bar-duotone"></span>
           <span class="hidden sm:inline">Stats EXP</span>
@@ -335,13 +339,13 @@
   <!-- MAIN CONTENT -->
   <div id="top" class="mx-auto max-w-7xl px-4 pb-20 pt-6 sm:px-6 sm:pt-8">
 
-    <!-- CINEMATIC AIONIOS HERO CARD -->
-    <section class="aionios-frame mb-7 rounded-lg border border-mint/20 bg-surface/90 shadow-2xl">
-      <div class="relative overflow-hidden rounded-[7px]">
-        <div id="heroAmbientBg" class="pointer-events-none absolute inset-0 scale-110 bg-cover bg-center opacity-20 blur-2xl saturate-150 transition-all duration-700"></div>
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/96 via-ink/86 to-ink/64"></div>
+    <!-- CINEMATIC AIONIOS HERO CARD (Unified Glassmorphism with blog.elxpaolo.cl) -->
+    <section class="aionios-frame mb-7 rounded-2xl border border-mint/20 bg-surface/85 shadow-2xl backdrop-blur-md">
+      <div class="relative overflow-hidden rounded-[15px]">
+        <div id="heroAmbientBg" class="pointer-events-none absolute inset-0 scale-110 bg-cover bg-center opacity-22 blur-2xl saturate-150 transition-all duration-700"></div>
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/92 via-ink/82 to-ink/60"></div>
         <!-- Subtle top Aionios hairline -->
-        <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-mint/40 via-gold/45 to-transparent"></div>
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-mint/50 via-gold/55 to-transparent"></div>
 
         <div class="relative z-10 grid items-center gap-6 p-5 sm:p-7 lg:grid-cols-[1fr_auto]">
           <!-- Left: Channel Title + Interactive KPI Tiles -->
@@ -475,21 +479,21 @@
     <!-- POSTER GRID (Responsive 2 → 3 → 4 → 5 columns) -->
     <main id="posterGrid" class="grid grid-cols-2 gap-x-3.5 gap-y-5 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-6 lg:grid-cols-4 xl:grid-cols-5 xl:gap-x-5 xl:gap-y-7"></main>
 
-    <!-- FOOTER -->
-    <footer class="mt-14 flex flex-wrap items-center justify-between gap-3 border-t border-mint/15 pt-5 text-xs text-slate-500">
+    <!-- MINIMAL AIONIOS FOOTER (Unified with elxpaolo.cl & blog.elxpaolo.cl) -->
+    <footer class="mt-14 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-5 text-xs text-slate-400 sm:flex-row">
       <div class="inline-flex items-center gap-2.5">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="h-5 w-5 shrink-0 opacity-80" aria-hidden="true">
-          <path d="M 40 23 L 60 11 L 80 23 L 60 18 Z" fill="#F2D388"/>
-          <path d="M 40 97 L 60 109 L 80 97 L 60 102 Z" fill="#F2D388"/>
-          <path d="M 14 32 L 35 32 L 39 41 L 17 41 L 17 55.5 L 38 55.5 L 42.5 60 L 38 64.5 L 17 64.5 L 17 79 L 39 79 L 35 88 L 14 88 L 8 82 L 8 38 Z" fill="#E0F8C7"/>
-          <path d="M 42 32 L 53 32 L 60 47.7 L 67 32 L 78 32 L 65.5 60 L 78 88 L 67 88 L 60 72.3 L 53 88 L 42 88 L 54.5 60 Z" fill="#B7D894"/>
-          <path fill-rule="evenodd" d="M 84 32 L 106 32 L 112 38 L 112 58.5 L 106 64.5 L 93 64.5 L 93 88 L 84 88 Z M 93 41 L 100 41 L 103 44 L 103 52.5 L 100 55.5 L 93 55.5 Z" fill="#E0F8C7"/>
-        </svg>
-        <span id="footerMeta" class="inline-flex items-center gap-1.5">
+        <span class="h-1.5 w-1.5 rotate-45 bg-gold"></span>
+        <span class="font-display font-semibold uppercase tracking-wider text-slate-300">ELXPAOLO</span>
+        <span class="text-slate-600">·</span>
+        <span id="footerMeta" class="inline-flex items-center gap-1.5 text-slate-400">
           <span class="iconify ico ico-sm" data-icon="ph:clock-duotone"></span> Cargando catálogo...
         </span>
       </div>
-      <span>Recarga la página (F5) para ver las últimas novedades del stream</span>
+      <div class="flex flex-wrap items-center gap-4 font-display uppercase tracking-wider">
+        <a href="https://elxpaolo.cl/" target="_blank" rel="noopener" class="transition hover:text-mint-bright">Redes</a>
+        <a href="https://blog.elxpaolo.cl/" target="_blank" rel="noopener" class="transition hover:text-mint-bright">Blog</a>
+        <a href="https://discord.gg/wrTtKHu" target="_blank" rel="noopener" class="transition hover:text-mint-bright">Discord</a>
+      </div>
     </footer>
   </div>
 
