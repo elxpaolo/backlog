@@ -26,9 +26,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- Tailwind CSS v4 Browser Play CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <!-- Iconify (Phosphor Duotone + Simple Icons) & Confetti -->
+  <!-- Iconify (Phosphor Duotone + Simple Icons) -->
   <script src="https://cdn.jsdelivr.net/npm/@iconify/iconify@3.1.1/dist/iconify.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
 
   <!-- Pure CSS overrides (outside Tailwind Play compiler for guaranteed specificity) -->
   <style>
@@ -315,15 +314,11 @@
         <span class="hidden font-display text-xs font-semibold uppercase tracking-[0.14em] text-slate-400 sm:inline">Catálogo &amp; Backlog</span>
       </a>
 
-      <!-- Right Social + Stats + Surprise Actions -->
+      <!-- Right Social + Stats Actions -->
       <div class="flex items-center gap-1.5 sm:gap-2">
         <button id="btnOpenStats" type="button" title="Estadísticas EXP del canal" aria-label="Estadísticas EXP" class="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-mint/35 bg-mint/10 px-2.5 py-1.5 font-display text-xs font-bold uppercase tracking-wider text-mint-bright transition hover:-translate-y-0.5 hover:border-gold/70 hover:bg-mint/20 sm:px-3">
           <span class="iconify ico ico-sm text-gold" data-icon="ph:chart-bar-duotone"></span>
           <span class="hidden sm:inline">Stats EXP</span>
-        </button>
-        <button id="btnSurprise" type="button" hidden title="Elegir un juego al azar del backlog" aria-label="Juego al azar" class="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-gold/45 bg-gold/10 px-2.5 py-1.5 font-display text-xs font-bold uppercase tracking-wider text-gold transition hover:-translate-y-0.5 hover:border-gold hover:bg-gold/20 sm:px-3">
-          <span class="iconify ico ico-sm" data-icon="ph:dice-five-duotone"></span>
-          <span class="hidden sm:inline">Al azar</span>
         </button>
         <a href="https://twitch.tv/elXpaolo" target="_blank" rel="noopener" title="Twitch de ELXPAOLO" aria-label="Twitch" class="inline-flex items-center gap-1.5 rounded-md border border-white/12 bg-slatebrand/70 px-2.5 py-1.5 font-display text-xs font-semibold uppercase tracking-wider text-slate-200 transition hover:-translate-y-0.5 hover:border-twitch/60 hover:bg-twitch/15 hover:text-white sm:px-3">
           <span class="iconify ico ico-sm text-twitch" data-icon="simple-icons:twitch"></span>
@@ -402,10 +397,6 @@
             <span>Por año</span>
           </button>
         </div>
-        <button id="btnShareView" type="button" title="Copiar enlace directo a esta vista" class="inline-flex cursor-pointer items-center gap-1 rounded-[5px] border border-white/10 bg-white/[0.03] px-2 py-1 text-[11px] font-medium text-slate-400 transition hover:border-mint/50 hover:text-mint-bright">
-          <span class="iconify ico ico-xs" data-icon="ph:link-simple-bold"></span>
-          <span class="hidden sm:inline">Compartir</span>
-        </button>
       </div>
     </div>
 
@@ -549,9 +540,6 @@
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
-  <div id="siteToast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 left-1/2 z-[120] -translate-x-1/2 translate-y-4 rounded-md border border-mint/45 bg-[#101622]/96 px-4 py-2.5 font-display text-xs font-bold tracking-wide text-mint-bright opacity-0 shadow-2xl backdrop-blur-md transition duration-200"></div>
-
   <script>
     (() => {
       'use strict';
@@ -582,24 +570,10 @@
       let activeSubFilter = 'all'; // contextual chip filter
       let viewMode = 'grid';      // 'grid' | 'timeline' (only on completed tab)
       let activeModalItemId = null;
-      let toastTimer = null;
 
       const $ = (id) => document.getElementById(id);
       const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       const ico = (name, cls = '') => `<span class="iconify ico ${cls}" data-icon="${esc(name)}"></span>`;
-
-      function showToast(msg) {
-        const el = $('siteToast');
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.remove('opacity-0', 'translate-y-4');
-        el.classList.add('opacity-100', 'translate-y-0');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          el.classList.add('opacity-0', 'translate-y-4');
-          el.classList.remove('opacity-100', 'translate-y-0');
-        }, 2300);
-      }
 
       function buildShareUrl({ gameId = '', tab = activeTab, filtro = activeSubFilter } = {}) {
         const u = new URL(window.location.href);
@@ -627,23 +601,6 @@
         } catch {}
       }
 
-      async function copyText(str, okMsg) {
-        try {
-          await navigator.clipboard.writeText(str);
-          showToast(okMsg || '✓ Link copiado');
-        } catch {
-          const ta = document.createElement('textarea');
-          ta.value = str;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); } catch {}
-          document.body.removeChild(ta);
-          showToast(okMsg || '✓ Link copiado');
-        }
-      }
-
       function matchesSearchQuery(it, q) {
         if (!q) return true;
         const hay = `${it.name} ${(it.developers || []).join(' ')} ${it.playedPlatform || ''} ${it.recommendedBy || ''} ${(it.completedDlcs || []).join(' ')} ${(it.supporters || []).map((s) => s.username).join(' ')}`.toLowerCase();
@@ -663,16 +620,6 @@
         try {
           return new Date(iso).toLocaleDateString('es-CL', { day: '2-digit', month: 'short', year: 'numeric' });
         } catch { return iso; }
-      }
-
-      function fireConfetti() {
-        if (typeof window.confetti !== 'function') return;
-        window.confetti({
-          particleCount: 55,
-          spread: 66,
-          origin: { y: 0.62 },
-          colors: ['#b7d894', '#e0f8c7', '#f6d57a', '#a970ff', '#66c0f4']
-        });
       }
 
       const SORT_PRESETS = {
@@ -800,7 +747,7 @@
         syncSortOptions();
         render();
         if (deepGame) {
-          openDetailModal(deepGame, false);
+          openDetailModal(deepGame);
         }
       }
 
@@ -812,7 +759,7 @@
         syncBrowserUrl();
       }
 
-      function openDetailModal(it, celebrate = false) {
+      function openDetailModal(it) {
         if (!it) return;
         const personal = isPersonalItem(it);
         const tier = personal ? '' : (it.recommenderTier || 'viewer');
@@ -893,13 +840,7 @@
                 <span class="inline-flex items-center gap-1">${ico('ph:calendar-blank-duotone', 'ico-xs text-slate-400')} <strong class="font-semibold text-white">${esc(it.releaseHuman || 'Sin fecha')}</strong>${it.estimatedHours ? ` · ~${it.estimatedHours} h` : ''}</span>
                 ${platDisplay ? `<span class="inline-flex items-center gap-1">${ico('ph:game-controller-duotone', 'ico-xs text-mint')} <strong class="font-semibold text-white">${esc(platDisplay)}</strong></span>` : ''}
               </div>
-              <div class="mt-3.5 flex flex-wrap items-center gap-2">
-                ${ytCta}
-                <button type="button" data-copy-game="${esc(it.id)}" class="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-white/15 bg-white/[0.04] px-3 py-2 font-display text-xs font-bold uppercase tracking-wider text-slate-200 transition hover:border-mint/60 hover:bg-mint/10 hover:text-mint-bright">
-                  ${ico('ph:link-simple-bold', 'ico-xs')}
-                  <span>Copiar link</span>
-                </button>
-              </div>
+              ${ytCta ? `<div class="mt-3.5">${ytCta}</div>` : ''}
             </div>
           </div>
 
@@ -913,7 +854,6 @@
         $('detailModal').hidden = false;
         document.body.style.overflow = 'hidden';
         syncBrowserUrl();
-        if (celebrate) fireConfetti();
       }
 
       function closeModal() {
@@ -1181,7 +1121,6 @@
         // Sync tab counters & active tab visuals
         document.querySelectorAll('[data-tab-cnt="community"]').forEach((el) => { el.textContent = String(communityItems.length); });
         document.querySelectorAll('[data-tab-cnt="completed"]').forEach((el) => { el.textContent = String(playedHistoryItems.length); });
-        $('btnSurprise').hidden = approvedOnly.length === 0;
 
         document.querySelectorAll('.main-tab-btn').forEach((btn) => {
           const isAct = btn.dataset.tab === activeTab;
@@ -1507,14 +1446,8 @@
           : `${ico('ph:game-controller-duotone', 'ico-sm')} Catálogo interactivo de ${esc(ch)}`;
       }
 
-      // Event delegation: open modal, switch tabs, KPI quick jump, subfilter pills, share, stats actions
+      // Event delegation: open modal, switch tabs, KPI quick jump, subfilter pills, stats actions
       document.body.addEventListener('click', (e) => {
-        const copyBtn = e.target.closest('[data-copy-game]');
-        if (copyBtn) {
-          const url = buildShareUrl({ gameId: copyBtn.dataset.copyGame });
-          copyText(url, '✓ Enlace directo del juego copiado');
-          return;
-        }
         const jumpOther = e.target.closest('[data-jump-other-tab]');
         if (jumpOther) {
           setTab(jumpOther.dataset.jumpOtherTab, 'all');
@@ -1572,7 +1505,7 @@
         const card = e.target.closest('[data-open-id]');
         if (!card || e.target.closest('a')) return;
         const found = (data.items || []).find((x) => x.id === card.dataset.openId);
-        if (found) openDetailModal(found, false);
+        if (found) openDetailModal(found);
       });
 
       let suppressSlashUntil = 0;
@@ -1600,7 +1533,7 @@
           const card = document.activeElement?.closest?.('[data-open-id]');
           if (card) {
             const found = (data.items || []).find((x) => x.id === card.dataset.openId);
-            if (found) openDetailModal(found, false);
+            if (found) openDetailModal(found);
           }
         } else if (e.key === 'Escape') {
           closeModal();
@@ -1617,10 +1550,6 @@
         steps.hidden = !nextOpen;
         btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
         if (caret) caret.style.transform = nextOpen ? 'rotate(180deg)' : '';
-      });
-
-      $('btnShareView')?.addEventListener('click', () => {
-        copyText(buildShareUrl(), '✓ Enlace de esta vista copiado');
       });
 
       $('btnOpenStats')?.addEventListener('click', openStatsModal);
@@ -1647,13 +1576,6 @@
 
       document.addEventListener('click', (e) => {
         if (!e.target.closest('#sortDropdown')) closeSortMenu();
-      });
-
-      $('btnSurprise').addEventListener('click', () => {
-        const pool = (data.items || []).filter((x) => x.status === 'approved');
-        if (!pool.length) return;
-        const pick = pool[Math.floor(Math.random() * pool.length)];
-        openDetailModal(pick, true);
       });
 
       $('qSearch').addEventListener('input', render);
