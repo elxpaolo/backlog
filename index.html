@@ -651,10 +651,10 @@
 
       const SORT_PRESETS = {
         completed: [
-          { value: 'az', label: 'Orden: A → Z' },
           { value: 'recent', label: 'Orden: Recién finalizados' },
           { value: 'rating', label: 'Orden: Mejor nota' },
-          { value: 'short', label: 'Orden: Más cortos' }
+          { value: 'short', label: 'Orden: Más cortos' },
+          { value: 'az', label: 'Orden: A → Z' }
         ],
         community: [
           { value: 'az', label: 'Orden: A → Z' },
@@ -674,11 +674,11 @@
         if (caret) caret.style.transform = '';
       }
 
-      function syncSortOptions() {
+      function syncSortOptions(resetToDefault = false) {
         const hiddenInput = $('fSort');
         const opts = activeTab === 'completed' ? SORT_PRESETS.completed : SORT_PRESETS.community;
         const prev = hiddenInput.value;
-        const current = opts.find((o) => o.value === prev) || opts[0];
+        const current = resetToDefault ? opts[0] : (opts.find((o) => o.value === prev) || opts[0]);
         hiddenInput.value = current.value;
         $('sortBtnLabel').textContent = current.label;
 
@@ -771,7 +771,7 @@
           }
         }
         if (qFiltro) activeSubFilter = qFiltro;
-        syncSortOptions();
+        syncSortOptions(true);
         render();
         if (deepGame) {
           openDetailModal(deepGame);
@@ -782,7 +782,7 @@
         activeTab = nextTab;
         activeSubFilter = nextSubFilter;
         visibleLimit = PAGE_SIZE;
-        syncSortOptions();
+        syncSortOptions(true);
         render();
         syncBrowserUrl();
       }
