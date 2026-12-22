@@ -513,8 +513,9 @@
         <span class="iconify ico" data-icon="ph:x-bold"></span>
       </button>
       <div id="detailModalScroll" class="max-h-[90vh] overflow-x-hidden overflow-y-auto rounded-[7px]">
-        <div id="modalHero" class="relative h-40 bg-cover bg-center">
-          <div class="absolute inset-0 bg-gradient-to-b from-[#101622]/25 via-[#101622]/65 to-[#101622]"></div>
+        <div id="modalHero" class="relative h-44 overflow-hidden bg-[#0c121e] sm:h-52">
+          <img id="modalHeroImg" alt="" decoding="async" referrerpolicy="no-referrer" class="h-full w-full object-cover object-center opacity-0 transition-opacity duration-300">
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#101622]/10 via-[#101622]/45 to-[#101622]"></div>
         </div>
         <div id="modalBody" class="relative z-10 -mt-20 px-5 pb-6 sm:px-7 sm:pb-7"></div>
       </div>
@@ -766,18 +767,100 @@
         syncBrowserUrl();
       }
 
+      function upgradeIgdbUrl(url, size) {
+        const u = String(url || '').trim();
+        if (!u) return '';
+        if (/images\.igdb\.com\/igdb\/image\/upload\/t_[^/]+\//i.test(u)) {
+          return u.replace(/\/t_[^/]+\//i, `/${size}/`);
+        }
+        return u;
+      }
+
+      function getSharpCoverUrl(it) {
+        if (!it) return FALLBACK_SVG;
+        if (it.coverUrl) return upgradeIgdbUrl(it.coverUrl, 't_cover_big_2x');
+        return it.fallbackCoverUrl || FALLBACK_SVG;
+      }
+
+      function getCoverFallbackUrl(it, primary) {
+        if (it?.coverUrl && it.coverUrl !== primary) return it.coverUrl;
+        if (it?.fallbackCoverUrl && it.fallbackCoverUrl !== primary) return it.fallbackCoverUrl;
+        return FALLBACK_SVG;
+      }
+
+      function getModalBannerCandidates(it) {
+        const list = [];
+        const pushUnique = (u) => {
+          const s = String(u || '').trim();
+          if (s && !list.includes(s)) list.push(s);
+        };
+        if (it?.bannerUrl) pushUnique(it.bannerUrl);
+        if (it?.artworkUrl) pushUnique(it.artworkUrl);
+        const steamMatch = String(it?.steamUrl || '').match(/\/app\/(\d+)/i);
+        if (steamMatch && steamMatch[1]) {
+          const appId = steamMatch[1];
+          pushUnique(`https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${appId}/library_hero.jpg`);
+          pushUnique(`https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${appId}/page_bg_generated_v6b.jpg`);
+        }
+        if (it?.coverUrl) {
+          pushUnique(upgradeIgdbUrl(it.coverUrl, 't_1080p'));
+          pushUnique(upgradeIgdbUrl(it.coverUrl, 't_cover_big_2x'));
+          pushUnique(it.coverUrl);
+        }
+        if (it?.fallbackCoverUrl) pushUnique(it.fallbackCoverUrl);
+        return list;
+      }
+
+      let modalHeroToken = 0;
+      function loadModalHeroBanner(it) {
+        const img = $('modalHeroImg');
+        if (!img) return;
+        const reqToken = ++modalHeroToken;
+        const candidates = getModalBannerCandidates(it);
+        img.classList.remove('opacity-100');
+        img.classList.add('opacity-0');
+        img.alt = it?.name ? `Banner de ${it.name}` : '';
+        if (!candidates.length) {
+          img.removeAttribute('src');
+          return;
+        }
+        let idx = 0;
+        const tryNext = () => {
+          if (reqToken !== modalHeroToken) return;
+          if (idx >= candidates.length) {
+            img.removeAttribute('src');
+            return;
+          }
+          img.src = candidates[idx++];
+        };
+        img.onload = () => {
+          if (reqToken !== modalHeroToken) return;
+          if ((img.naturalWidth || 0) < 120 || (img.naturalHeight || 0) < 80) {
+            tryNext();
+            return;
+          }
+          const isLandscape = img.naturalWidth >= img.naturalHeight;
+          img.style.objectPosition = isLandscape ? '50% 50%' : '50% 22%';
+          img.classList.remove('opacity-0');
+          img.classList.add('opacity-100');
+        };
+        img.onerror = tryNext;
+        tryNext();
+      }
+
       function openDetailModal(it) {
         if (!it) return;
         const personal = isPersonalItem(it);
         const tier = personal ? '' : (it.recommenderTier || 'viewer');
         const tierText = personal ? '' : (it.recommenderBadge ? `${it.recommenderBadge} · @${it.recommendedBy}` : `@${it.recommendedBy}`);
-        const cover = it.coverUrl || it.fallbackCoverUrl || FALLBACK_SVG;
+        const cover = getSharpCoverUrl(it);
+        const coverFb = getCoverFallbackUrl(it, cover);
         const platDisplay = getDisplayPlatforms(it);
         const scoreVal = it.streamerRating ? Math.round(Number(it.streamerRating) * 10) / 10 : null;
         const hasReview = Boolean(String(it.streamerReview || '').trim());
         const dlcs = Array.isArray(it.completedDlcs) ? it.completedDlcs.filter(Boolean) : [];
 
-        $('modalHero').style.backgroundImage = it.coverUrl ? `url("${it.coverUrl}")` : 'none';
+        loadModalHeroBanner(it);
 
         const statusBadge = it.status === 'completed'
           ? `<span class="inline-flex items-center gap-1.5 rounded-[5px] border border-mint/40 bg-mint/15 px-2.5 py-1 text-xs font-bold text-mint-bright">${ico('ph:check-circle-fill', 'ico-xs')} Finalizado${it.completedAt ? ` · ${esc(fmtDate(it.completedAt))}` : ''}</span>`
@@ -833,7 +916,7 @@
 
         $('modalBody').innerHTML = `
           <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:gap-5">
-            <img src="${esc(cover)}" alt="${esc(it.name)}" onerror="this.onerror=null;this.src='${FALLBACK_SVG}';" class="aspect-[3/4] w-28 shrink-0 rounded-md border-2 border-mint/25 bg-ink object-cover shadow-2xl sm:w-32">
+            <img src="${esc(cover)}" alt="${esc(it.name)}" data-fb="${esc(coverFb)}" onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';}else{this.onerror=null;this.src='${FALLBACK_SVG}';}" class="aspect-[3/4] w-28 shrink-0 rounded-md border-2 border-mint/25 bg-ink object-cover shadow-2xl sm:w-32">
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-2">
                 ${statusBadge}
@@ -1158,7 +1241,7 @@
         const primaryHero = playingItems[0] || latestCompleted || communityItems[0] || null;
 
         if (primaryHero?.coverUrl) {
-          $('heroAmbientBg').style.backgroundImage = `url("${primaryHero.coverUrl}")`;
+          $('heroAmbientBg').style.backgroundImage = `url("${getSharpCoverUrl(primaryHero)}")`;
         }
 
         const spotSlot = $('heroSpotlightSlot');
@@ -1173,7 +1256,7 @@
             const platInfo = heroItem.playedPlatform ? ` · ${heroItem.playedPlatform}` : '';
             return `
               <div data-open-id="${esc(heroItem.id)}" class="group flex w-full cursor-pointer items-center gap-3.5 rounded-md border ${isLive ? 'border-mint/55 bg-ink/88 shadow-[0_0_24px_rgba(183,216,148,0.16)]' : 'border-gold/25 bg-ink/75'} p-3.5 shadow-xl backdrop-blur-md transition hover:-translate-y-0.5 hover:border-gold/70 lg:w-80">
-                <img src="${esc(heroItem.coverUrl || FALLBACK_SVG)}" alt="${esc(heroItem.name)}" class="aspect-[3/4] w-16 shrink-0 rounded-[5px] border border-white/15 object-cover shadow-md transition group-hover:scale-105">
+                <img src="${esc(getSharpCoverUrl(heroItem))}" alt="${esc(heroItem.name)}" data-fb="${esc(getCoverFallbackUrl(heroItem, getSharpCoverUrl(heroItem)))}" onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';}else{this.onerror=null;this.src='${FALLBACK_SVG}';}" class="aspect-[3/4] w-16 shrink-0 rounded-[5px] border border-white/15 object-cover shadow-md transition group-hover:scale-105">
                 <div class="min-w-0 flex-1">
                   <div class="inline-flex items-center gap-1.5 rounded-[4px] ${isLive ? 'border border-mint/45 bg-mint/15 text-mint-bright' : 'border border-gold/35 bg-gold/10 text-gold'} px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-wider">
                     ${isLive ? '<span class="h-1.5 w-1.5 rotate-45 animate-pulse bg-mint-bright"></span> Jugando actualmente' : `${ico('ph:trophy-duotone', 'ico-xs text-gold')} Último completado`}
@@ -1279,8 +1362,8 @@
           const personal = isPersonalItem(it);
           const tier = personal ? '' : (it.recommenderTier || 'viewer');
           const tierShort = personal ? '' : (it.recommenderBadge ? `${it.recommenderBadge} · @${it.recommendedBy}` : `@${it.recommendedBy}`);
-          const cover = it.coverUrl || it.fallbackCoverUrl || FALLBACK_SVG;
-          const fb = it.fallbackCoverUrl && it.fallbackCoverUrl !== cover ? it.fallbackCoverUrl : FALLBACK_SVG;
+          const cover = getSharpCoverUrl(it);
+          const fb = getCoverFallbackUrl(it, cover);
           const devYear = [
             (it.developers || [])[0] || '',
             it.releaseYear ? String(it.releaseYear) : '',
