@@ -430,10 +430,10 @@
         </div>
 
         <div id="sortDropdown" class="relative sm:w-64 shrink-0">
-          <input id="fSort" type="hidden" value="recent">
+          <input id="fSort" type="hidden" value="az">
           <button id="btnSortMenu" type="button" aria-haspopup="listbox" aria-expanded="false" class="flex w-full cursor-pointer items-center gap-2.5 rounded-md border border-white/12 bg-surface/95 px-3.5 py-2.5 text-sm font-medium text-slate-200 outline-none transition hover:border-mint/50 hover:bg-elevated focus-visible:border-mint/70 focus-visible:ring-2 focus-visible:ring-mint/15">
-            <span class="iconify ico ico-sm text-gold/85" data-icon="ph:sort-descending-duotone"></span>
-            <span id="sortBtnLabel" class="flex-1 truncate text-left whitespace-nowrap">Orden: Recién finalizados</span>
+            <span class="iconify ico ico-sm text-gold/85" data-icon="ph:sort-ascending-duotone"></span>
+            <span id="sortBtnLabel" class="flex-1 truncate text-left whitespace-nowrap">Orden: A → Z</span>
             <span id="sortCaret" class="iconify ico ico-xs text-slate-400 transition-transform duration-150" data-icon="ph:caret-down-bold"></span>
           </button>
           <div id="sortMenuList" role="listbox" hidden class="absolute right-0 top-[calc(100%+6px)] z-40 w-full min-w-[230px] rounded-md border border-mint/30 bg-[#101622]/98 p-1 shadow-[0_18px_40px_rgba(0,0,0,0.72)] backdrop-blur-xl"></div>
@@ -485,6 +485,19 @@
     <div id="crossTabNotice" hidden class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-md border border-gold/35 bg-gold/[0.08] px-4 py-2.5 text-xs text-slate-200"></div>
 
     <main id="posterGrid" class="grid grid-cols-2 gap-x-3.5 gap-y-5 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-6 lg:grid-cols-4 xl:grid-cols-5 xl:gap-x-5 xl:gap-y-7"></main>
+
+    <div id="loadMoreWrap" hidden class="mt-8 flex flex-col items-center justify-center gap-2.5">
+      <div id="loadMoreMeta" class="font-display text-xs font-semibold uppercase tracking-wider text-slate-400"></div>
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <button id="btnLoadMore" type="button" class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-mint/55 bg-mint/15 px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-mint-bright shadow-lg transition hover:-translate-y-0.5 hover:border-gold hover:bg-gold/15 hover:text-gold">
+          <span class="iconify ico ico-sm" data-icon="ph:plus-circle-duotone"></span>
+          <span id="btnLoadMoreLabel">Cargar más</span>
+        </button>
+        <button id="btnShowAll" type="button" class="cursor-pointer rounded-lg border border-white/12 bg-surface/85 px-4 py-2.5 font-display text-xs font-semibold uppercase tracking-wider text-slate-300 transition hover:border-white/30 hover:text-white">
+          Ver todos
+        </button>
+      </div>
+    </div>
 
     <footer class="mt-14 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-5 text-xs text-slate-400 sm:flex-row">
       <div class="inline-flex items-center gap-2.5">
@@ -573,11 +586,17 @@
         sub_t3: 'ph:crown-fill'
       };
 
+      const PAGE_SIZE = 20;
       let data = { channel: 'ELXPAOLO', items: [], stats: {} };
       let activeTab = null;       // 'community' | 'completed'
       let activeSubFilter = 'all'; // contextual chip filter
       let viewMode = 'grid';      // 'grid' | 'timeline' (only on completed tab)
       let activeModalItemId = null;
+      let visibleLimit = PAGE_SIZE;
+      let lastFilteredList = [];
+
+      const cmpAlpha = (a, b) =>
+        String(a?.name || '').localeCompare(String(b?.name || ''), 'es', { sensitivity: 'base', numeric: true });
 
       const $ = (id) => document.getElementById(id);
       const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -632,17 +651,17 @@
 
       const SORT_PRESETS = {
         completed: [
+          { value: 'az', label: 'Orden: A → Z' },
           { value: 'recent', label: 'Orden: Recién finalizados' },
           { value: 'rating', label: 'Orden: Mejor nota' },
-          { value: 'short', label: 'Orden: Más cortos' },
-          { value: 'az', label: 'Orden: A → Z' }
+          { value: 'short', label: 'Orden: Más cortos' }
         ],
         community: [
+          { value: 'az', label: 'Orden: A → Z' },
           { value: 'votes', label: 'Orden: Más apoyados' },
           { value: 'recent', label: 'Orden: Más recientes' },
           { value: 'oldest', label: 'Orden: Más antiguos' },
-          { value: 'short', label: 'Orden: Más cortos' },
-          { value: 'az', label: 'Orden: A → Z' }
+          { value: 'short', label: 'Orden: Más cortos' }
         ]
       };
 
@@ -762,6 +781,7 @@
       function setTab(nextTab, nextSubFilter = 'all') {
         activeTab = nextTab;
         activeSubFilter = nextSubFilter;
+        visibleLimit = PAGE_SIZE;
         syncSortOptions();
         render();
         syncBrowserUrl();
@@ -1235,8 +1255,8 @@
           ytCount > 0 ? kpiCard(ytCount, 'En YouTube', 'text-red-400', 'completed', 'youtube') : ''
         ].join('');
 
-        // Hero Spotlight (Playing Now [1 or more] > Latest Completed)
-        const playingItems = allItems.filter((x) => x.status === 'playing');
+        // Hero Spotlight (Playing Now [1 or more, A -> Z] > Latest Completed)
+        const playingItems = allItems.filter((x) => x.status === 'playing').sort(cmpAlpha);
         const latestCompleted = [...completedOnly].sort((a, b) => Date.parse(b.completedAt || 0) - Date.parse(a.completedAt || 0))[0] || null;
         const primaryHero = playingItems[0] || latestCompleted || communityItems[0] || null;
 
@@ -1322,23 +1342,27 @@
         });
 
         list.sort((a, b) => {
+          const aPlaying = a.status === 'playing';
+          const bPlaying = b.status === 'playing';
+          if (aPlaying !== bPlaying) return aPlaying ? -1 : 1;
+          if (aPlaying && bPlaying) return cmpAlpha(a, b);
+
+          if (fs === 'az') return cmpAlpha(a, b);
           if (activeTab === 'community') {
-            if (a.status === 'playing' && b.status !== 'playing') return -1;
-            if (b.status === 'playing' && a.status !== 'playing') return 1;
-            if (fs === 'recent') return Date.parse(b.recommendedAt || 0) - Date.parse(a.recommendedAt || 0);
-            if (fs === 'oldest') return Date.parse(a.recommendedAt || 0) - Date.parse(b.recommendedAt || 0);
-            if (fs === 'short') return (a.estimatedHours || 999) - (b.estimatedHours || 999);
-            if (fs === 'az') return String(a.name).localeCompare(String(b.name));
-            return (b.votesCount || 1) - (a.votesCount || 1) || Date.parse(b.recommendedAt || 0) - Date.parse(a.recommendedAt || 0);
+            if (fs === 'recent') return Date.parse(b.recommendedAt || 0) - Date.parse(a.recommendedAt || 0) || cmpAlpha(a, b);
+            if (fs === 'oldest') return Date.parse(a.recommendedAt || 0) - Date.parse(b.recommendedAt || 0) || cmpAlpha(a, b);
+            if (fs === 'short') return (a.estimatedHours || 999) - (b.estimatedHours || 999) || cmpAlpha(a, b);
+            return (b.votesCount || 1) - (a.votesCount || 1) || Date.parse(b.recommendedAt || 0) - Date.parse(a.recommendedAt || 0) || cmpAlpha(a, b);
           } else {
-            if (fs === 'rating') return (b.streamerRating || 0) - (a.streamerRating || 0) || Date.parse(b.completedAt || 0) - Date.parse(a.completedAt || 0);
-            if (fs === 'short') return (a.estimatedHours || 999) - (b.estimatedHours || 999);
-            if (fs === 'az') return String(a.name).localeCompare(String(b.name));
-            return Date.parse(b.completedAt || 0) - Date.parse(a.completedAt || 0) || String(a.name).localeCompare(String(b.name));
+            if (fs === 'rating') return (b.streamerRating || 0) - (a.streamerRating || 0) || Date.parse(b.completedAt || 0) - Date.parse(a.completedAt || 0) || cmpAlpha(a, b);
+            if (fs === 'short') return (a.estimatedHours || 999) - (b.estimatedHours || 999) || cmpAlpha(a, b);
+            return Date.parse(b.completedAt || 0) - Date.parse(a.completedAt || 0) || cmpAlpha(a, b);
           }
         });
 
-        $('resultLabel').textContent = `${list.length} ${list.length === 1 ? 'juego' : 'juegos'}`;
+        lastFilteredList = list;
+        const visibleList = list.slice(0, visibleLimit);
+        updatePaginationUi(visibleList.length, list.length);
 
         // Cross-tab hint strip when current tab has results AND the other tab also matches
         const crossBanner = $('crossTabNotice');
@@ -1489,7 +1513,7 @@
           }
         } else if (isTimeline) {
           const groups = new Map();
-          list.forEach((it) => {
+          visibleList.forEach((it) => {
             const yr = it.completedAt && /^\d{4}/.test(String(new Date(it.completedAt).getFullYear()))
               ? String(new Date(it.completedAt).getFullYear())
               : 'Sin fecha';
@@ -1523,12 +1547,56 @@
             `;
           }).join('');
         } else {
-          gridEl.innerHTML = list.map((it, idx) => renderPosterCard(it, idx)).join('');
+          gridEl.innerHTML = visibleList.map((it, idx) => renderPosterCard(it, idx)).join('');
         }
+
+        window.__renderPosterCard = renderPosterCard;
 
         $('footerMeta').innerHTML = data.updatedAt
           ? `${ico('ph:clock-duotone', 'ico-sm')} Última actualización: ${new Date(data.updatedAt).toLocaleString('es-CL')} · ${esc(ch)}`
           : `${ico('ph:game-controller-duotone', 'ico-sm')} Catálogo interactivo de ${esc(ch)}`;
+      }
+
+      function updatePaginationUi(shown, total) {
+        $('resultLabel').textContent =
+          total > shown
+            ? `Mostrando ${shown} de ${total} juegos`
+            : `${total} ${total === 1 ? 'juego' : 'juegos'}`;
+
+        const wrap = $('loadMoreWrap');
+        if (!wrap) return;
+        const remaining = total - shown;
+        if (remaining <= 0) {
+          wrap.hidden = true;
+          return;
+        }
+        wrap.hidden = false;
+        const nextStep = Math.min(PAGE_SIZE, remaining);
+        $('loadMoreMeta').textContent = `Mostrando ${shown} de ${total} juegos`;
+        $('btnLoadMoreLabel').textContent = `Cargar ${nextStep} más (${remaining} restantes)`;
+        const showAllBtn = $('btnShowAll');
+        if (showAllBtn) {
+          showAllBtn.hidden = remaining <= PAGE_SIZE;
+          showAllBtn.textContent = `Ver todos (${total})`;
+        }
+      }
+
+      function loadMoreGames(showAll = false) {
+        const total = lastFilteredList.length;
+        const prevShown = Math.min(visibleLimit, total);
+        if (prevShown >= total) return;
+        visibleLimit = showAll ? total : Math.min(total, visibleLimit + PAGE_SIZE);
+        const isTimeline = activeTab === 'completed' && viewMode === 'timeline';
+        if (isTimeline || typeof window.__renderPosterCard !== 'function') {
+          render();
+          return;
+        }
+        const batch = lastFilteredList.slice(prevShown, visibleLimit);
+        $('posterGrid').insertAdjacentHTML(
+          'beforeend',
+          batch.map((it, idx) => window.__renderPosterCard(it, idx)).join('')
+        );
+        updatePaginationUi(visibleLimit, total);
       }
 
       // Event delegation: open modal, switch tabs, KPI quick jump, subfilter pills, stats actions
@@ -1541,6 +1609,7 @@
         const viewBtn = e.target.closest('[data-view-mode]');
         if (viewBtn) {
           viewMode = viewBtn.dataset.viewMode === 'timeline' ? 'timeline' : 'grid';
+          visibleLimit = PAGE_SIZE;
           render();
           syncBrowserUrl();
           return;
@@ -1583,6 +1652,7 @@
         const subBtn = e.target.closest('[data-subfilter]');
         if (subBtn) {
           activeSubFilter = subBtn.dataset.subfilter;
+          visibleLimit = PAGE_SIZE;
           render();
           syncBrowserUrl();
           return;
@@ -1654,6 +1724,7 @@
         const opt = e.target.closest('[data-sort-val]');
         if (!opt) return;
         $('fSort').value = opt.dataset.sortVal;
+        visibleLimit = PAGE_SIZE;
         syncSortOptions();
         closeSortMenu();
         render();
@@ -1663,12 +1734,19 @@
         if (!e.target.closest('#sortDropdown')) closeSortMenu();
       });
 
-      $('qSearch').addEventListener('input', render);
+      $('qSearch').addEventListener('input', () => {
+        visibleLimit = PAGE_SIZE;
+        render();
+      });
       $('btnClearSearch').addEventListener('click', () => {
         $('qSearch').value = '';
+        visibleLimit = PAGE_SIZE;
         $('qSearch').focus();
         render();
       });
+
+      $('btnLoadMore')?.addEventListener('click', () => loadMoreGames(false));
+      $('btnShowAll')?.addEventListener('click', () => loadMoreGames(true));
 
       $('btnCloseModal').addEventListener('click', closeModal);
       $('detailModal').addEventListener('click', (e) => { if (e.target === $('detailModal')) closeModal(); });
