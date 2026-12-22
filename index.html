@@ -53,12 +53,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Tailwind CSS v4 Browser Play CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <!-- Iconify (Phosphor Duotone + Simple Icons) -->
   <script src="https://cdn.jsdelivr.net/npm/@iconify/iconify@3.1.1/dist/iconify.min.js"></script>
 
-  <!-- Pure CSS overrides (outside Tailwind Play compiler for guaranteed specificity) -->
   <style>
     html {
       color-scheme: dark;
@@ -314,10 +311,8 @@
 </head>
 <body class="page-atmosphere min-h-screen text-slate-100 selection:bg-mint/30 selection:text-mint-bright">
 
-  <!-- STICKY GLASS TOP NAVBAR -->
   <nav class="sticky top-0 z-50 border-b border-mint/15 bg-ink/85 backdrop-blur-xl">
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-      <!-- Brand (Logo Horizontal Oficial ELXPAOLO — Multicolor Aionios) -->
       <a href="#top" class="group flex items-center gap-3 text-slate-100 no-underline" aria-label="ELXPAOLO — Catálogo y Backlog">
         <svg id="navWordmarkSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 120" class="h-8 w-auto shrink-0 transition duration-200 group-hover:brightness-110 sm:h-9" aria-hidden="true">
           <g transform="translate(8,0)">
@@ -343,7 +338,6 @@
         <span class="hidden font-display text-xs font-semibold uppercase tracking-[0.14em] text-slate-400 sm:inline">Catálogo &amp; Backlog</span>
       </a>
 
-      <!-- Right Ecosystem + Social + Stats Actions -->
       <div class="flex items-center gap-1.5 sm:gap-2">
         <a href="https://blog.elxpaolo.cl/" target="_blank" rel="noopener" title="Blog y Video-Reseñas de ELXPAOLO" aria-label="Blog" class="inline-flex items-center gap-1.5 rounded-md border border-white/12 bg-slatebrand/60 px-2.5 py-1.5 font-display text-xs font-semibold uppercase tracking-wider text-slate-200 transition hover:-translate-y-0.5 hover:border-mint/55 hover:text-mint-bright sm:px-3">
           <span class="iconify ico ico-sm text-mint" data-icon="ph:article-duotone"></span>
@@ -365,21 +359,16 @@
     </div>
   </nav>
 
-  <!-- MAIN CONTENT -->
   <div id="top" class="mx-auto max-w-7xl px-4 pb-20 pt-6 sm:px-6 sm:pt-8">
 
-    <!-- CINEMATIC AIONIOS HERO CARD (Unified Glassmorphism with blog.elxpaolo.cl) -->
     <section class="aionios-frame mb-7 rounded-2xl border border-mint/20 bg-surface/85 shadow-2xl backdrop-blur-md">
       <div class="relative overflow-hidden rounded-[15px]">
         <div id="heroAmbientBg" class="pointer-events-none absolute inset-0 scale-110 bg-cover bg-center opacity-22 blur-2xl saturate-150 transition-all duration-700"></div>
         <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/92 via-ink/82 to-ink/60"></div>
-        <!-- Subtle top Aionios hairline -->
         <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-mint/50 via-gold/55 to-transparent"></div>
 
         <div class="relative z-10 grid items-center gap-6 p-5 sm:p-7 lg:grid-cols-[1fr_auto]">
-          <!-- Left: Channel Title + Interactive KPI Tiles -->
           <div>
-            <!-- Minimal Aionios Diamond Ornament (matches EXP chevrons) -->
             <div class="mb-2.5 flex items-center gap-2" aria-hidden="true">
               <span class="h-px w-5 bg-gold/60"></span>
               <span class="h-1.5 w-1.5 rotate-45 bg-gold"></span>
@@ -393,17 +382,14 @@
               Juegos completados y probados en directo con acceso directo a sus series en YouTube, junto al backlog elegido por la comunidad de Twitch.
             </p>
 
-            <!-- Interactive Clickable KPI Tiles -->
             <div id="kpiStrip" class="mt-5 grid grid-cols-2 gap-2.5 sm:inline-flex sm:flex-wrap sm:gap-3"></div>
           </div>
 
-          <!-- Right: Dynamic Spotlight Card (Playing Now OR Latest Completed) -->
           <div id="heroSpotlightSlot" class="flex flex-col gap-2.5"></div>
         </div>
       </div>
     </section>
 
-    <!-- MAIN 2-TAB UNDERLINE NAVIGATION -->
     <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-white/10">
       <div id="mainTabs" class="flex items-center gap-1 sm:gap-2" role="tablist">
         <button data-tab="community" type="button" role="tab" class="main-tab-btn group relative inline-flex cursor-pointer items-center gap-2 px-3.5 pb-3.5 pt-2 font-display text-sm font-bold uppercase tracking-wider text-slate-400 outline-none transition hover:text-white focus-visible:ring-1 focus-visible:ring-mint/60 sm:px-4 sm:text-[15px]">
@@ -419,7 +405,6 @@
       </div>
       <div class="flex items-center gap-3 pb-2.5">
         <span id="resultLabel" class="font-display text-xs font-semibold uppercase tracking-wider text-slate-400">0 juegos</span>
-        <!-- View Mode Toggle (only in Jugados en Stream) -->
         <div id="viewModeSwitch" hidden class="inline-flex items-center rounded-[5px] border border-white/12 bg-surface/90 p-0.5" role="group" aria-label="Modo de vista">
           <button type="button" data-view-mode="grid" class="view-mode-btn inline-flex cursor-pointer items-center gap-1 rounded-[4px] px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider transition">
             <span class="iconify ico ico-xs" data-icon="ph:squares-four-duotone"></span>
@@ -433,10 +418,8 @@
       </div>
     </div>
 
-    <!-- INTUITIVE COMMAND BAR (Search + Quick Filter Chips + Sort) -->
     <div class="mb-5 space-y-3">
       <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-        <!-- Search Input with Clear Button & / Hotkey Hint -->
         <div class="relative flex-1">
           <span class="iconify ico ico-sm pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-mint/75" data-icon="ph:magnifying-glass-duotone"></span>
           <input id="qSearch" type="text" inputmode="search" autocomplete="off" placeholder="Buscar juego, estudio o viewer..." class="w-full rounded-md border border-white/12 bg-surface/95 py-2.5 pl-10 pr-12 text-sm text-white placeholder-slate-500 outline-none transition focus:border-mint/70 focus:bg-elevated focus:ring-2 focus:ring-mint/15">
@@ -446,7 +429,6 @@
           </button>
         </div>
 
-        <!-- Sort Dropdown (Bespoke Aionios Menu — zero native double-caret) -->
         <div id="sortDropdown" class="relative sm:w-64 shrink-0">
           <input id="fSort" type="hidden" value="recent">
           <button id="btnSortMenu" type="button" aria-haspopup="listbox" aria-expanded="false" class="flex w-full cursor-pointer items-center gap-2.5 rounded-md border border-white/12 bg-surface/95 px-3.5 py-2.5 text-sm font-medium text-slate-200 outline-none transition hover:border-mint/50 hover:bg-elevated focus-visible:border-mint/70 focus-visible:ring-2 focus-visible:ring-mint/15">
@@ -458,11 +440,9 @@
         </div>
       </div>
 
-      <!-- One-Click Visual Filter Chips -->
       <div id="quickFilterRail" class="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1"></div>
     </div>
 
-    <!-- COMMUNITY HOW-TO-RECOMMEND STRIP (only in Backlog Comunidad tab) -->
     <section id="howToRecommendBox" hidden class="mb-5 rounded-md border border-mint/20 bg-surface/85 backdrop-blur-md">
       <div class="flex flex-wrap items-center justify-between gap-2.5 px-4 py-2.5">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -502,13 +482,10 @@
       </div>
     </section>
 
-    <!-- CROSS-TAB SEARCH HINT BANNER -->
     <div id="crossTabNotice" hidden class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-md border border-gold/35 bg-gold/[0.08] px-4 py-2.5 text-xs text-slate-200"></div>
 
-    <!-- POSTER GRID (Responsive 2 → 3 → 4 → 5 columns) -->
     <main id="posterGrid" class="grid grid-cols-2 gap-x-3.5 gap-y-5 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-6 lg:grid-cols-4 xl:grid-cols-5 xl:gap-x-5 xl:gap-y-7"></main>
 
-    <!-- MINIMAL AIONIOS FOOTER (Unified with elxpaolo.cl & blog.elxpaolo.cl) -->
     <footer class="mt-14 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-5 text-xs text-slate-400 sm:flex-row">
       <div class="inline-flex items-center gap-2.5">
         <span class="h-1.5 w-1.5 rotate-45 bg-gold"></span>
@@ -526,12 +503,10 @@
     </footer>
   </div>
 
-  <!-- FLOATING BACK-TO-TOP BUTTON -->
   <button id="btnScrollTop" type="button" aria-label="Volver arriba" class="pointer-events-none fixed bottom-6 right-6 z-40 grid h-11 w-11 translate-y-3 cursor-pointer place-items-center rounded-md border border-mint/45 bg-surface/95 text-mint-bright opacity-0 shadow-xl backdrop-blur-md transition duration-200 hover:border-gold hover:bg-elevated hover:text-gold">
     <span class="iconify ico" data-icon="ph:arrow-up-bold"></span>
   </button>
 
-  <!-- EDITORIAL DETAIL MODAL -->
   <div id="detailModal" hidden class="fixed inset-0 z-[100] grid place-items-center overflow-y-auto bg-black/82 p-3 backdrop-blur-md sm:p-5">
     <div class="anim-modal aionios-frame relative w-full max-w-2xl rounded-lg border border-mint/25 bg-[#101622] shadow-[0_28px_80px_rgba(0,0,0,0.82)]" role="dialog" aria-modal="true">
       <button id="btnCloseModal" type="button" aria-label="Cerrar" class="absolute right-3.5 top-3.5 z-30 grid h-9 w-9 cursor-pointer place-items-center rounded-md border border-white/20 bg-ink/80 text-white backdrop-blur-md transition hover:scale-105 hover:border-mint/70 hover:bg-elevated">
@@ -546,7 +521,6 @@
     </div>
   </div>
 
-  <!-- STATS EXP MODAL -->
   <div id="statsModal" hidden class="fixed inset-0 z-[100] grid place-items-center overflow-y-auto bg-black/82 p-3 backdrop-blur-md sm:p-5">
     <div class="anim-modal aionios-frame relative w-full max-w-3xl rounded-lg border border-mint/30 bg-[#101622] shadow-[0_28px_80px_rgba(0,0,0,0.85)]" role="dialog" aria-modal="true" aria-label="Estadísticas EXP">
       <div id="statsModalScroll" class="max-h-[90vh] overflow-x-hidden overflow-y-auto rounded-[7px]">
@@ -959,7 +933,6 @@
         const topViewers = [...commMap.values()].sort((a, b) => b.count - a.count || a.username.localeCompare(b.username)).slice(0, 5);
 
         $('statsModalBody').innerHTML = `
-          <!-- Top 4 EXP KPI Cards -->
           <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div class="rounded-md border border-mint/25 bg-ink/70 p-3.5">
               <div class="font-display text-2xl font-bold text-mint-bright tabular-nums">${completed.length}</div>
@@ -984,7 +957,6 @@
           </div>
 
           <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <!-- Rating Distribution -->
             <div class="rounded-md border border-white/10 bg-ink/55 p-4 space-y-3">
               <div class="flex items-center justify-between">
                 <h3 class="font-display text-xs font-bold uppercase tracking-wider text-slate-200">${ico('ph:star-duotone', 'ico-sm text-gold')} Distribución de notas</h3>
@@ -1007,7 +979,6 @@
               ` : '<p class="text-xs text-slate-500">Aún no hay juegos con nota registrada.</p>'}
             </div>
 
-            <!-- Yearly Pace -->
             <div class="rounded-md border border-white/10 bg-ink/55 p-4 space-y-3">
               <div class="flex items-center justify-between">
                 <h3 class="font-display text-xs font-bold uppercase tracking-wider text-slate-200">${ico('ph:calendar-blank-duotone', 'ico-sm text-mint')} Ritmo por año</h3>
@@ -1032,7 +1003,6 @@
           </div>
 
           <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <!-- Top Studios -->
             <div class="rounded-md border border-white/10 bg-ink/55 p-4 space-y-3">
               <div class="flex items-center justify-between">
                 <h3 class="font-display text-xs font-bold uppercase tracking-wider text-slate-200">${ico('ph:buildings-duotone', 'ico-sm text-mint')} Estudios más completados</h3>
@@ -1048,7 +1018,6 @@
               </div>
             </div>
 
-            <!-- Community Podium -->
             <div class="rounded-md border border-white/10 bg-ink/55 p-4 space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <h3 class="font-display text-xs font-bold uppercase tracking-wider text-slate-200 whitespace-nowrap">${ico('ph:trophy-duotone', 'ico-sm text-gold')} Podio Comunidad</h3>
